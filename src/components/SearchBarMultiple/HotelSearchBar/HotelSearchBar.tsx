@@ -73,10 +73,13 @@ const HotelSearchBar: React.FC = () => {
   //   childCount)
 
   const [filters, setFilters] = useState<Filter[]>([
-    { id: "free-cancellation", label: "Free cancellation", checked: false },
+    // { id: "free-cancellation", label: "Free cancellation", checked: false },
     { id: "five-stars", label: "5 Stars", checked: false },
     { id: "four-stars", label: "4 Stars", checked: false },
     { id: "three-stars", label: "3 Stars", checked: false },
+    { id: "restaurant-bar-spa", label: "Restaurant Bar, Spa", checked: false },
+    { id: "wedding-banquet-hall", label: "Wedding Banquet Hall", checked: false },
+    { id: "events-convention", label: "Events Convention", checked: false },
   ]);
 
   const [showRoomGuestSelector, setShowRoomGuestSelector] = useState(false);
