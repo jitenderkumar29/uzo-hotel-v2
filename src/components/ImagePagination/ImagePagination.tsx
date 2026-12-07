@@ -1,8 +1,18 @@
 'use client';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import styles from './ImagePagination.module.css';
-import Image from 'next/image';
+import Image, { StaticImageData } from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
+import hero111 from "@/assets/images/hero111.jpg";
+import hero222 from "@/assets/images/hero222.jpg";
+import hero333 from "@/assets/images/hero333.jpg";
+import hero444 from "@/assets/images/hero444.jpg";
+import hero555 from "@/assets/images/hero555.jpg";
+import hero666 from "@/assets/images/hero666.jpg";
+import hero777 from "@/assets/images/hero777.jpg";
+import hero888 from "@/assets/images/hero888.jpg";
+import hero999 from "@/assets/images/hero999.jpg";
+import hero10 from "@/assets/images/hero10.jpg";
 
 interface SlideProps {
   title: string;
@@ -11,7 +21,7 @@ interface SlideProps {
   title4: string;
   description: string;
   description2: string;
-  image: string;
+  image: string | StaticImageData;
   alt: string;
 }
 
@@ -78,23 +88,113 @@ const ImagePagination: React.FC = () => {
     {
       title: "Book Hotels on",
       title2: "",
-      title3: "uzohotels.com",
+      title3: "zymbola.com",
       title4: "",
       description: "Get up to 40% off*",
       description2: "",
       image: "/images/imagePagination9.jpg",
       alt: "Spa massage tables"
     },
-    // {
-    //   title: "Book Hotels on",
-    //   title2: "",
-    //   title3: "uzohotels.com",
-    //   title4: "",
-    //   description: "Get up to 40% off*",
-    //   description2: "",
-    //   image: "/images/imagePagination6.jpg",
-    //   alt: "Spa massage tables"
-    // },
+    {
+      title: "",
+      title2: "",
+      title3: "",
+      title4: "",
+      description: "",
+      description2: "",
+      image: hero111,
+      alt: ""
+    },
+    {
+      title: "",
+      title2: "",
+      title3: "",
+      title4: "",
+      description: "",
+      description2: "",
+      image: hero222,
+      alt: ""
+    },
+    {
+      title: "",
+      title2: "",
+      title3: "",
+      title4: "",
+      description: "",
+      description2: "",
+      image: hero333,
+      alt: ""
+    },
+    {
+      title: "",
+      title2: "",
+      title3: "",
+      title4: "",
+      description: "",
+      description2: "",
+      image: hero444,
+      alt: ""
+    },
+    {
+      title: "",
+      title2: "",
+      title3: "",
+      title4: "",
+      description: "",
+      description2: "",
+      image: hero555,
+      alt: ""
+    },
+    {
+      title: "",
+      title2: "",
+      title3: "",
+      title4: "",
+      description: "",
+      description2: "",
+      image: hero666,
+      alt: ""
+    },
+    {
+      title: "",
+      title2: "",
+      title3: "",
+      title4: "",
+      description: "",
+      description2: "",
+      image: hero777,
+      alt: ""
+    },
+    {
+      title: "",
+      title2: "",
+      title3: "",
+      title4: "",
+      description: "",
+      description2: "",
+      image: hero888,
+      alt: ""
+    },
+    {
+      title: "",
+      title2: "",
+      title3: "",
+      title4: "",
+      description: "",
+      description2: "",
+      image: hero999,
+      alt: ""
+    },
+    {
+      title: "",
+      title2: "",
+      title3: "",
+      title4: "",
+      description: "",
+      description2: "",
+      image: hero10,
+      alt: ""
+    },
   ];
   // Effect 5
   // const imageVariants = {

@@ -1,0 +1,257 @@
+/* =========================================
+   HEADER TRANS - CITY NAVIGATION
+   City navigation stays at the top and hides on scroll.
+   City dropdowns render above page content.
+========================================= */
+
+.headerTrans {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 99999;
+  margin: 0;
+  padding: 0;
+
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+
+  box-shadow: none;
+  overflow: visible;
+  isolation: isolate;
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  pointer-events: none;
+}
+
+.find {
+  position: relative;
+  width: 100%;
+  color: var(--light-background);
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  transition: background-color 0.35s ease;
+}
+
+.container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  overflow: visible;
+}
+
+.container ul {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: visible;
+}
+
+.cityItem {
+  position: relative;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.cityWrapper {
+  position: relative;
+  overflow: visible;
+}
+
+.cityLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  padding: 0.75rem;
+  color: #fff;
+  text-decoration: none;
+  gap: 2px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.cityLink:hover {
+  background: var(--light-accent-secondary);
+  color: var(--light-accent);
+  text-shadow: none;
+}
+
+.chevron {
+  margin-top: 3px;
+  transition: transform 0.3s ease;
+}
+
+.cityLink:hover .chevron {
+  transform: rotate(180deg);
+}
+
+.chevronRight {
+  font-size: 18px;
+  font-weight: 100;
+}
+
+.popupCity {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 100000;
+  width: 240px;
+  max-height: min(450px, 70vh);
+  padding: 1rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #fff;
+  color: var(--text-color-black);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.headingCity {
+  margin: 0 0 0.75rem;
+  color: var(--text-color-black);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.localityItemCity {
+  display: block;
+  margin: 0.3rem 0;
+  color: var(--text-color-black);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 400;
+  font-size: 18px;
+  transition: color 0.2s ease;
+}
+
+.localityItemCity:hover {
+  color: var(--text-color-red);
+}
+
+.allBangaloreCity {
+  padding-top: 0.25rem;
+  font-weight: 400;
+  font-size: 18px;
+}
+
+.allLinkCity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-color-red);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.allLinkCity:hover {
+  color: var(--text-color-red);
+}
+
+/* Keep city navigation text readable over the hero. */
+.cityLink {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px !important;
+    justify-content: flex-start;
+    overflow: visible;
+  }
+
+  /*
+   * Allow the links to wrap instead of using overflow-x:auto.
+   * A horizontal scrolling ancestor can clip the city dropdown vertically.
+   */
+  .container ul {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .container ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cityLink {
+    font-size: 14px;
+    padding: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .popupCity {
+    z-index: 100000;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .headerTrans {
+    top: 0;
+  }
+
+  .container {
+    padding: 8px !important;
+  }
+
+  .container ul {
+    flex-wrap: wrap;
+  }
+
+  .popupCity {
+    width: 220px;
+    max-width: calc(100vw - 20px);
+    padding: 0.75rem;
+  }
+
+  .headingCity {
+    font-size: 1rem;
+  }
+
+  .localityItemCity {
+    font-size: 0.95rem;
+  }
+
+  .allLinkCity {
+    font-size: 0.95rem;
+  }
+}

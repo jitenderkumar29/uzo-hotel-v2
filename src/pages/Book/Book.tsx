@@ -8,6 +8,7 @@ import FooterUzo from "@/components/FooterUzo/FooterUzo";
 import HeaderTop from "@/components/Headers/HeaderTop/HeaderTop";
 import "./Book.module.css"
 import { HotelSearchProvider } from "@/app/Context/HotelSearchContext";
+import SearchBarNew from "@/components/SearchBarNew/SearchBarNew";
 
 const Book: React.FC = () => {
   const searchParams = useSearchParams();
@@ -21,6 +22,7 @@ const Book: React.FC = () => {
       <HeaderTop />
       <div className="searchBarBody">
         <HotelSearchProvider>
+          {/* <SearchBarNew searchMode={searchMode} /> */}
           <SearchBarMultiple searchMode={searchMode} />
         </HotelSearchProvider>
       </div>

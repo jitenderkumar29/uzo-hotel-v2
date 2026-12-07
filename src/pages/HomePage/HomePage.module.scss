@@ -1,0 +1,21 @@
+// HomePage.module.scss
+.divider {
+  position: fixed;
+  top: 50px;
+  left: 0;
+  z-index: 1003;
+
+  width: 100%;
+  height: 50px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(150, 170, 210, 0.02) 0%,
+    rgba(150, 170, 210, 0.18) 50%,
+    rgba(150, 170, 210, 0.02) 100%
+  );
+
+  box-shadow: 0 1px 5px rgba(150, 170, 210, 0.12);
+
+  pointer-events: none;
+}

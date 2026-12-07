@@ -80,7 +80,7 @@ const Header: React.FC = () => {
 
                     {activeDropdown === city.cityId && (
                       <div className={styles.popupCity}>
-                        <h3 className={styles.headingCity}>Popular Localities</h3>
+                        <h3 className={styles.headingCity}>Popular Cities</h3>
                         {currentHotels.slice(0, 10).map((hotel, index) => (
                           <Link
                             key={index}
@@ -132,7 +132,7 @@ const Header: React.FC = () => {
 
       {/* {activeDropdown && (
         <div className={styles.popupCity}>
-          <h3 className={styles.headingCity}>Popular Localities</h3>
+          <h3 className={styles.headingCity}>Popular Cities</h3>
           {currentHotels.map((hotel, index) => (
             <Link
               key={index}
