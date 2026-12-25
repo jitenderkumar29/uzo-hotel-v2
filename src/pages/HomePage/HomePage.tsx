@@ -48,6 +48,7 @@ const HomePage = () => {
           playStoreLink="/"
           className="custom-hero"
           muted={true}
+          showLogo={false}
           showAppStore={false}
           showPlayStore={false}
         />
