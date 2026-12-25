@@ -29,6 +29,47 @@
   color: #150578;
   box-shadow: 0 0 12px rgba(124, 124, 124, 0.04);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+   /*  Individual brand styling */
+  &:nth-child(2) {
+    background: linear-gradient(180deg, #fff5f5 0%, #f2cbcb 100%);
+    border-color: rgba(239, 79, 95, 0.3);
+
+    &:hover {
+      border-color: rgba(239, 79, 95, 0.6);
+      box-shadow: 0 20px 60px rgba(239, 79, 95, 0.2);
+    }
+  }
+
+  &:nth-child(3) {
+    background: linear-gradient(180deg, #fff9e5 0%, #f3e6be 100%);
+    border-color: #faecbd;
+
+    &:hover {
+      border-color: #f5d890;
+      box-shadow: 0 20px 60px rgba(250, 236, 189, 0.4);
+    }
+  }
+
+  &:nth-child(4) {
+    background: linear-gradient(180deg, #f2ecff 0%, #d1c2f0 100%);
+    border-color: #dfcfff;
+
+    &:hover {
+      border-color: #c9a8ff;
+      box-shadow: 0 20px 60px rgba(223, 207, 255, 0.4);
+    }
+  }
+
+  &:nth-child(5) {
+   background: linear-gradient(180deg, #f8fffa 0%, #c6f0bf 100%);
+    border-color: rgba(103, 43, 209, 0.2);
+
+    &:hover {
+      border-color: rgba(103, 43, 209, 0.5);
+      box-shadow: 0 20px 60px rgba(103, 43, 209, 0.2);
+    }
+  }
 }
 
 .statCard:hover {

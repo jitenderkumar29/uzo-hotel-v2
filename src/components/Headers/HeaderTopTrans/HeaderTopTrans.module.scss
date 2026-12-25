@@ -1,19 +1,57 @@
-/* Full width background */
-/* .headerWrapper {
-  top: 0;
+
+/* =========================================================
+   HEADER TOP - MAIN WRAPPER
+========================================================= */
+
+.headerWrapper {
+  position: fixed;
+  top: 50px;
   left: 0;
   right: 0;
   width: 100%;
-  background-color: var(--light-accent);
-  z-index: 1000;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1002;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+
+  transition:
+    top 0.3s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    backdrop-filter 0.35s ease;
 }
 
+.headerWrapper.transparent {
+  top: 50px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: none;
+}
+
+.headerWrapper.scrolled {
+  top: 0;
+  background: color-mix(
+    in srgb,
+    var(--light-accent) 80%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================
+   HEADER CONTAINER
+========================================================= */
 
 .headerContainer {
   max-width: 1300px;
   margin: 0 auto;
   position: relative;
+  width: 100%;
 }
 
 .header {
@@ -24,55 +62,15 @@
   padding: 0 20px;
   position: relative;
   background-color: transparent;
-  transition: all 0.3s ease;
-}
-
-.header.scrolled {
-  box-shadow: none; 
-} */
-
-/* Full width background */
-.headerWrapper {
-  position: sticky;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  background-color: rgba(255, 255, 255, 0.06);
-  z-index: 10;
-
-//   border: 1px solid rgba(255, 255, 255, 0.08);
-
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-
-  transition: all 0.3s ease;
-}
-
-.headerWrapper.scrolled {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-/* Constrained content container */
-.headerContainer {
-  max-width: 1300px;
-  margin: 0 auto;
-  position: relative;
-}
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 80px;
-    padding: 0 20px;
-    position: relative;
-    background-color: transparent;
 }
 
 .header.scrolled {
   top: 0;
 }
+
+/* =========================================================
+   LOGO
+========================================================= */
 
 .logo {
   display: flex;
@@ -91,6 +89,10 @@
   margin-top: 8px;
 }
 
+/* =========================================================
+   DESKTOP NAVIGATION
+========================================================= */
+
 .nav {
   display: flex;
   align-items: center;
@@ -107,6 +109,7 @@
   margin: 0 10px;
   position: relative;
   display: flex;
+  align-items: center;
 }
 
 .navLinks a {
@@ -117,125 +120,117 @@
   padding: 8px 12px;
   border-radius: 4px;
   transition: background-color 0.3s;
+  white-space: nowrap;
 }
 
 .navLinks a:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-.languageButton {
-  background-color: var(--logo-color);
-  color: var(--light-background);
-  padding: 0.625rem 0.9375rem;
-  border: none;
-  border-radius: 0.25rem;
-  cursor: pointer;
+/* Transparent header navigation */
+
+.headerWrapper.transparent .navLinks a {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.headerWrapper.transparent .menuToggle span {
+  background-color: #fff;
+}
+
+.headerWrapper.transparent .logo {
+  color: #fff;
+}
+
+/* Scrolled header navigation */
+
+.headerWrapper.scrolled .navLinks a {
+  color: var(--text-color);
+  text-shadow: none;
+}
+
+.headerWrapper.scrolled .menuToggle span {
+  background-color: var(--text-color);
+}
+
+.headerWrapper.scrolled .logo {
+  color: var(--text-color);
+}
+
+/* =========================================================
+   BOOK NAVIGATION
+   Click = Navigate to /book
+   Hover = Open booking mega menu
+========================================================= */
+
+.bookNavItem {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  min-width: 7.5rem;
-  transition: all 0.3s ease;
-  font-size: 0.9375rem;
-  font-weight: 500;
+  height: 100%;
 }
 
-.languageButton:hover {
-  background-color: var(--logo-color-hover) !important;
-}
+/* Book navigation link */
 
-/* Accessibility improvements */
-.languageButton:focus,
-.styledSelect:focus {
-  outline: 2px solid var(--primary-color);
-  outline-offset: 2px;
-}
-
-.loginBtn {
-  background-color: var(--logo-color);
-  color: var(--text-color);
-  padding: 10px 15px;
-  border-radius: 4px;
-  font-weight: 600;
+.bookNavItem > a {
+  display: flex;
+  align-items: center;
   cursor: pointer;
-  transition: all 0.1s;
-  margin-left: 15px;
-  font-size: 17px;
 }
 
-.loginBtn:hover {
-  background-color: var(--logo-color-hover);
-  color: var(--dark-white);
-}
+/* =========================================================
+   BOOKING MEGA MENU
+========================================================= */
 
-.userButton {
-  text-transform: capitalize;
-}
-
-.loginDropDown {
-  position: absolute;
-  top: 63px;
-  right: 15px;
-  z-index: 11111;
-}
-
-/* Booking dropdown */
 .bookingDropdown {
   position: absolute;
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
+
   width: 100vw;
-  background-color: white;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  z-index: 10000;
-  overflow-y: auto;
   max-height: calc(100vh - 80px);
 
-  /* position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background-color: white;
-  z-index: 9999;
+  background-color: #fff;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  width: 100vw;
-  margin-left: calc(-50vw + 50%); */
-  /* top: 100; */
-  /* height: auto; */
-  /* margin: 0 auto; */
-  /* z-index: 10001; Ensure this is higher than all other z-indexes */
 
-  /* background-color: rgba(0, 0, 0, 0.6); Optional: dark background */
-  /* display: flex; */
+  z-index: 1100;
+  overflow-y: auto;
+  overflow-x: hidden;
 
-  /* position: absolute;
-  top: 80px;
-  left: 0px;
-  background-color: white;
-  width: 100vw;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  z-index: 10000; */
+  animation: bookingDropdownFade 0.2s ease-in-out;
 }
+
+@keyframes bookingDropdownFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Booking menu container */
 
 .containerBooklist {
   display: flex;
   margin: 0 auto;
   padding: 0;
-  /* justify-content: space-between; */
-  /* justify-content: space-evenly; */
+  width: 100%;
 }
 
+/* =========================================================
+   BOOKING SIDEBAR
+========================================================= */
+
 .sidebarBooklist {
-  width: auto;
+  width: 35%;
   background: var(--dark-white);
-  padding: 0.75rem 5rem;
+  padding: 1.5rem 3rem;
   color: var(--dark-accent);
-  /* box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); */
   text-align: left;
-  /* margin-left: -50px; */
-  margin-left: 80px;
+  margin-left: 0;
 }
 
 .sideBarHeading {
@@ -249,11 +244,39 @@
 
 .heading {
   color: var(--dark-accent);
+  margin: 0;
 }
+
+/* Close button */
+
+.closeModal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+
+  color: var(--dark-accent);
+  font-size: 20px;
+
+  padding: 5px;
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.closeModal:hover {
+  color: var(--logo-color-hover);
+}
+
+/* =========================================================
+   BOOKING LINKS
+========================================================= */
 
 .navListParent {
   display: flex;
-  gap: 100px;
+  gap: 8rem;
 }
 
 .navListBooklist {
@@ -265,10 +288,14 @@
 
 .navListBooklist li {
   display: flex;
+  align-items: center;
   gap: 22px;
+
   font-size: 18px;
   color: var(--text-color-black);
+
   padding: 0.75rem 0;
+
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   font-weight: 600;
@@ -280,16 +307,37 @@
   border-radius: 10px;
 }
 
+.navListBooklist li a {
+  color: inherit;
+  text-decoration: none;
+  flex: 1;
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  border-radius: 0;
+  text-shadow: none;
+}
+
+.navListBooklist li a:hover {
+  background-color: transparent;
+  color: var(--logo-color-hover);
+}
+
+.navListBooklist li svg {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   BOOKING PROMOTIONAL OFFERS
+========================================================= */
+
 .offersBooklist {
+  width: 65%;
   display: flex;
-  padding: 1.5rem 1.25rem;
-  /* display: flex; */
+  padding: 1.5rem 3rem;
   justify-content: space-evenly;
-  /* gap: 6rem;
-  padding: 1.5rem 5.25rem; */
-  /* flex-wrap: wrap; */
-  /* margin-left: -90px; */
   align-items: center;
+  gap: 1.5rem;
 }
 
 .offerCardBooklist {
@@ -299,7 +347,7 @@
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-  /* margin-top: 7px; */
+  flex-shrink: 0;
 }
 
 .offerTextBooklist {
@@ -307,20 +355,178 @@
   bottom: 35px;
   width: 92%;
   left: 15px;
+
   background: rgba(0, 0, 0, 0.5);
   color: white;
+
   padding: 0.75rem 1rem;
   border-radius: 12px;
   font-size: 0.95rem;
 }
 
-/* Mobile menu styles remain the same */
+.offerTextBooklist p {
+  margin: 0;
+}
+
+/* =========================================================
+   LANGUAGE SELECTOR
+========================================================= */
+
+.languageButton {
+  background-color: var(--logo-color);
+  color: var(--light-background);
+
+  padding: 0.625rem 0.9375rem;
+
+  border: none;
+  border-radius: 0.25rem;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-width: 7.5rem;
+
+  transition: all 0.3s ease;
+
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.languageButton:hover {
+  background-color: var(--logo-color-hover) !important;
+}
+
+.languageButton:focus,
+.styledSelect:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   LOGIN BUTTON
+========================================================= */
+
+.loginBtn {
+  background-color: var(--logo-color);
+  color: var(--text-color);
+
+  padding: 10px 15px;
+
+  border-radius: 4px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.1s;
+
+  margin-left: 15px;
+  font-size: 17px;
+
+  border: none;
+  white-space: nowrap;
+}
+
+.loginBtn:hover {
+  background-color: var(--logo-color-hover);
+  color: var(--dark-white);
+}
+
+.userButton {
+  text-transform: capitalize;
+}
+
+/* =========================================================
+   LOGIN / USER DROPDOWN
+========================================================= */
+
+.loginDropDown {
+  position: absolute;
+  top: 63px;
+  right: 15px;
+  z-index: 11100;
+}
+
+/* =========================================================
+   LOGIN AND USER PROFILE DROPDOWN CONTENT
+========================================================= */
+
+.sideMenuDropdown {
+  position: relative;
+
+  width: 100%;
+  max-width: 250px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+
+  background-color: #fff;
+  overflow: hidden;
+}
+
+.sideMenuDropdown__linksListWrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.sideMenuDropdownImg {
+  padding-right: 10px;
+  margin-left: -10px;
+  height: auto;
+  width: 30px;
+}
+
+.sideMenuDropdown__linkItem {
+  width: 100%;
+  transition: background-color 0.2s ease;
+  border: 1px solid var(--border-color);
+}
+
+.sideMenuDropdown__linkItem:hover {
+  background-color: var(--background);
+  border: 2px solid var(--border-color);
+}
+
+.sideMenuDropdown__linkItem a {
+  display: flex;
+  align-items: center;
+
+  padding: 12px 20px;
+
+  color: var(--text-color-black);
+  text-decoration: none;
+
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sideMenuDropdown__linkItem a:hover {
+  color: var(--logo-color);
+}
+
+.icon {
+  margin-right: 12px;
+  width: 18px;
+  color: #555;
+}
+
+/* =========================================================
+   MOBILE MENU TOGGLE
+========================================================= */
+
 .menuToggle {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+
   width: 24px;
   height: 18px;
+
   cursor: pointer;
   z-index: 11;
 }
@@ -329,6 +535,7 @@
   display: block;
   width: 100%;
   height: 2px;
+
   background-color: var(--text-color);
   transition: all 0.3s;
 }
@@ -345,17 +552,26 @@
   transform: translateY(-8px) rotate(-45deg);
 }
 
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
 .mobileMenu {
   position: fixed;
   top: 0;
   left: -100%;
+
   width: 80%;
   max-width: 300px;
   height: 100vh;
+
   background-color: var(--dark-white);
-  z-index: 10;
+
+  z-index: 11000;
   padding: 20px;
-  transition: left 0.3s;
+
+  transition: left 0.3s ease;
+  overflow-y: auto;
 }
 
 .mobileMenu.active {
@@ -372,8 +588,10 @@
 .closeBtn {
   font-size: 24px;
   cursor: pointer;
+
   background: none;
   border: none;
+
   color: var(--text-color);
 }
 
@@ -390,34 +608,59 @@
 .mobileNavLinks a {
   color: var(--text-color);
   text-decoration: none;
+
   font-size: 16px;
+
   display: block;
   padding: 10px;
+
   border-radius: 4px;
 }
+
+.mobileNavLinks a:hover {
+  background-color: var(--background);
+  color: var(--logo-color);
+}
+
+/* =========================================================
+   MOBILE LOGIN BUTTON
+========================================================= */
 
 .mobileLoginBtn {
   display: block;
   width: 100%;
+
   text-align: center;
+
   background-color: transparent;
   color: var(--text-color);
+
   border: 1px solid var(--text-color);
+
   padding: 12px;
   border-radius: 4px;
+
   font-weight: 500;
   margin-top: 20px;
+
   cursor: pointer;
 }
+
+/* =========================================================
+   MOBILE OVERLAY
+========================================================= */
 
 .overlay {
   position: fixed;
   top: 0;
   left: 0;
+
   width: 100%;
   height: 100%;
+
   background-color: rgba(0, 0, 0, 0.5);
-  z-index: 9;
+
+  z-index: 10999;
   display: none;
 }
 
@@ -425,7 +668,19 @@
   display: block;
 }
 
-/* Desktop styles */
+/* =========================================================
+   HEADER Z-INDEX
+========================================================= */
+
+.bookingDropdown,
+.loginDropDown {
+  z-index: 1100;
+}
+
+/* =========================================================
+   DESKTOP STYLES
+========================================================= */
+
 @media (min-width: 768px) {
   .menuToggle {
     display: none;
@@ -441,55 +696,10 @@
   }
 }
 
-@media (min-width: 992px) {
-  .navLinks li {
-    margin: 0 5px;
-  }
-}
+/* =========================================================
+   TABLET NAVIGATION
+========================================================= */
 
-/* Responsive adjustments */
-
-/* Small mobile devices (portrait) */
-@media (max-width: 480px) {
-  .header {
-    height: 70px;
-    padding: 0 15px;
-  }
-
-  .logoImage {
-    height: 50px;
-    width: 50px;
-  }
-
-  .bookingDropdown {
-    top: 70px;
-    max-height: calc(100vh - 70px);
-  }
-
-  .navListParent {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .offersBooklist {
-    grid-template-columns: 1fr;
-    padding: 1rem;
-    gap: 1rem;
-  }
-}
-
-/* Tablets and larger phones */
-@media (min-width: 481px) and (max-width: 767px) {
-  .navListParent {
-    gap: 1.5rem;
-  }
-
-  .offersBooklist {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Small tablets */
 @media (min-width: 768px) and (max-width: 991px) {
   .menuToggle {
     display: none;
@@ -513,17 +723,35 @@
     padding: 1rem 1.5rem;
   }
 
+  .navListParent {
+    gap: 1.5rem;
+  }
+
   .offersBooklist {
     width: 65%;
     padding: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .offerCardBooklist {
+    width: 220px;
+    height: 220px;
   }
 
   .navLinks li {
     margin: 0 5px;
   }
+
+  .navLinks a {
+    font-size: 15px;
+    padding: 8px;
+  }
 }
 
-/* Laptops and desktops */
+/* =========================================================
+   LAPTOPS AND DESKTOPS
+========================================================= */
+
 @media (min-width: 992px) {
   .containerBooklist {
     flex-direction: row;
@@ -537,11 +765,10 @@
   .offersBooklist {
     width: 65%;
     padding: 1.5rem 2rem;
-    grid-template-columns: repeat(3, 1fr);
   }
 
   .navListParent {
-    gap: 8rem;
+    gap: 5rem;
   }
 
   .navLinks li {
@@ -549,7 +776,10 @@
   }
 }
 
-/* Large desktops */
+/* =========================================================
+   LARGE DESKTOPS
+========================================================= */
+
 @media (min-width: 1200px) {
   .sidebarBooklist {
     padding: 1.5rem 3rem;
@@ -566,72 +796,21 @@
   .navListBooklist li {
     font-size: 1.1rem;
   }
+
+  .navListParent {
+    gap: 8rem;
+  }
 }
 
-/* Drop down style */
-/* components/LogInSignUp.module.css */
-.sideMenuDropdown {
-  position: relative;
-  /* font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; */
-  width: 100%;
-  max-width: 250px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
-  background-color: #fff;
-  overflow: hidden;
-}
+/* =========================================================
+   TABLET AND MOBILE DROPDOWN
+========================================================= */
 
-.sideMenuDropdown__linksListWrapper {
-  display: flex;
-  flex-direction: column;
-  padding: 0px 0;
-}
-
-.sideMenuDropdownImg {
-  padding-right: 10px;
-  margin-left: -10px;
-  height: auto;
-  width: 30px;
-}
-
-.sideMenuDropdown__linkItem {
-  width: 100%;
-  transition: background-color 0.2s ease;
-  border: 1px solid var(--border-color);
-}
-
-.sideMenuDropdown__linkItem:hover {
-  background-color: var(--background);
-  border: 2px solid var(--border-color);
-  /* background-color: #f5f5f5; */
-}
-
-.sideMenuDropdown__linkItem a {
-  display: flex;
-  align-items: center;
-  padding: 12px 20px;
-  color: var(--text-color-black);
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.sideMenuDropdown__linkItem a:hover {
-  color: var(--logo-color);
-}
-
-.icon {
-  margin-right: 12px;
-  width: 18px;
-  color: #555;
-}
-
-/* Responsive styles */
 @media (max-width: 768px) {
   .sideMenuDropdown {
     max-width: 100%;
     border-radius: 0;
+
     box-shadow: none;
     border-top: 1px solid #eee;
   }
@@ -641,156 +820,9 @@
   }
 }
 
-
 /* =========================================================
-   HEADER TOP TRANSPARENT / SCROLLED STATES
-   Transparent at the top of the page; solid after 50px.
+   SMALL MOBILE DEVICES
 ========================================================= */
-
-.headerWrapper {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  background-color: transparent;
-  z-index: 1000;
-  transition:
-    background-color 0.35s ease,
-    box-shadow 0.35s ease,
-    backdrop-filter 0.35s ease;
-}
-
-.headerWrapper.transparent {
-  background-color: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-
-.headerWrapper.scrolled {
-  background-color: var(--light-accent);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-}
-
-/* Keep navigation readable over the hero while transparent. */
-.headerWrapper.transparent .navLinks a {
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-}
-
-.headerWrapper.transparent .menuToggle span {
-  background-color: #fff;
-}
-
-.headerWrapper.transparent .logo {
-  color: #fff;
-}
-
-/* Restore the original theme colors after scrolling. */
-.headerWrapper.scrolled .navLinks a {
-  color: var(--text-color);
-  text-shadow: none;
-}
-
-.headerWrapper.scrolled .menuToggle span {
-  background-color: var(--text-color);
-}
-
-.headerWrapper.scrolled .logo {
-  color: var(--text-color);
-}
-
-/* Keep dropdowns above the fixed header content. */
-.bookingDropdown,
-.loginDropDown {
-  z-index: 1100;
-}
-
-/* Prevent the fixed header from covering the page's top content.
-   Remove this rule if the page already reserves header space. */
-
-
-/* =========================================================
-   STACKED HEADER TOP - GLASSMORPHISM / SCROLL STATES
-   City navigation occupies the first row at the top.
-   HeaderTopTrans sits below it, then moves to top on scroll.
-========================================================= */
-
-.headerWrapper {
-  position: fixed;
-  top: 50px;
-  left: 0;
-  right: 0;
-  width: 100%;
-  z-index: 1002;
-
-  background: rgba(255, 255, 255, 0.06);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-
-  transition:
-    top 0.3s ease,
-    background-color 0.35s ease,
-    box-shadow 0.35s ease,
-    -webkit-backdrop-filter 0.35s ease,
-    backdrop-filter 0.35s ease;
-}
-
-/* At page top: translucent glass below the cities row. */
-.headerWrapper.transparent {
-  top: 50px;
-  background: rgba(255, 255, 255, 0.06);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  box-shadow: none;
-}
-
-/* After scrolling: move to viewport top and retain glass blur. */
-.headerWrapper.scrolled {
-  top: 0;
-  background: color-mix(
-    in srgb,
-    var(--light-accent) 80%,
-    transparent
-  );
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-}
-
-/* Keep navigation readable over the hero while transparent. */
-.headerWrapper.transparent .navLinks a {
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-}
-
-.headerWrapper.transparent .menuToggle span {
-  background-color: #fff;
-}
-
-.headerWrapper.transparent .logo {
-  color: #fff;
-}
-
-/* Restore theme navigation colors after scrolling. */
-.headerWrapper.scrolled .navLinks a {
-  color: var(--text-color);
-  text-shadow: none;
-}
-
-.headerWrapper.scrolled .menuToggle span {
-  background-color: var(--text-color);
-}
-
-.headerWrapper.scrolled .logo {
-  color: var(--text-color);
-}
-
-/* Keep dropdowns above the fixed header content. */
-.bookingDropdown,
-.loginDropDown {
-  z-index: 1100;
-}
 
 @media (max-width: 480px) {
   .headerWrapper,
@@ -801,4 +833,104 @@
   .headerWrapper.scrolled {
     top: 0;
   }
+
+  .header {
+    height: 70px;
+    padding: 0 15px;
+  }
+
+  .logoImage {
+    height: 50px;
+    width: 50px;
+  }
+
+  .bookingDropdown {
+    max-height: calc(100vh - 70px);
+  }
+
+  .containerBooklist {
+    flex-direction: column;
+  }
+
+  .sidebarBooklist {
+    width: 100%;
+    padding: 1rem 1.5rem;
+  }
+
+  .navListParent {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .offersBooklist {
+    width: 100%;
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .offerCardBooklist {
+    width: 100%;
+    max-width: 300px;
+    height: 220px;
+  }
+
+  .navListBooklist li {
+    font-size: 16px;
+  }
+
+  .loginBtn {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  .loginDropDown {
+    right: 10px;
+    top: 60px;
+  }
+}
+
+/* =========================================================
+   SMALL TABLETS
+========================================================= */
+
+@media (min-width: 481px) and (max-width: 767px) {
+  .header {
+    height: 75px;
+  }
+
+  .navListParent {
+    gap: 1.5rem;
+  }
+
+  .offersBooklist {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .offerCardBooklist {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* =========================================================
+   HOVER SUPPORT
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .bookNavItem:hover .bookingDropdown {
+    display: block;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.bookNavItem > a:focus-visible,
+.navListBooklist li a:focus-visible,
+.closeModal:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
 }

@@ -1,0 +1,205 @@
+// variables.scss
+// @use "./styles" as *;
+
+
+// @import "./styles.scss";
+// @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+// Screen Style Variables
+$max-width: 1300px;
+
+// Color Style Variables
+// $white: #ffffff;
+// $black: #000;
+// $gray: #f5f5f5;
+// $primary-color: #082b4e;
+// $secondary-color: #3498db;
+// $light-accent: #e74c3c;
+// $dark-accent: #e74c3c;
+// $text-color: #333;
+// $light-text: #fff;
+// $bg-color: #fff;
+// $border: #e0e0e0;
+// $hover-color: #f5f5f5;
+// $transition: all 0.3s ease;
+
+// Primary Colors
+$primary-color: #162271;
+$primary-color-dark : #0d0155; // Dark blue-gray
+$secondary-color: #1E84CC; // Sky blue
+
+$light-accent: #162271;
+/* //criteo.com dar blue color */
+$light-accent-sky: #7caceb;
+/* //criteo.com dar blue color */
+$dark-accent: #0d0155;
+
+// $light-accent: #e74c3c; 
+// $dark-accent: #e74c3c;       // Bright red
+
+// Neutral Colors
+$white: #ffffff;
+$black: #000000;
+$light-gray: #f5f5f5;
+$gray: #cccccc;
+$dark-gray: #555555;
+$card-gray: #E1DBE6;
+$red: #ff0000;
+$green: #00ff00;
+$green-dark: #008000;
+$blue: #0000ff;
+$yellow: #ffff00;
+$purple: #800080;
+$gold: gold;
+
+
+$text: #202124;
+$muted: #73777f;
+$line: #e7e8eb;
+$page-bg: #f2f5f9;
+
+
+// $blue: #0968c8;
+$ink: #20232a;
+$muted: #6b7079;
+$line: #e0e3e8;
+
+// Button Colors
+$button-red: #ef2e32;
+$button-red-hover: #c50307;
+$light-red: #f8eaea;
+
+// Text Colors
+$text-color: #333333;
+$light-text: #ffffff;
+$muted-text: #777777;
+$heading-color: #222222;
+
+$link-color: #1B84FF;
+$link-hover: #056EE9;
+$link-color-dark: rgba(7, 7, 233, 0.939);
+
+// Background Colors
+$bg-color: #ffffff;
+$bg-light: #f9f9f9;
+$bg-dark: #1e1e1e;
+$bg-light-blue: #E8F8FD;
+
+// Border Colors
+// $border-color: #e0e0e0;
+// $border-dark: #999999;
+$border-color: #dee2e6;
+$border-light: #e9ecef;
+$border-dark: #ced4da;
+$border-focus: #b5b5b5;
+
+$border: 1px solid $border-color;
+// Border_radius
+$border-radius-small: 4px;
+$border-radius-medium: 8px;
+$border-radius-large: 12px;
+// Status Colors
+$success-color: #28a745;
+$warning-color: #ffc107;
+$error-color: #dc3545;
+$info-color: #17a2b8;
+
+// Hover / Active States
+$hover-color: #f0f0f0;
+$active-color: #dcdcdc;
+$focus-color: #80bdff;
+$selected-color: #e0f7fa;
+
+// Brand / Social Colors (optional)
+$facebook-color: #3b5998;
+$twitter-color: #1da1f2;
+$instagram-color: #e1306c;
+$linkedin-color: #0077b5;
+$youtube-color: #ff0000;
+$pinterest-color: #bd081c;
+
+// Button Colors
+$red-button: #c8102e;
+$red-button-hover: #a30d25;
+// Shadow
+$box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+$box-shadow-light-1: 0 2px 4px rgba(0, 0, 0, 0.1);
+$box-shadow-light: 0 2px 4px rgba(0, 0, 0, 0.3);
+$box-shadow-dark: 0 2px 4px rgba(0, 0, 0, 0.9);
+
+// Transition
+$transition: all 0.3s ease;
+
+// $gradient-top: to top;
+// $gradient-bottom: to bottom;
+// $gradient-left: to left;
+// $gradient-right: to right;
+// $gradient-top-right: to top right;
+// $gradient-bottom-left: to bottom left;
+
+// $gradient-primary: linear-gradient(to right, $primary-color, $secondary-color);
+// $gradient-secondary: linear-gradient(135deg,  $dark-accent, $light-accent);
+// $gradient-dark: linear-gradient(135deg, $black, $white);
+
+// Gray Scale
+$gray: #cccccc;
+$gray-50: #f8f9fa;
+$gray-100: #f1f3f5;
+$gray-200: #e9ecef;
+$gray-300: #dee2e6;
+$gray-400: #ced4da;
+$gray-500: #adb5bd;
+$gray-600: #868e96;
+$gray-700: #495057;
+$gray-800: #343a40;
+$gray-900: #212529;
+$dark-gray: #555555;
+$active-gray: #e8f5e9;
+
+// Premium Gold Scale
+$gold-basic: #d4af37;
+$gold-50:  #fffdf5;
+$gold-100: #fff7dc;
+$gold-200: #fcebb5;
+$gold-300: #f5d982;
+$gold-400: #eac451;
+$gold-500: #d4af37;
+$gold-600: #bd941f;
+$gold-700: #997313;
+$gold-800: #75550d;
+$gold-900: #4d3708;
+
+// Premium Green Scale
+$green-basic: #117B3D;
+$green-50:  #EAF7EF;
+$green-100: #D4EFDE;
+$green-200: #B0E1C2;
+$green-300: #82CFA0;
+$green-400: #4FBA79;
+$green-500: #269B57;
+$green-600: #117B3D;
+$green-700: #0D6332;
+$green-800: #0A4B27;
+$green-900: #06351C;
+
+$gradient-primary: linear-gradient(to right, $primary-color, $secondary-color);
+$gradient-accent: linear-gradient(to right, $dark-accent, $light-accent);
+$gradient-success: linear-gradient(to right, #28a745, #851dcb);
+$gradient-info: linear-gradient(to right, #17a2b8, #6dd5fa);
+$gradient-dark: linear-gradient(to right, #434343, #000000);
+$overlay-light: linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.1) 100%);
+$overlay-dark: linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 100%);
+
+// Breakpoints
+$breakpoint-xs: 480px;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+// @Media Query Style Variables
+$breakpoint-desktop: 1200px;
+$breakpoint-laptop: 992px;
+$breakpoint-tablet: 768px;
+$breakpoint-mobile: 576px;
+$breakpoint-sm-mobile: 399px;

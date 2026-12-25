@@ -40,7 +40,7 @@ const AddOnsImageSlide = () => {
           <div className={styles.divider}></div>
           {/* <h1 className={styles.title}>------ Global Icon of Indian Hospitality -------</h1> */}
           <h1 className={styles.title}>
-            <span className={styles.titleText}>Global Icon of Indian Hospitality</span>
+            <span className={styles.titleText}>Global Icon of Luxury Hospitality</span>
           </h1>
           <div className={styles.divider}></div>
           <p className={styles.description}>

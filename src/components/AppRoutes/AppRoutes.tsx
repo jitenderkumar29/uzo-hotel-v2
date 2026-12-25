@@ -1,44 +1,31 @@
-// components/AppRoutes.tsx
+"use client";
 
-'use client';  // This makes the component client-side only (for using hooks like usePathname)
+import { FC } from "react";
+import { usePathname } from "next/navigation";
 
-import { usePathname } from 'next/navigation'; // Hook to get the current pathname
-import { FC } from 'react';
-
-
-import HomePage from '@/pages/HomePage/HomePage';
-// import Book from '@/pages/Book/Book';
-// import HotelBooking from '@/pages/HotelBooking/HotelBooking';
+import HomePage from "@/pages/HomePage/HomePage";
+import Book from "@/pages/Book/Book";
+// import HotelBooking from "@/pages/HotelBooking/HotelBooking";
 
 interface Page {
   Link: string;
   View: React.ComponentType;
 }
 
-// interface AppRoutesProps {
-//   login: boolean; // Assuming login state is passed to this component
-// }
-
-// const AppRoutes: FC<AppRoutesProps> = ({ login }) => {
 const AppRoutes: FC = () => {
-  const pathname = usePathname(); // Get the current path from the URL
+  const pathname = usePathname();
 
-  // Define the pages and their corresponding components
   const pages: Page[] = [
-    // { Link: '/', View: HomePage },
-    // { Link: '/book', View: Book },
-    // { Link: '/hotelBooking', View: HotelBooking },
-    // { Link: '/searchBarMultiple', View: SearchBarMultiple },
+    { Link: "/", View: HomePage },
+    { Link: "/book", View: Book },
+    // { Link: "/hotelBooking", View: HotelBooking },
   ];
 
-  // Find the matching page based on the current path
   const matchedPage = pages.find((page) => page.Link === pathname);
 
-  // Default to a 404 page if no match is found
-  const View = matchedPage?.View ?? HomePage;
-  // const View = matchedPage?.View ?? (() => <div>404 - Page Not Found</div>);
+  const View = matchedPage?.View ?? (() => <div>404 - Page Not Found</div>);
 
-  return <View />; // Render the matched component
+  return <View />;
 };
 
 export default AppRoutes;

@@ -1,7 +1,5 @@
 "use client";
 
-import styles from "./HomePage.module.scss";
-
 import AddOns from "@/components/AddOns/AddOns";
 import AddOns2 from "@/components/AddOns2/AddOns2";
 import AddOnsImageSlide from "@/components/AddOnsImageSlide/AddOnsImageSlide";
@@ -21,6 +19,7 @@ import ImagePaginationThree from "@/components/ImagePaginationThree/ImagePaginat
 import HeroVideo from "@/components/Home/HeroVideo/HeroVideo";
 import HeaderTrans from "@/components/Headers/HeaderTrans/HeaderTrans";
 import HeaderTopTrans from "@/components/Headers/HeaderTopTrans/HeaderTopTrans";
+import WelcomeVideoZymbola from "@/components/VideoPlayers/WelcomeVideoZymbola/WelcomeVideoZymbola";
 
 const HomePage = () => {
   return (
@@ -30,7 +29,7 @@ const HomePage = () => {
 
         <HeaderTrans />
 
-        <div className={styles.divider} />
+        {/* <div className={styles.divider} /> */}
 
         <HeaderTopTrans />
 
@@ -39,6 +38,19 @@ const HomePage = () => {
         <AddOnsImageSlide />
         <HeroGallery />
         <ImagePagination />
+        <WelcomeVideoZymbola
+          title=""
+          titleHighlight=""
+          subtitle=""
+          videoSrc="/videos/zymbola_home_video.mp4"
+          logoSrc="/icons/logo_video.png"
+          appStoreLink="/"
+          playStoreLink="/"
+          className="custom-hero"
+          muted={true}
+          showAppStore={false}
+          showPlayStore={false}
+        />
         <ImagePaginationThree />
         <AddOns2 />
         <ImagePaginationTwo />

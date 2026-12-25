@@ -1,37 +1,66 @@
-@use "sass:color";
+@use "@/styles/variables" as *;
+/* Homepage banner wrapper */
+.containerMultiple {
+  position: relative;
+  margin: 0 auto 1rem;
+  padding: 2rem 0rem;
+  width: 100%;
+  min-height: 250px;
+  height: auto;
+  // background-image: url("/images/HomePage_Non-Logged-in-User.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  overflow: visible;
+}
 
-$blue: #0968c8;
-$ink: #20232a;
-$muted: #6b7079;
-$line: #e0e3e8;
+.containerSearchBar {
+  position: relative;
+  margin-top: 250px;
+  overflow: visible;
+}
 
 .searchSection {
   position: relative;
-  width: 100%;
+  max-width: $max-width;
+  // width: 100%;
   min-height: 218px;
-  padding: 16px clamp(16px, 3.2vw, 56px) 24px;
-  background: linear-gradient(110deg, #180b65 0%, #28258b 45%, #3a57bd 100%);
+  padding: 1rem 0.5rem;
+  // padding: 16px clamp(16px, 3.2vw, 56px) 24px;
+  // background: linear-gradient(110deg, #180b65 0%, #28258b 45%, #3a57bd 100%);
   background-position: center;
   background-size: cover;
   color: #fff;
-  isolation: isolate;
+  isolation: auto;
   font-family: inherit;
   box-sizing: border-box;
+  overflow: visible;
 
-  * { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+  }
 }
 
-.inner { width: min(100%, 1720px); margin: 0 auto; }
+.inner {
+  position: relative;
+  width: min(100%, 1720px);
+  margin: 0 auto;
+  overflow: visible;
+}
 
 .tabs {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.3vw, 42px);
+  gap: clamp(18px, 2.3vw, 30px);
+  // gap: clamp(18px, 2.3vw, 42px);
   min-height: 54px;
   padding: 0 24px 10px;
   overflow-x: auto;
   scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .tab {
@@ -43,17 +72,26 @@ $line: #e0e3e8;
   padding: 7px 0 11px;
   border: 0;
   background: transparent;
-  color: rgba(255,255,255,.92);
+  color: rgba(255, 255, 255, .92);
   font-size: clamp(14px, 1.05vw, 20px);
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   transition: opacity .2s, transform .2s;
-  &:hover { opacity: .8; transform: translateY(-1px); }
-  svg { flex: 0 0 auto; }
+
+  &:hover {
+    opacity: .8;
+    transform: translateY(-1px);
+  }
+
+  svg {
+    flex: 0 0 auto;
+  }
 }
+
 .activeTab {
   font-weight: 700;
+
   &::after {
     content: "";
     position: absolute;
@@ -69,10 +107,10 @@ $line: #e0e3e8;
 
 .searchPanel {
   position: relative;
-  z-index: 3;
   width: 100%;
-  min-height: 106px;
-  padding: 12px;
+  overflow: visible;
+  // min-height: 86px;
+  padding: 5px;
   border-radius: 999px;
   background: #fff;
   box-shadow: 0 10px 32px rgba(21, 17, 40, .08);
@@ -80,17 +118,30 @@ $line: #e0e3e8;
 }
 
 .searchForm {
+  position: relative;
   display: grid;
   align-items: stretch;
-  min-height: 82px;
+  overflow: visible;
+  // min-height: 82px;
   gap: 0;
   width: 100%;
 }
 
-.statusForm { grid-template-columns: minmax(125px, .78fr) minmax(180px, 1.45fr) minmax(180px, 1.45fr) minmax(185px, 1.25fr) minmax(180px, 1.05fr); }
-.flightForm { grid-template-columns: minmax(125px, .82fr) minmax(170px, 1.3fr) minmax(150px, 1.1fr) minmax(140px, 1fr) minmax(140px, 1fr) minmax(170px, 1.25fr) minmax(135px, .9fr) minmax(145px, 1.05fr); }
-.pranaamForm { grid-template-columns: minmax(125px, .85fr) minmax(140px, .95fr) minmax(140px, .95fr) minmax(170px, 1.3fr) minmax(100px, .8fr) minmax(120px, .9fr); }
-.hotelForm { grid-template-columns: minmax(230px, 1.55fr) minmax(150px, 1.1fr) minmax(150px, 1.1fr) minmax(220px, 1.35fr) minmax(200px, 1.25fr); }
+.statusForm {
+  grid-template-columns: minmax(125px, .78fr) minmax(180px, 1.45fr) minmax(180px, 1.45fr) minmax(185px, 1.25fr) minmax(180px, 1.05fr);
+}
+
+.flightForm {
+  grid-template-columns: minmax(125px, .82fr) minmax(170px, 1.3fr) minmax(150px, 1.1fr) minmax(140px, 1fr) minmax(140px, 1fr) minmax(170px, 1.25fr) minmax(135px, .9fr) minmax(145px, 1.05fr);
+}
+
+.pranaamForm {
+  grid-template-columns: minmax(125px, .85fr) minmax(140px, .95fr) minmax(140px, .95fr) minmax(170px, 1.3fr) minmax(100px, .8fr) minmax(120px, .9fr);
+}
+
+.hotelForm {
+  grid-template-columns: minmax(230px, 1.55fr) minmax(150px, 1.1fr) minmax(150px, 1.1fr) minmax(220px, 1.35fr) minmax(200px, 1.25fr);
+}
 
 .field {
   position: relative;
@@ -101,21 +152,28 @@ $line: #e0e3e8;
   padding: 8px clamp(12px, 1.5vw, 28px);
   border-right: 1px solid $line;
 }
+
 .fieldLabel {
   display: block;
   margin-bottom: 4px;
   color: $muted;
-  font-size: clamp(11px, .82vw, 14px);
+  font-size: 15px;
+  // font-size: clamp(12px, .82vw, 15px);
   line-height: 1.25;
   font-weight: 400;
   white-space: nowrap;
 }
-.fieldValue, .textInput, .dateValue input, .placeholder {
+
+.fieldValue,
+.textInput,
+.dateValue input,
+.placeholder {
   color: $ink;
   font-size: clamp(14px, 1.02vw, 20px);
   line-height: 1.3;
   font-weight: 500;
 }
+
 .fieldButton {
   display: flex;
   align-items: center;
@@ -128,10 +186,26 @@ $line: #e0e3e8;
   background: transparent;
   text-align: left;
   cursor: pointer;
-  .fieldValue { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  > svg { display: none; color: $muted; flex: 0 0 auto; }
-  &:focus-visible { outline: 2px solid $blue; outline-offset: 4px; border-radius: 4px; }
+
+  .fieldValue {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  >svg {
+    display: none;
+    color: $muted;
+    flex: 0 0 auto;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
 }
+
 .textInput {
   display: block;
   width: 100%;
@@ -140,13 +214,22 @@ $line: #e0e3e8;
   border: 0;
   outline: 0;
   background: transparent;
-  &::placeholder { color: #858993; font-weight: 400; }
-  &:focus { outline: 0; }
+
+  &::placeholder {
+    color: #858993;
+    font-weight: 400;
+  }
+
+  &:focus {
+    outline: 0;
+  }
 }
+
 .dateValue {
   display: flex;
   align-items: center;
   min-width: 0;
+
   input {
     width: 100%;
     min-width: 0;
@@ -155,16 +238,43 @@ $line: #e0e3e8;
     outline: 0;
     background: transparent;
     font-family: inherit;
-    &::-webkit-calendar-picker-indicator { opacity: .65; cursor: pointer; }
+
+    &::-webkit-calendar-picker-indicator {
+      opacity: .65;
+      cursor: pointer;
+    }
   }
 }
-.dateIcon { display: none; color: $muted; margin-right: 6px; flex-shrink: 0; }
-.dropdownWrap { position: relative; min-width: 0; }
+
+.dateIcon {
+  display: none;
+  color: $muted;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.dropdownWrap {
+  position: relative;
+  min-width: 0;
+  z-index: 1;
+  overflow: visible;
+}
+
+/* Any expanded dropdown is raised above adjacent fields and page content. */
+.dropdownWrap:has([aria-expanded="true"]),
+.dropdownWrap.dropdownOpen,
+.dropdownWrap[data-dropdown-placement] {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+
 .dropdownMenu {
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% + 8px);
+  bottom: auto;
   left: 0;
-  z-index: 20;
+  z-index: 2147483647 !important;
   width: max(100%, 230px);
   max-height: 320px;
   overflow: auto;
@@ -176,6 +286,41 @@ $line: #e0e3e8;
   color: $ink;
   animation: menuIn .14s ease-out;
 }
+
+/* Placement is calculated from the actual available space at open time. */
+.dropdownWrap[data-dropdown-placement="top"] .dropdownMenu,
+.dropdownWrap[data-dropdown-placement="top"] .foodAirportDropdown,
+.dropdownWrap[data-dropdown-placement="top"] .trainClassMenu {
+  top: auto !important;
+  bottom: calc(100% + 8px) !important;
+}
+
+.dropdownWrap[data-dropdown-placement="bottom"] .dropdownMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] .foodAirportDropdown,
+.dropdownWrap[data-dropdown-placement="bottom"] .trainClassMenu {
+  top: calc(100% + 8px) !important;
+  bottom: auto !important;
+}
+
+/* Keep every popup above its neighboring search fields. */
+.dropdownWrap .dropdownMenu,
+.dropdownWrap .foodAirportDropdown,
+.dropdownWrap .trainClassMenu {
+  z-index: 2147483647 !important;
+  overscroll-behavior: contain;
+}
+
+/* Fields that establish their own stacking contexts must be raised as well. */
+.searchSection .pranaamRouteField,
+.searchSection .pranaamAirportField,
+.searchSection .travellersClassField,
+.searchSection .holidayGuestsField,
+.searchSection .holidayFilterField,
+.searchSection .trainLocationField,
+.searchSection .trainClassField {
+  overflow: visible;
+}
+
 .dropdownItem {
   display: flex;
   align-items: center;
@@ -189,10 +334,23 @@ $line: #e0e3e8;
   text-align: left;
   font-size: 15px;
   cursor: pointer;
-  &:hover, &:focus-visible { background: #f1f5fb; outline: 0; }
-  svg { flex-shrink: 0; }
+
+  &:hover,
+  &:focus-visible {
+    background: #f1f5fb;
+    outline: 0;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
 }
-.selectedItem { background: #eef3fb; font-weight: 600; }
+
+.selectedItem {
+  background: #eef3fb;
+  font-weight: 600;
+}
+
 .searchButton {
   align-self: center;
   justify-self: stretch;
@@ -206,22 +364,55 @@ $line: #e0e3e8;
   padding: 0 18px;
   border: 0;
   border-radius: 999px;
-  background: $blue;
+  background: $light-accent;
   color: #fff;
-  font-size: clamp(14px, 1.05vw, 20px);
+  font-size: clamp(24px, 1.05vw, 24px);
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   transition: background .2s, transform .2s, box-shadow .2s;
-  &:hover { background: color.adjust($blue, $lightness: -7%); box-shadow: 0 6px 18px rgba(9,104,200,.22); }
-  &:active { transform: scale(.985); }
-  &:focus-visible { outline: 3px solid #9dcaff; outline-offset: 3px; }
-  svg { flex: 0 0 auto; }
+
+  &:hover {
+    background: $dark-accent;
+    box-shadow: 0 6px 18px rgba(9, 104, 200, .22);
+  }
+
+  &:active {
+    transform: scale(.985);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #9dcaff;
+    outline-offset: 3px;
+  }
+
+  svg {
+    flex: 0 0 auto;
+  }
 }
-.locationField { position: relative; min-width: 0; display: flex; align-items: stretch; }
-.locationField .field { flex: 1; padding-right: 30px; }
-.locationPair { position: relative; display: flex; min-width: 0; }
-.locationPair > .locationField { flex: 1; }
+
+.locationField {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.locationField .field {
+  flex: 1;
+  padding-right: 30px;
+}
+
+.locationPair {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.locationPair>.locationField {
+  flex: 1;
+}
+
 .swapButton {
   position: absolute;
   right: -11px;
@@ -237,23 +428,65 @@ $line: #e0e3e8;
   color: #454951;
   cursor: pointer;
   transform: translateY(-50%);
-  &:hover { color: $blue; background: #f3f7fc; }
+
+  &:hover {
+    color: $blue;
+    background: #f3f7fc;
+  }
 }
+
 .routeField {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
   align-items: center;
   min-width: 0;
-  .field { border: 0; padding: 8px 12px; }
-  > svg { color: #252932; justify-self: center; }
+
+  .field {
+    border: 0;
+    padding: 8px 12px;
+  }
+
+  >svg {
+    color: #252932;
+    justify-self: center;
+  }
 }
-.disabledField { opacity: .65; }
-.placeholder { color: #888d96; font-weight: 400; }
-.hotelDestination { position: relative; }
-.hotelDestination .dropdownMenu { top: calc(100% + 14px); width: min(450px, 90vw); }
-.hotelDestination .dropdownItem { justify-content: flex-start; gap: 15px; padding: 18px 22px; }
-.hotelDestination .dropdownItem svg { color: #8a9099; }
-.counterMenu { width: 290px; left: auto; right: 0; padding: 14px 18px; }
+
+.disabledField {
+  opacity: .65;
+}
+
+.placeholder {
+  color: #888d96;
+  font-weight: 400;
+}
+
+.hotelDestination {
+  position: relative;
+}
+
+.hotelDestination .dropdownMenu {
+  top: calc(100% + 8px);
+  width: min(450px, 90vw);
+}
+
+.hotelDestination .dropdownItem {
+  justify-content: flex-start;
+  gap: 15px;
+  padding: 18px 22px;
+}
+
+.hotelDestination .dropdownItem svg {
+  color: #8a9099;
+}
+
+.counterMenu {
+  width: 290px;
+  left: auto;
+  right: 0;
+  padding: 14px 18px;
+}
+
 .counterRow {
   display: flex;
   align-items: center;
@@ -262,7 +495,13 @@ $line: #e0e3e8;
   padding: 13px 0;
   color: $ink;
   font-size: 15px;
-  > div { display: flex; align-items: center; gap: 14px; }
+
+  >div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
   button {
     display: grid;
     place-items: center;
@@ -273,10 +512,18 @@ $line: #e0e3e8;
     background: #fff;
     color: $blue;
     cursor: pointer;
-    &:hover { background: #f1f6fc; }
-    &:disabled { opacity: .35; cursor: not-allowed; }
+
+    &:hover {
+      background: #f1f6fc;
+    }
+
+    &:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
   }
 }
+
 .doneButton {
   width: 100%;
   margin-top: 8px;
@@ -288,6 +535,7 @@ $line: #e0e3e8;
   font-weight: 600;
   cursor: pointer;
 }
+
 .locationSearch {
   display: flex;
   align-items: center;
@@ -297,10 +545,28 @@ $line: #e0e3e8;
   border: 1px solid #e1e5eb;
   border-radius: 7px;
   color: #7b828d;
-  input { width: 100%; border: 0; outline: 0; color: $ink; background: transparent; font: inherit; }
+
+  input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    color: $ink;
+    background: transparent;
+    font: inherit;
+  }
 }
-.inlineIcon { flex: 0 0 auto; color: $muted; }
-.emptyResult { padding: 14px 18px; color: $muted; font-size: 14px; }
+
+.inlineIcon {
+  flex: 0 0 auto;
+  color: $muted;
+}
+
+.emptyResult {
+  padding: 14px 18px;
+  color: $muted;
+  font-size: 14px;
+}
+
 .belowContent {
   position: absolute;
   right: 0;
@@ -309,52 +575,2565 @@ $line: #e0e3e8;
   display: flex;
   height: 5px;
   overflow: hidden;
-  span { flex: 1; background: #2195b3; }
-  span:nth-child(2) { background: #773db6; }
-  span:nth-child(3) { background: #d34d65; }
+
+  span {
+    flex: 1;
+    background: #2195b3;
+  }
+
+  span:nth-child(2) {
+    background: #773db6;
+  }
+
+  span:nth-child(3) {
+    background: #d34d65;
+  }
 }
+
 @keyframes menuIn {
-  from { opacity: 0; transform: translateY(-5px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 1500px) {
-  .searchSection { padding-inline: 24px; }
-  .tabs { padding-inline: 12px; }
-  .statusForm, .flightForm, .pranaamForm, .hotelForm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .searchButton { min-height: 58px; height: auto; }
+  .searchSection {
+    padding-inline: 24px;
+  }
+
+  .tabs {
+    padding-inline: 12px;
+  }
+
+  .statusForm,
+  .flightForm,
+  .pranaamForm,
+  .hotelForm {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .searchButton {
+    min-height: 58px;
+    height: auto;
+  }
 }
+
 @media (max-width: 1100px) {
-  .searchPanel { border-radius: 28px; }
-  .flightForm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .pranaamForm, .hotelForm, .statusForm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .searchButton { grid-column: 1 / -1; margin: 10px 0 0; min-height: 54px; }
+  .searchPanel {
+    border-radius: 28px;
+  }
+
+  .flightForm {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pranaamForm,
+  .hotelForm,
+  .statusForm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .searchButton {
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+    min-height: 54px;
+  }
 }
+
 @media (max-width: 900px) {
-  .searchSection { padding: 12px 16px 22px; }
-  .tabs { gap: 24px; min-height: 52px; }
-  .searchPanel { border-radius: 26px; padding: 12px; }
-  .statusForm, .flightForm, .pranaamForm, .hotelForm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .field { min-height: 66px; }
-  .field:nth-child(even) { border-right: 0; }
-  .searchButton { grid-column: 1 / -1; }
+  .searchSection {
+    padding: 12px 16px 22px;
+  }
+
+  .tabs {
+    gap: 24px;
+    min-height: 52px;
+  }
+
+  .searchPanel {
+    border-radius: 26px;
+    padding: 12px;
+  }
+
+  .statusForm,
+  .flightForm,
+  .pranaamForm,
+  .hotelForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field {
+    min-height: 66px;
+  }
+
+  .field:nth-child(even) {
+    border-right: 0;
+  }
+
+  .searchButton {
+    grid-column: 1 / -1;
+  }
 }
+
 @media (max-width: 560px) {
-  .searchSection { padding: 8px 12px 20px; }
-  .tabs { gap: 22px; padding: 0 4px 8px; }
-  .tab { font-size: 14px; gap: 7px; }
-  .tab svg { width: 19px; height: 19px; }
-  .searchPanel { padding: 8px; border-radius: 22px; }
-  .statusForm, .flightForm, .pranaamForm, .hotelForm { grid-template-columns: minmax(0, 1fr); }
-  .field, .field:nth-child(even) { min-height: 62px; padding: 8px 14px; border-right: 0; border-bottom: 1px solid $line; }
-  .fieldLabel { font-size: 12px; }
-  .fieldValue, .textInput, .dateValue input, .placeholder { font-size: 16px; }
-  .fieldButton > svg { display: block; }
-  .searchButton { grid-column: auto; margin: 8px 0 0; min-height: 52px; font-size: 16px; }
-  .locationField .field { padding-right: 34px; }
-  .dateIcon { display: block; }
-  .dateValue input { font-size: 15px; }
-  .dropdownMenu { top: calc(100% + 6px); width: 100%; min-width: 210px; }
-  .hotelDestination .dropdownMenu { width: min(350px, 88vw); }
-  .counterMenu { width: min(290px, 88vw); }
+  .searchSection {
+    padding: 8px 12px 20px;
+  }
+
+  .tabs {
+    gap: 22px;
+    padding: 0 4px 8px;
+  }
+
+  .tab {
+    font-size: 14px;
+    gap: 7px;
+  }
+
+  .tab svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .searchPanel {
+    padding: 8px;
+    border-radius: 22px;
+  }
+
+  .statusForm,
+  .flightForm,
+  .pranaamForm,
+  .hotelForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field,
+  .field:nth-child(even) {
+    min-height: 62px;
+    padding: 8px 14px;
+    border-right: 0;
+    border-bottom: 1px solid $line;
+  }
+
+  .fieldLabel {
+    font-size: 12px;
+  }
+
+  .fieldValue,
+  .textInput,
+  .dateValue input,
+  .placeholder {
+    font-size: 16px;
+  }
+
+  .fieldButton>svg {
+    display: block;
+  }
+
+  .searchButton {
+    grid-column: auto;
+    margin: 8px 0 0;
+    min-height: 52px;
+    font-size: 16px;
+  }
+
+  .locationField .field {
+    padding-right: 34px;
+  }
+
+  .dateIcon {
+    display: block;
+  }
+
+  .dateValue input {
+    font-size: 15px;
+  }
+
+  .dropdownMenu {
+    top: calc(100% + 6px);
+    width: 100%;
+    min-width: 210px;
+  }
+
+  .hotelDestination .dropdownMenu {
+    width: min(350px, 88vw);
+  }
+
+  .counterMenu {
+    width: min(290px, 88vw);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .containerMultiple {
+    padding: 2rem 4rem;
+    min-height: 220px;
+  }
+
+  .containerSearchBar {
+    margin-top: 150px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .containerMultiple {
+    padding: 1rem;
+    min-height: 180px;
+    margin-bottom: 0;
+    background-position: center;
+  }
+
+  .containerSearchBar {
+    margin-top: 100px;
+  }
+}
+
+/* Flight-status date dropdown */
+.dateOptionValue {
+  color: #858993;
+  font-size: 13px;
+  font-weight: 400;
+  margin-left: 3px;
+}
+
+.fieldButton .fieldValue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fieldButton .inlineIcon {
+  flex-shrink: 0;
+}
+
+/* Route-based flight status search layout */
+.statusRouteForm {
+  grid-template-columns: minmax(125px, .72fr) minmax(340px, 2.05fr) minmax(225px, 1.2fr) minmax(205px, 1.15fr);
+}
+
+.routeSearchByField {
+  border-right: 1px solid $line;
+}
+
+.routeField {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+  align-items: stretch;
+  min-width: 0;
+  padding: 8px 14px;
+  border-right: 1px solid $line;
+}
+
+.routeEndpoint {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 10px;
+
+  .fieldLabel {
+    margin-bottom: 4px;
+  }
+
+  .fieldButton {
+    min-height: 28px;
+  }
+
+  .fieldButton>svg {
+    display: none;
+  }
+}
+
+.routeSwapButton {
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #252932;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: $blue;
+    background: #f1f6fc;
+    outline: 0;
+  }
+}
+
+.routeDateButton {
+  min-height: 28px;
+
+  .fieldValue {
+    font-weight: 500;
+  }
+
+  >svg {
+    display: none;
+  }
+}
+
+.statusRouteForm .searchButton {
+  margin-left: 12px;
+}
+
+@media (max-width: 1500px) {
+  .statusRouteForm {
+    grid-template-columns: minmax(125px, .75fr) minmax(300px, 1.8fr) minmax(210px, 1.1fr) minmax(180px, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .statusRouteForm {
+    grid-template-columns: minmax(140px, .8fr) minmax(0, 2fr);
+  }
+
+  .statusRouteForm .searchButton {
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .statusRouteForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statusRouteForm .routeField {
+    grid-column: 1 / -1;
+    min-height: 76px;
+  }
+
+  .statusRouteForm .routeDateButton {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .statusRouteForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .statusRouteForm .routeField {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+    min-height: 72px;
+    padding: 8px 4px;
+    border-bottom: 1px solid $line;
+  }
+
+  .routeEndpoint {
+    padding: 0 8px;
+  }
+
+  .routeSwapButton {
+    width: 28px;
+    height: 28px;
+  }
+
+  .statusRouteForm .searchButton {
+    grid-column: auto;
+  }
+}
+
+/* Flight-number based flight status search */
+.statusFlightNumberForm {
+  grid-template-columns: minmax(125px, .78fr) minmax(205px, 1.35fr) minmax(175px, 1.2fr) minmax(205px, 1.25fr) minmax(170px, 1.1fr);
+}
+
+.airlineField,
+.flightNumberField {
+  min-width: 0;
+}
+
+.airlineSelectButton {
+  min-height: 30px;
+  gap: 12px;
+
+  >svg {
+    display: none;
+  }
+}
+
+.airlineSelectedName {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: $ink;
+  font-size: clamp(14px, 1.02vw, 20px);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.airlineLogo {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+}
+
+.airlineDropdownMenu {
+  top: calc(100% + 22px);
+  width: min(450px, 88vw);
+  max-height: 550px;
+  padding: 0;
+  border-color: #d8dbe0;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(15, 25, 45, .16);
+}
+
+.airlineDropdownHeading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 20px 24px 16px;
+  background: #fff;
+  color: #747983;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+}
+
+.airlineDropdownItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 24px;
+  border: 0;
+  background: #fff;
+  color: #343840;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: #f1f5fb;
+    outline: 0;
+  }
+
+  >svg {
+    flex: 0 0 auto;
+    color: #333942;
+  }
+}
+
+.airlineDropdownInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.airlineDropdownItem.selectedItem {
+  background: #eef3fb;
+}
+
+.statusFlightNumberForm .routeDateButton .inlineIcon {
+  display: none;
+}
+
+@media (max-width: 1500px) {
+  .statusFlightNumberForm {
+    grid-template-columns: minmax(120px, .75fr) minmax(190px, 1.3fr) minmax(160px, 1.15fr) minmax(190px, 1.2fr) minmax(150px, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .statusFlightNumberForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statusFlightNumberForm .searchButton {
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .statusFlightNumberForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .statusFlightNumberForm .searchButton {
+    grid-column: auto;
+  }
+
+  .airlineDropdownMenu {
+    width: min(450px, 88vw);
+  }
+
+  .airlineDropdownItem {
+    min-height: 64px;
+    padding: 12px 16px;
+  }
+
+  .airlineDropdownHeading {
+    padding: 16px;
+  }
+}
+
+/* Flight booking travellers and cabin-class selector */
+.travellersClassField {
+  position: relative;
+  z-index: 1004;
+}
+
+.travellersClassMenu {
+  left: auto;
+  right: 0;
+  width: min(450px, 90vw);
+  max-height: none;
+  overflow: visible;
+  padding: 14px 24px 26px;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(15, 25, 45, .16);
+}
+
+.travellerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 82px;
+  color: $ink;
+}
+
+.travellerDescription {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  strong {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  span {
+    color: $muted;
+    font-size: 13px;
+  }
+}
+
+.travellerControls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: $ink;
+
+  >span {
+    min-width: 12px;
+    text-align: center;
+    font-size: 15px;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #d8dce3;
+    border-radius: 50%;
+    background: #fff;
+    color: #454951;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      border-color: $blue;
+      color: $blue;
+    }
+
+    &:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.travelClassHeading {
+  margin: 16px 0 18px;
+  color: $ink;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.travelClassOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.travelClassOption {
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #f2f3f5;
+  color: $ink;
+  font-size: 15px;
+  cursor: pointer;
+
+  &:hover {
+    background: #e8edf5;
+  }
+}
+
+.travelClassOptionSelected {
+  border-color: #343434;
+  background: #fff;
+}
+
+.travellersDoneButton {
+  display: block;
+  min-width: 140px;
+  margin: 28px 0 0 auto;
+  padding: 17px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #292929;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: #111;
+  }
+}
+
+@media (max-width: 560px) {
+  .travellersClassMenu {
+    right: -8px;
+    width: min(450px, 88vw);
+    padding: 12px 16px 20px;
+  }
+
+  .travellerRow {
+    min-height: 72px;
+  }
+
+  .travellerControls {
+    gap: 9px;
+
+    button {
+      width: 34px;
+      height: 34px;
+    }
+  }
+}
+
+/* One-way flight booking: spread the remaining fields across the full bar */
+.flightOneWayForm {
+  grid-template-columns: minmax(120px, .85fr) minmax(170px, 1.35fr) minmax(150px, 1.2fr) minmax(145px, 1.1fr) minmax(170px, 1.25fr) minmax(135px, .95fr) minmax(150px, 1.1fr);
+}
+
+@media (max-width: 1500px) {
+  .flightOneWayForm {
+    grid-template-columns: minmax(115px, .8fr) minmax(150px, 1.25fr) minmax(135px, 1.15fr) minmax(130px, 1fr) minmax(155px, 1.2fr) minmax(125px, .9fr) minmax(135px, 1.05fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .flightOneWayForm {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .flightOneWayForm .searchButton {
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .flightOneWayForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .flightOneWayForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flightOneWayForm .searchButton {
+    grid-column: auto;
+  }
+}
+
+/* Swagatam search bar — isolated styles, other search modes remain unchanged */
+.pranaamForm {
+  grid-template-columns:
+    minmax(125px, .82fr) minmax(145px, .95fr) minmax(145px, .95fr) minmax(390px, 2.35fr) minmax(105px, .75fr) minmax(125px, .85fr) minmax(155px, 1.05fr);
+  align-items: stretch;
+}
+
+.pranaamForm .field {
+  min-width: 0;
+}
+
+.pranaamForm .searchButton {
+  min-width: 145px;
+}
+
+.pranaamRouteField {
+  position: relative;
+  z-index: 1003;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+  align-items: stretch;
+  min-width: 0;
+  overflow: visible;
+  border-right: 1px solid $line;
+}
+
+.pranaamAirportField {
+  position: relative;
+  z-index: 1004;
+  min-width: 0;
+  padding-inline: 18px;
+  border-right: 0;
+
+  &:focus-within {
+    z-index: 10030;
+  }
+
+  .dropdownWrap {
+    z-index: 10031;
+  }
+}
+
+.pranaamAirportInput {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: $ink;
+  font: inherit;
+  font-size: clamp(14px, 1.02vw, 20px);
+  font-weight: 500;
+
+  &::placeholder {
+    color: $muted;
+    opacity: 1;
+  }
+
+  &:focus {
+    outline: 0;
+  }
+}
+
+.pranaamRouteArrow {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  color: #20232a;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.pranaamAirportMenu {
+  top: calc(100% + 34px);
+  left: -18px;
+  z-index: 10020;
+  width: min(450px, 88vw);
+  max-height: 550px;
+  padding: 0;
+  border-color: #d8dbe0;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(15, 25, 45, .16);
+}
+
+.pranaamAirportHeading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 22px 26px 14px;
+  background: #fff;
+  color: #747983;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+}
+
+.pranaamAirportItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 82px;
+  padding: 14px 26px;
+  border: 0;
+  background: #fff;
+  color: #343840;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: #f1f5fb;
+    outline: 0;
+  }
+}
+
+.pranaamAirportInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+
+  strong {
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    overflow: hidden;
+    color: #747983;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.pranaamAirportCode {
+  flex: 0 0 auto;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pranaamFlightsMenu {
+  left: 0;
+  width: min(350px, 85vw);
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  padding: 22px 24px;
+  color: #e34b58;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.pranaamGuestsMenu {
+  left: auto;
+  right: -12px;
+  width: min(450px, 90vw);
+  max-height: none;
+  overflow: visible;
+  padding: 12px 26px 24px;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(15, 25, 45, .16);
+}
+
+.pranaamGuestRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 82px;
+  color: $ink;
+}
+
+.pranaamGuestDescription {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  strong {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  small {
+    color: $muted;
+    font-size: 13px;
+  }
+}
+
+.pranaamGuestControls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  span {
+    min-width: 12px;
+    color: $ink;
+    text-align: center;
+    font-size: 15px;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #d8dce3;
+    border-radius: 50%;
+    background: #fff;
+    color: #454951;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      border-color: $blue;
+      color: $blue;
+    }
+
+    &:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.pranaamGuestsDone {
+  display: block;
+  min-width: 160px;
+  margin: 18px 0 0 auto;
+  padding: 17px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #292929;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: #111;
+  }
+}
+
+@media (max-width: 1500px) {
+  .pranaamForm {
+    grid-template-columns:
+      minmax(105px, .75fr) minmax(120px, .85fr) minmax(125px, .9fr) minmax(300px, 2fr) minmax(90px, .65fr) minmax(110px, .8fr) minmax(135px, .95fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .pranaamForm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pranaamRouteField {
+    grid-column: span 2;
+    min-height: 76px;
+  }
+
+  .pranaamForm .searchButton {
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+    min-height: 54px;
+  }
+}
+
+@media (max-width: 900px) {
+  .pranaamForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pranaamRouteField {
+    grid-column: 1 / -1;
+  }
+
+  .pranaamAirportField {
+    min-height: 66px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pranaamForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pranaamRouteField {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr);
+    min-height: 72px;
+    border-right: 0;
+    border-bottom: 1px solid $line;
+  }
+
+  .pranaamAirportField {
+    min-height: 62px;
+    padding: 8px 14px;
+  }
+
+  .pranaamAirportMenu {
+    top: calc(100% + 6px);
+    left: 0;
+    width: min(450px, 88vw);
+  }
+
+  .pranaamAirportItem {
+    min-height: 68px;
+    padding: 12px 16px;
+  }
+
+  .pranaamAirportHeading {
+    padding: 16px;
+  }
+
+  .pranaamGuestsMenu {
+    right: -8px;
+    width: min(450px, 88vw);
+    padding: 12px 16px 20px;
+  }
+
+  .pranaamGuestRow {
+    min-height: 72px;
+  }
+
+  .pranaamGuestControls {
+    gap: 9px;
+
+    button {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  .pranaamGuestsDone {
+    min-width: 140px;
+    padding: 14px 22px;
+  }
+
+  .pranaamFlightsMenu {
+    width: min(350px, 88vw);
+  }
+
+  .pranaamForm .searchButton {
+    grid-column: auto;
+    margin: 8px 0 0;
+    min-height: 52px;
+  }
+}
+
+/* Keep the previous Duty Free grid exactly as it was before the Swagatam split */
+.dutyFreeForm {
+  grid-template-columns:
+    minmax(125px, .85fr) minmax(140px, .95fr) minmax(140px, .95fr) minmax(170px, 1.3fr) minmax(100px, .8fr) minmax(120px, .9fr);
+}
+
+@media (max-width: 1500px) {
+  .dutyFreeForm {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .dutyFreeForm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .dutyFreeForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .dutyFreeForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Swagatam Flights Dropdown */
+.pranaamFlightsButton {
+  min-height: 30px;
+  width: 100%;
+  cursor: pointer;
+
+  >svg {
+    display: block !important;
+    flex-shrink: 0;
+  }
+}
+
+.pranaamFlightsMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10000;
+
+  width: min(350px, 85vw);
+  min-height: 80px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 22px 24px;
+
+  border: 1px solid #e6e8ed;
+  border-radius: 10px;
+
+  background: #fff;
+  color: #e34b58;
+
+  font-size: 17px;
+  white-space: nowrap;
+
+  box-shadow: 0 12px 32px rgba(15, 25, 45, 0.18);
+}
+
+/* =========================================
+   BUS SEARCH FORM
+========================================= */
+
+.busForm {
+  grid-template-columns:
+    minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(145px, .85fr);
+
+  .locationPair {
+    border-right: 1px solid $line;
+  }
+
+  .field {
+    min-width: 0;
+  }
+
+  .searchButton {
+    min-width: 0;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1500px) {
+  .busForm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .busForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .searchButton {
+      grid-column: 1 / -1;
+      margin: 10px 0 0;
+      min-height: 54px;
+    }
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 900px) {
+  .busForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .busForm {
+    grid-template-columns: minmax(0, 1fr);
+
+    .locationPair {
+      border-right: 0;
+      border-bottom: 1px solid $line;
+    }
+
+    .searchButton {
+      grid-column: auto;
+      margin: 8px 0 0;
+      min-height: 52px;
+    }
+  }
+}
+
+/* =========================================
+   HOLIDAYS SEARCH FORM
+========================================= */
+.holidayForm {
+  /* Five search fields + Search button stay in one desktop row. */
+  grid-template-columns:
+    minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, .95fr) minmax(150px, .9fr);
+  align-items: center;
+
+  >.field,
+  >.holidayGuestsField {
+    min-width: 0;
+  }
+
+  .searchButton {
+    grid-column: auto;
+    justify-self: stretch;
+    align-self: center;
+    width: calc(100% - 20px);
+    min-width: 0;
+    height: 68px;
+    margin: 0 8px 0 12px;
+  }
+}
+
+.holidayGuestsField,
+.holidayFilterField {
+  position: relative;
+  z-index: 1004;
+}
+
+.holidayFiltersMenu {
+  left: auto;
+  right: -12px;
+  width: min(450px, 92vw);
+  max-height: none;
+  overflow: visible;
+  padding: 0 24px 20px;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(15, 25, 45, .2);
+  color: #292929;
+}
+
+.holidayFiltersHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 24px;
+  font-size: 21px;
+  font-weight: 500;
+
+  button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #666;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
+.holidayFilterGroup {
+  margin-bottom: 26px;
+}
+
+.holidayFilterTitle {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 16px;
+
+  strong {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  span {
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+
+.holidayRange {
+  position: relative;
+  height: 20px;
+  margin: 0 12px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: 0;
+    left: 0;
+    height: 5px;
+    border-radius: 8px;
+    background: #32a9e9;
+  }
+
+  input[type="range"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    pointer-events: none;
+
+    &::-webkit-slider-runnable-track {
+      height: 5px;
+      background: transparent;
+    }
+
+    &::-moz-range-track {
+      height: 5px;
+      background: transparent;
+    }
+
+    &::-webkit-slider-thumb {
+      width: 24px;
+      height: 24px;
+      margin-top: -9px;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 2px solid #aaa;
+      border-radius: 50%;
+      background: #fff;
+      cursor: grab;
+      pointer-events: auto;
+    }
+
+    &::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #aaa;
+      border-radius: 50%;
+      background: #fff;
+      cursor: grab;
+      pointer-events: auto;
+    }
+  }
+}
+
+.holidayRangeLabels {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 12px;
+  color: #333;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.holidayCategoryTitle {
+  display: block;
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.holidayCategoryOptions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.holidayCategoryOption {
+  min-height: 56px;
+  padding: 8px 5px;
+  border: 1px solid #dedede;
+  border-radius: 9px;
+  background: #fff;
+  color: #252525;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #34266f;
+  }
+}
+
+.holidayCategorySelected {
+  border: 1.5px solid #21145d;
+}
+
+.holidayApplyButton {
+  width: 100%;
+  min-height: 60px;
+  border: 0;
+  border-radius: 9px;
+  background: #ed2d32;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+
+  &:hover {
+    background: #d92127;
+  }
+}
+
+@media (max-width: 1500px) {
+  .holidayForm {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .holidayForm>.field {
+    padding-inline: clamp(8px, 1vw, 16px);
+  }
+
+  .holidayForm .searchButton {
+    width: calc(100% - 12px);
+    margin-inline: 6px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .holidayForm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .holidayForm .searchButton {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 10px 0 0;
+    min-height: 54px;
+    height: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .holidayForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .holidayForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .holidayForm .searchButton {
+    grid-column: auto;
+    margin: 8px 0 0;
+    min-height: 52px;
+  }
+
+  .holidayFiltersMenu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    z-index: 2147483647 !important;
+    width: min(450px, calc(100vw - 24px));
+    max-height: min(90vh, 720px);
+    overflow-y: auto;
+    transform: none;
+    padding: 0 20px 18px;
+  }
+
+  .holidayCategoryOptions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .holidayCategoryOption {
+    min-height: 48px;
+    font-size: 13px;
+  }
+
+  .holidayFiltersHeader {
+    padding: 16px 0 20px;
+  }
+}
+
+/* =========================================
+   TRAIN SEARCH FORM
+========================================= */
+.trainForm {
+  grid-template-columns:
+    minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr) minmax(145px, .9fr);
+  align-items: center;
+
+  >.field {
+    min-width: 0;
+  }
+
+  .searchButton {
+    grid-column: auto;
+    width: calc(100% - 20px);
+    min-width: 0;
+    height: 68px;
+    margin: 0 8px 0 12px;
+  }
+}
+
+.trainLocationField,
+.trainClassField {
+  position: relative;
+  z-index: 1004;
+}
+
+.trainStationMenu {
+  width: min(360px, 88vw);
+  max-height: 360px;
+}
+
+.trainClassMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: -12px;
+  z-index: 10020;
+  width: min(500px, 92vw);
+  padding: 24px;
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+  background: #fdfdfd;
+  box-shadow: 0 12px 32px rgba(15, 25, 45, .2);
+  color: #333;
+  animation: menuIn .14s ease-out;
+}
+
+.trainClassGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.trainClassOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 58px;
+  padding: 10px 8px;
+  border: 1px solid #dedede;
+  border-radius: 9px;
+  background: #f7f7f7;
+  color: #333;
+  font-size: 17px;
+  font-weight: 400;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .18s, background .18s;
+
+  &:hover {
+    border-color: #28366d;
+    background: #f0f2f8;
+  }
+}
+
+.trainClassOptionSelected {
+  border: 1.5px solid #28366d;
+  background: #e8ebf2;
+}
+
+.trainClassApplyButton {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  border: 0;
+  border-radius: 9px;
+  background: #ed2d32;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+
+  &:hover {
+    background: #d92127;
+  }
+}
+
+@media (max-width: 1500px) {
+  .trainForm {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .trainForm .searchButton {
+    width: calc(100% - 12px);
+    margin-inline: 6px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .trainForm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .trainForm .searchButton {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 10px 0 0;
+    min-height: 54px;
+    height: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .trainForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .trainForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trainForm .searchButton {
+    grid-column: auto;
+    margin: 8px 0 0;
+    min-height: 52px;
+  }
+
+  .trainClassMenu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: -12px;
+    left: auto;
+    width: min(500px, calc(100vw - 24px));
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: none;
+    padding: 18px;
+  }
+
+  .trainClassGrid {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .trainClassOption {
+    min-height: 54px;
+    padding: 8px 6px;
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   CABS SEARCH FORM
+========================================= */
+.cabForm {
+  grid-template-columns:
+    minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr) minmax(145px, .9fr);
+  align-items: center;
+
+  >.field {
+    min-width: 0;
+  }
+
+  .searchButton {
+    grid-column: auto;
+    width: calc(100% - 20px);
+    min-width: 0;
+    height: 68px;
+    margin: 0 8px 0 12px;
+  }
+}
+
+@media (max-width: 1500px) {
+  .cabForm {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .cabForm .searchButton {
+    width: calc(100% - 12px);
+    margin-inline: 6px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .cabForm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cabForm .searchButton {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 10px 0 0;
+    min-height: 54px;
+    height: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .cabForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cabForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cabForm .searchButton {
+    grid-column: auto;
+    margin: 8px 0 0;
+    min-height: 52px;
+  }
+}
+
+/* =========================================
+   FOOD & BEVERAGE SEARCH FORM
+========================================= */
+.foodForm {
+  grid-template-columns:
+    minmax(220px, 1fr) minmax(260px, 1.35fr) minmax(145px, .72fr);
+  align-items: center;
+
+  >.field {
+    min-width: 0;
+  }
+
+  .searchButton {
+    grid-column: auto;
+    width: calc(100% - 20px);
+    min-width: 0;
+    height: 68px;
+    margin: 0 8px 0 12px;
+  }
+}
+
+.foodAirportField,
+.foodRestaurantField {
+  min-width: 0;
+}
+
+.foodAirportField {
+  position: relative;
+}
+
+.foodInputWrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+
+  .textInput {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.foodInputIcon {
+  flex: 0 0 auto;
+  color: $muted;
+}
+
+.foodAirportButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $ink;
+  text-align: left;
+  cursor: pointer;
+
+  .fieldValue {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  >svg:last-child {
+    flex: 0 0 auto;
+    color: $muted;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
+/* Airport / city dropdown inspired by the supplied airport selector */
+.foodAirportDropdown {
+  position: absolute;
+  top: calc(100% + 15px);
+  left: 0;
+  z-index: 2147483647 !important;
+  width: min(500px, calc(100vw - 32px));
+  max-height: min(600px, 75vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 15px 15px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fff;
+  color: #292929;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
+  text-align: left;
+  animation: menuIn .16s ease-out;
+}
+
+.foodAirportSection {
+  margin-bottom: 35px;
+
+  &:last-child {
+    margin-bottom: 5px;
+  }
+
+  h3 {
+    margin: 0 0 27px;
+    color: #292929;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+}
+
+.foodAirportGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 20px;
+}
+
+.foodAirportOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #292929;
+  cursor: pointer;
+  transition: transform .2s ease;
+  max-width: 120px;
+  max-height: 120px;
+
+  &:hover {
+    transform: translateY(-3px);
+
+    .foodAirportImage {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 5px;
+  }
+}
+
+.foodAirportImage {
+  position: relative;
+  display: block;
+  width: 75px;
+  height: 75px;
+  flex: 0 0 75px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  isolation: isolate;
+  transition: border .2s ease, box-shadow .2s ease;
+
+  >svg {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    z-index: 4;
+    color: rgba(255, 255, 255, .88);
+    transform: rotate(-12deg);
+  }
+}
+
+.airportSun {
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 239, 194, .78);
+  transform: translateX(-50%);
+}
+
+.airportRunway {
+  position: absolute;
+  right: -8%;
+  bottom: 9px;
+  left: -8%;
+  z-index: 1;
+  height: 24px;
+  border-radius: 50% 50% 0 0;
+  background: var(--airport-accent, #6c9b79);
+  transform: rotate(-2deg);
+}
+
+.airportTerminal {
+  position: absolute;
+  bottom: 24px;
+  left: 14%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  width: 72%;
+  height: 29px;
+  padding: 0 5px 3px;
+  border-bottom: 4px solid #986b58;
+  border-radius: 50% 50% 0 0;
+  background: rgba(255, 255, 255, .78);
+  clip-path: polygon(0 36%, 50% 0, 100% 36%, 100% 100%, 0 100%);
+
+  span {
+    width: 15%;
+    height: 68%;
+    background: #a87560;
+  }
+
+  span:nth-child(2),
+  span:nth-child(3) {
+    height: 100%;
+  }
+}
+
+.foodAirportName {
+  display: block;
+  width: 100%;
+  max-width: 135px;
+  margin-top: 13px;
+  overflow: hidden;
+  color: #292929;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.foodAirportSelected {
+  .foodAirportImage {
+    border-color: #fff;
+    outline: 2px solid #2787a0;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(130, 80, 165, .75);
+  }
+
+  .foodAirportName {
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 1500px) {
+  .foodForm {
+    grid-template-columns:
+      minmax(180px, 1fr) minmax(220px, 1.25fr) minmax(130px, .7fr);
+  }
+
+  .foodForm .searchButton {
+    width: calc(100% - 12px);
+    margin-inline: 6px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .foodForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .foodForm .searchButton {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 10px 0 0;
+    min-height: 54px;
+    height: auto;
+  }
+
+  .foodAirportDropdown {
+    width: min(650px, calc(100vw - 32px));
+  }
+}
+
+@media (max-width: 560px) {
+  .foodForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .foodForm .searchButton {
+    grid-column: auto;
+    margin: 8px 0 0;
+    min-height: 52px;
+  }
+
+  .foodAirportDropdown {
+    position: absolute;
+    left: 0;
+    width: min(520px, calc(100vw - 28px));
+    max-height: 85vh;
+    padding: 22px 15px;
+    transform: none;
+  }
+
+  .foodAirportSection {
+    margin-bottom: 28px;
+
+    h3 {
+      margin-bottom: 22px;
+      font-size: 19px;
+    }
+  }
+
+  .foodAirportGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 8px;
+    row-gap: 25px;
+  }
+
+  .foodAirportImage {
+    width: 78px;
+    height: 78px;
+    flex-basis: 78px;
+  }
+
+  .foodAirportName {
+    max-width: 100px;
+    font-size: 13px;
+  }
+}
+
+/* Dropdown menus are mounted in a body-level portal. Keep the search
+   layout at its normal stacking level; only the active portal is elevated. */
+.containerMultiple,
+.containerSearchBar,
+.searchSection,
+.searchSection .inner,
+.searchSection .searchPanel,
+.searchSection .searchForm,
+.searchSection .field,
+.searchSection .routeField,
+.searchSection .routeEndpoint,
+.searchSection .locationPair,
+.searchSection .locationField,
+.searchSection .airlineField,
+.searchSection .hotelDestination,
+.searchSection .foodAirportField,
+.searchSection .trainLocationField,
+.searchSection .trainClassField,
+.searchSection .pranaamRouteField,
+.searchSection .pranaamAirportField,
+.searchSection .travellersClassField,
+.searchSection .holidayGuestsField,
+.searchSection .holidayFilterField {
+  overflow: visible !important;
+}
+
+/* Keep the inline hotel autocomplete above its own neighboring fields. */
+.searchSection .hotelDestination .dropdownMenu {
+  z-index: 20;
+}
+
+/* Root-level portal: escapes body/container clipping and all local stacking contexts. */
+:global(body)>.dropdownPortal {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+  width: max-content;
+  max-width: calc(100vw - 20px);
+  pointer-events: none;
+  overflow: visible;
+  isolation: isolate;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.dropdownPortal>* {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  max-width: calc(100vw - 20px);
+  pointer-events: auto;
+}
+
+/* Preserve the wider layouts of specialized dropdowns after they are portalled. */
+.dropdownPortal .airlineDropdownMenu,
+.dropdownPortal .travellersClassMenu,
+.dropdownPortal .pranaamAirportMenu,
+.dropdownPortal .pranaamGuestsMenu,
+.dropdownPortal .holidayFiltersMenu {
+  max-width: calc(100vw - 20px);
+}
+
+.dropdownPortal .hotelDestination .dropdownMenu,
+.dropdownPortal .hotelDestinationDropdown {
+  width: min(450px, calc(100vw - 20px));
+}
+
+/* Food & Beverage airport selector focus and stacking */
+.foodAirportField {
+  z-index: 2;
+}
+
+.foodAirportButton {
+  min-height: 30px;
+}
+
+.foodAirportOption:focus-visible {
+  outline: 2px solid $blue;
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+/* Ensure search containers do not clip dropdowns */
+.containerMultiple,
+.containerSearchBar,
+.searchSection,
+.inner,
+.searchPanel,
+.searchForm,
+.field,
+.dropdownWrap,
+.locationField,
+.locationPair,
+.routeField,
+.routeEndpoint,
+.airlineField,
+.hotelDestination,
+.foodAirportField,
+.trainLocationField,
+.trainClassField,
+.pranaamRouteField,
+.pranaamAirportField,
+.travellersClassField,
+.holidayGuestsField,
+.holidayFilterField {
+  overflow: visible !important;
+}
+
+/* Raise the active dropdown wrapper */
+.dropdownWrap:has([aria-expanded="true"]),
+.field:has(.dropdownWrap [aria-expanded="true"]),
+.routeEndpoint:has([aria-expanded="true"]),
+.locationField:has([aria-expanded="true"]),
+.hotelDestination:has([aria-expanded="true"]),
+.airlineField:has([aria-expanded="true"]),
+.foodAirportField:has([aria-expanded="true"]),
+.trainClassField:has([aria-expanded="true"]) {
+  position: relative !important;
+  z-index: 2147483647 !important;
+}
+
+/* All dropdown menus */
+.dropdownMenu,
+.counterMenu,
+.airlineDropdownMenu,
+.travellersClassMenu,
+.pranaamAirportMenu,
+.pranaamFlightsMenu,
+.pranaamGuestsMenu,
+.holidayFiltersMenu,
+.trainStationMenu,
+.trainClassMenu,
+.foodAirportDropdown,
+.foodAddressDropdown,
+.hotelDestinationDropdown {
+  position: absolute;
+  z-index: 2147483647 !important;
+  isolation: isolate;
+}
+
+/* Preserve upward and downward placement */
+.dropdownWrap[data-dropdown-placement="top"] .dropdownMenu,
+.dropdownWrap[data-dropdown-placement="top"] .foodAirportDropdown,
+.dropdownWrap[data-dropdown-placement="top"] .trainClassMenu {
+  top: auto !important;
+  bottom: calc(100% + 8px) !important;
+}
+
+.dropdownWrap[data-dropdown-placement="bottom"] .dropdownMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] .foodAirportDropdown,
+.dropdownWrap[data-dropdown-placement="bottom"] .trainClassMenu {
+  top: calc(100% + 8px) !important;
+  bottom: auto !important;
+}
+
+/* =========================================================
+   FIX: dropdown must escape the next page section's layer.
+   Raising only the menu/wrapper is insufficient when an
+   ancestor (containerMultiple/containerSearchBar) is below
+   the following section in the page stacking order.
+========================================================= */
+.containerMultiple:has(.searchSection [data-dropdown-active="true"]),
+.containerSearchBar:has(.searchSection [data-dropdown-active="true"]) {
+  position: relative !important;
+  z-index: 2147483000 !important;
+  isolation: isolate;
+  overflow: visible !important;
+}
+
+.searchSection[data-dropdown-active="true"],
+.searchSection[data-dropdown-active="true"] .inner,
+.searchSection[data-dropdown-active="true"] .searchPanel,
+.searchSection[data-dropdown-active="true"] .searchForm {
+  position: relative !important;
+  z-index: 2147483001 !important;
+  overflow: visible !important;
+}
+
+.searchSection[data-dropdown-active="true"] .dropdownWrap,
+.searchSection[data-dropdown-active="true"] .field:has([aria-expanded="true"]),
+.searchSection[data-dropdown-active="true"] .field:has(.dropdownWrap [aria-expanded="true"]),
+.searchSection[data-dropdown-active="true"] .locationField:has([aria-expanded="true"]),
+.searchSection[data-dropdown-active="true"] .routeEndpoint:has([aria-expanded="true"]),
+.searchSection[data-dropdown-active="true"] .hotelDestination:has([aria-expanded="true"]),
+.searchSection[data-dropdown-active="true"] .foodAirportField:has([aria-expanded="true"]),
+.searchSection[data-dropdown-active="true"] .trainClassField:has([aria-expanded="true"]) {
+  position: relative !important;
+  z-index: 2147483002 !important;
+  overflow: visible !important;
+}
+
+.searchSection[data-dropdown-active="true"] .dropdownMenu,
+.searchSection[data-dropdown-active="true"] .counterMenu,
+.searchSection[data-dropdown-active="true"] .airlineDropdownMenu,
+.searchSection[data-dropdown-active="true"] .travellersClassMenu,
+.searchSection[data-dropdown-active="true"] .pranaamAirportMenu,
+.searchSection[data-dropdown-active="true"] .pranaamFlightsMenu,
+.searchSection[data-dropdown-active="true"] .pranaamGuestsMenu,
+.searchSection[data-dropdown-active="true"] .holidayFiltersMenu,
+.searchSection[data-dropdown-active="true"] .trainStationMenu,
+.searchSection[data-dropdown-active="true"] .trainClassMenu,
+.searchSection[data-dropdown-active="true"] .foodAirportDropdown,
+.searchSection[data-dropdown-active="true"] .foodAddressDropdown,
+.searchSection[data-dropdown-active="true"] .hotelDestinationDropdown {
+  z-index: 2147483003 !important;
+}
+
+/*
+ * Dropdown stacking fix: raise the complete homepage banner while a menu is open.
+ * A child z-index cannot escape a lower ancestor stacking context, so the root,
+ * search section, panel, and active field are raised together.
+ */
+.containerMultiple[data-dropdown-active="true"] {
+  position: relative !important;
+  z-index: 2147483000 !important;
+  overflow: visible !important;
+}
+
+.searchSection[data-dropdown-active="true"] {
+  position: relative !important;
+  z-index: 2147483001 !important;
+  isolation: isolate;
+  overflow: visible !important;
+}
+
+.searchSection[data-dropdown-active="true"] .inner {
+  position: relative !important;
+  z-index: 2147483002 !important;
+  overflow: visible !important;
+}
+
+.searchSection[data-dropdown-active="true"] .searchPanel,
+.searchSection[data-dropdown-active="true"] .searchForm {
+  position: relative !important;
+  z-index: 2147483003 !important;
+  overflow: visible !important;
+}
+
+.searchSection[data-dropdown-active="true"] .field:has(.dropdownWrap [aria-expanded="true"]),
+.searchSection[data-dropdown-active="true"] .routeEndpoint:has(.dropdownWrap [aria-expanded="true"]),
+.searchSection[data-dropdown-active="true"] .foodAirportField:has([aria-expanded="true"]) {
+  position: relative !important;
+  z-index: 2147483004 !important;
+  overflow: visible !important;
+}
+
+.searchSection[data-dropdown-active="true"] .dropdownWrap:has([aria-expanded="true"]) {
+  position: relative !important;
+  z-index: 2147483005 !important;
+  overflow: visible !important;
+}
+
+.searchSection[data-dropdown-active="true"] .dropdownMenu,
+.searchSection[data-dropdown-active="true"] .counterMenu,
+.searchSection[data-dropdown-active="true"] .airlineDropdownMenu,
+.searchSection[data-dropdown-active="true"] .travellersClassMenu,
+.searchSection[data-dropdown-active="true"] .foodAirportDropdown,
+.searchSection[data-dropdown-active="true"] .trainClassMenu {
+  z-index: 2147483006 !important;
+}
+
+/* Final dropdown placement and stacking rules.
+   The root banner is raised while a dropdown is open so menus can overlap
+   the following page component instead of being painted underneath it. */
+.containerMultiple[data-dropdown-active="true"] {
+  position: relative !important;
+  z-index: 2147483647 !important;
+  isolation: isolate;
+  overflow: visible !important;
+}
+
+.containerSearchBar:has(.containerMultiple[data-dropdown-active="true"]) {
+  position: relative !important;
+  z-index: 2147483646 !important;
+  isolation: isolate;
+  overflow: visible !important;
+}
+
+.searchSection[data-dropdown-active="true"],
+.searchSection[data-dropdown-active="true"] .inner,
+.searchSection[data-dropdown-active="true"] .searchPanel,
+.searchSection[data-dropdown-active="true"] .searchForm {
+  position: relative !important;
+  z-index: 2147483001 !important;
+  overflow: visible !important;
+}
+
+.dropdownWrap:has([aria-expanded="true"]),
+.foodAirportField:has([aria-expanded="true"]) {
+  position: relative !important;
+  z-index: 2147483002 !important;
+  overflow: visible !important;
+}
+
+.dropdownWrap[data-dropdown-placement="top"],
+.dropdownWrap[data-dropdown-placement="bottom"] {
+  z-index: 2147483002 !important;
+}
+
+.dropdownWrap[data-dropdown-placement="top"] > .dropdownMenu,
+.dropdownWrap[data-dropdown-placement="top"] > .counterMenu,
+.dropdownWrap[data-dropdown-placement="top"] > .airlineDropdownMenu,
+.dropdownWrap[data-dropdown-placement="top"] > .travellersClassMenu,
+.dropdownWrap[data-dropdown-placement="top"] > .pranaamAirportMenu,
+.dropdownWrap[data-dropdown-placement="top"] > .pranaamFlightsMenu,
+.dropdownWrap[data-dropdown-placement="top"] > .pranaamGuestsMenu,
+.dropdownWrap[data-dropdown-placement="top"] > .holidayFiltersMenu,
+.dropdownWrap[data-dropdown-placement="top"] > .trainStationMenu,
+.dropdownWrap[data-dropdown-placement="top"] > .trainClassMenu,
+.dropdownWrap[data-dropdown-placement="top"] > .foodAirportDropdown,
+.dropdownWrap[data-dropdown-placement="top"] > .foodAddressDropdown,
+.dropdownWrap[data-dropdown-placement="top"] > .hotelDestinationDropdown,
+.foodAirportField[data-dropdown-placement="top"] > .foodAirportDropdown {
+  top: auto !important;
+  bottom: calc(100% + 8px) !important;
+}
+
+.dropdownWrap[data-dropdown-placement="bottom"] > .dropdownMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] > .counterMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] > .airlineDropdownMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] > .travellersClassMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] > .pranaamAirportMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] > .pranaamFlightsMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] > .pranaamGuestsMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] > .holidayFiltersMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] > .trainStationMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] > .trainClassMenu,
+.dropdownWrap[data-dropdown-placement="bottom"] > .foodAirportDropdown,
+.dropdownWrap[data-dropdown-placement="bottom"] > .foodAddressDropdown,
+.dropdownWrap[data-dropdown-placement="bottom"] > .hotelDestinationDropdown,
+.foodAirportField[data-dropdown-placement="bottom"] > .foodAirportDropdown {
+  top: calc(100% + 8px) !important;
+  bottom: auto !important;
+}
+
+.dropdownWrap[data-dropdown-placement] > .dropdownMenu,
+.dropdownWrap[data-dropdown-placement] > .counterMenu,
+.dropdownWrap[data-dropdown-placement] > .airlineDropdownMenu,
+.dropdownWrap[data-dropdown-placement] > .travellersClassMenu,
+.dropdownWrap[data-dropdown-placement] > .pranaamAirportMenu,
+.dropdownWrap[data-dropdown-placement] > .pranaamFlightsMenu,
+.dropdownWrap[data-dropdown-placement] > .pranaamGuestsMenu,
+.dropdownWrap[data-dropdown-placement] > .holidayFiltersMenu,
+.dropdownWrap[data-dropdown-placement] > .trainStationMenu,
+.dropdownWrap[data-dropdown-placement] > .trainClassMenu,
+.dropdownWrap[data-dropdown-placement] > .foodAirportDropdown,
+.dropdownWrap[data-dropdown-placement] > .foodAddressDropdown,
+.dropdownWrap[data-dropdown-placement] > .hotelDestinationDropdown,
+.foodAirportField[data-dropdown-placement] > .foodAirportDropdown {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+  max-height: var(--dropdown-available-height, 320px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+
+/* =========================================================
+   HOMEPAGE BANNER / CENTERED SEARCH / SLIDE INDICATORS
+   ========================================================= */
+.containerMultiple {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 430px;
+  padding: 34px 24px 42px;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.searchSection {
+  width: min(100%, 1500px);
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.inner { width: 100%; max-width: 1500px; margin-inline: auto; }
+
+.searchPanel { width: 100%; max-width: 100%; margin-inline: auto; }
+
+@media (max-width: 1024px) {
+  .containerMultiple { min-height: 390px; padding: 28px 22px 36px; }
+  .searchSection { width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .containerMultiple { min-height: 360px; padding: 22px 14px 28px; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+}
+
+/* =========================================================
+   FINAL RESPONSIVE FIT: FULL-WIDTH BANNER + CENTERED SEARCH
+   ========================================================= */
+
+.containerMultiple {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: clamp(12px, 3.5vw, 56px);
+  box-sizing: border-box;
+}
+
+/* Let the banner span the complete viewport even when the component
+   is rendered inside a max-width page/container. */
+
+/* Scale each banner to the full available screen width and height.
+   This prevents the left/right edges from being cropped. */
+
+.searchSection {
+  display: block;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.searchPanel {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.searchForm {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1501px) {
+  .containerMultiple {
+    padding-inline: max(56px, calc((100vw - 1500px) / 2));
+  }
+}
+
+@media (max-width: 1200px) {
+  .containerMultiple {
+    padding-inline: clamp(16px, 2.5vw, 30px);
+  }
+
+  .searchSection,
+  .inner {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .containerMultiple {
+    width: 100%;
+    min-height: 360px;
+    padding: 22px 14px 28px;
+  }
+
+  .searchSection {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .inner,
+  .searchPanel,
+  .searchForm {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .containerMultiple {
+    min-height: 340px;
+    padding: 18px 10px 24px;
+  }
+
+  .searchPanel {
+    border-radius: 18px;
+    padding: 4px;
+  }
+}
+
+/* This component now renders only the search form.
+   Homepage background and pagination are owned by SearchBarNew. */
+.containerMultiple {
+  display: block;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  isolation: auto;
+  overflow: visible;
+}
+
+.containerSearchBar {
+  margin-top: 0;
 }

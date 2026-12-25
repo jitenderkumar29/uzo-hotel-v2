@@ -1,35 +1,34 @@
 "use client";
-import React from "react";
 
+import React from "react";
 import { useSearchParams } from "next/navigation";
-import Header from "@/components/Headers/Header/Header";
-import SearchBarMultiple from "@/components/SearchBarMultiple/SearchBarMultiple";
+
 import FooterUzo from "@/components/FooterUzo/FooterUzo";
-import HeaderTop from "@/components/Headers/HeaderTop/HeaderTop";
-import "./Book.module.css"
+import "./Book.module.css";
 import { HotelSearchProvider } from "@/app/Context/HotelSearchContext";
 import SearchBarNew from "@/components/SearchBarNew/SearchBarNew";
+import HeaderTrans from "@/components/Headers/HeaderTrans/HeaderTrans";
+import HeaderTopTrans from "@/components/Headers/HeaderTopTrans/HeaderTopTrans";
+import styles from "./Book.module.css";
 
 const Book: React.FC = () => {
   const searchParams = useSearchParams();
   const searchMode = searchParams?.get("searchMode") ?? undefined;
-  // console.log("searchMode in book");
-  // console.log(searchMode);
 
-  return (
-    <>
-      <Header />
-      <HeaderTop />
-      <div className="searchBarBody">
-        <HotelSearchProvider>
-          {/* <SearchBarNew searchMode={searchMode} /> */}
-          <SearchBarMultiple searchMode={searchMode} />
-        </HotelSearchProvider>
-      </div>
+return (
+  <>
+    <HeaderTrans />
+    <HeaderTopTrans />
 
-      <FooterUzo />
-    </>
-  );
+    <main className={styles.searchBarBody}>
+      <HotelSearchProvider>
+        <SearchBarNew searchMode={searchMode} />
+      </HotelSearchProvider>
+    </main>
+<div className={styles.footerCont}></div>
+    <FooterUzo />
+  </>
+);
 };
 
 export default Book;
