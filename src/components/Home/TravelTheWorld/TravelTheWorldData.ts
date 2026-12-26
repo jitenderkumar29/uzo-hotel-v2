@@ -1,0 +1,505 @@
+
+export interface TravelDestination {
+  id: string;
+  name: string;
+  country: string;
+  image: string;
+  href: string;
+  tags: string[];
+}
+
+export interface TravelCountry {
+  id: string;
+  name: string;
+  image: string;
+}
+
+export const defaultTravelCountries: TravelCountry[] = [
+  { id: "all", name: "All", image: "/images/allCountries.webp" },
+  { id: "germany", name: "Germany", image: "/images/germanyCountry.webp" },
+  { id: "indonesia", name: "Indonesia", image: "/images/indonesiaCountry.webp" },
+  { id: "malaysia", name: "Malaysia", image: "/images/malaysiaCountry.webp" },
+  { id: "philippines", name: "Philippines", image: "/images/philippinesCountry.webp" },
+  { id: "saudi-arabia", name: "Saudi Arabia", image: "/images/saudi-arabiaCountry.webp" },
+  { id: "thailand", name: "Thailand", image: "/images/thailandCountry.webp" },
+  { id: "uae", name: "UAE", image: "/images/uaeCountry.webp" },
+  { id: "uk", name: "UK", image: "/images/ukCountry.webp" },
+  { id: "usa", name: "USA", image: "/images/usaCountry.webp" },
+  { id: "vietnam", name: "Vietnam", image: "/images/vietnamCountry.webp" },
+];
+
+export const defaultTravelDestinations: TravelDestination[] = [
+  // =====================================
+  // INDONESIA
+  // =====================================
+
+  {
+    id: "bali",
+    name: "Bali",
+    country: "indonesia",
+    image: "/images/bali.webp",
+    href: "/destinations/bali",
+    tags: ["Beach Paradise", "Wellness Retreats"],
+  },
+  {
+    id: "bandung",
+    name: "Bandung",
+    country: "indonesia",
+    image: "/images/bandung.webp",
+    href: "/destinations/bandung",
+    tags: ["Cultural Heritage", "Mountain Views"],
+  },
+  {
+    id: "bekasi",
+    name: "Bekasi",
+    country: "indonesia",
+    image: "/images/bekasi.webp",
+    href: "/destinations/bekasi",
+    tags: ["Urban Escape", "Shopping"],
+  },
+  {
+    id: "bogor",
+    name: "Bogor",
+    country: "indonesia",
+    image: "/images/bogor.webp",
+    href: "/destinations/bogor",
+    tags: ["Nature Retreat", "Green Spaces"],
+  },
+  {
+    id: "depok",
+    name: "Depok",
+    country: "indonesia",
+    image: "/images/depok.webp",
+    href: "/destinations/depok",
+    tags: ["City Escape"],
+  },
+  {
+    id: "jakarta",
+    name: "Jakarta",
+    country: "indonesia",
+    image: "/images/jakarta.webp",
+    href: "/destinations/jakarta",
+    tags: ["Urban Lifestyle", "Shopping"],
+  },
+  {
+    id: "lombok",
+    name: "Lombok",
+    country: "indonesia",
+    image: "/images/lombok.webp",
+    href: "/destinations/lombok",
+    tags: ["Beach Paradise", "Island Escape"],
+  },
+  {
+    id: "malang",
+    name: "Malang",
+    country: "indonesia",
+    image: "/images/malang.webp",
+    href: "/destinations/malang",
+    tags: ["Mountain Escape", "Nature"],
+  },
+  {
+    id: "surabaya",
+    name: "Surabaya",
+    country: "indonesia",
+    image: "/images/surabaya.webp",
+    href: "/destinations/surabaya",
+    tags: ["Food Haven", "Urban Culture"],
+  },
+  {
+    id: "tangerang",
+    name: "Tangerang",
+    country: "indonesia",
+    image: "/images/tangerang.webp",
+    href: "/destinations/tangerang",
+    tags: ["Urban Escape", "Shopping"],
+  },
+
+  // =====================================
+  // UAE
+  // =====================================
+
+//   {
+//     id: "dubai",
+//     name: "Dubai",
+//     country: "uae",
+//     image: "/images/dubai.webp",
+//     href: "/destinations/dubai",
+//     tags: ["Luxury Getaway", "Vibrant Nightlife"],
+//   },
+//   {
+//     id: "abu-dhabi",
+//     name: "Abu Dhabi",
+//     country: "uae",
+//     image: "/images/abu-dhabi.webp",
+//     href: "/destinations/abu-dhabi",
+//     tags: ["Luxury Escape", "Cultural Charm"],
+//   },
+//   {
+//     id: "ajman",
+//     name: "Ajman",
+//     country: "uae",
+//     image: "/images/ajman.webp",
+//     href: "/destinations/ajman",
+//     tags: ["Beach Escape", "Relaxation"],
+//   },
+//   {
+//     id: "sharjah",
+//     name: "Sharjah",
+//     country: "uae",
+//     image: "/images/sharjah.webp",
+//     href: "/destinations/sharjah",
+//     tags: ["Cultural Charm", "Family Getaway"],
+//   },
+
+  // =====================================
+  // UNITED KINGDOM
+  // =====================================
+
+//   {
+//     id: "london",
+//     name: "London",
+//     country: "uk",
+//     image: "/images/london.webp",
+//     href: "/destinations/london",
+//     tags: ["Rich History", "Vibrant Nightlife"],
+//   },
+//   {
+//     id: "aberdeen",
+//     name: "Aberdeen",
+//     country: "uk",
+//     image: "/images/aberdeen.webp",
+//     href: "/destinations/aberdeen",
+//     tags: ["Historic Buildings", "Modern Charm"],
+//   },
+//   {
+//     id: "bristol",
+//     name: "Bristol",
+//     country: "uk",
+//     image: "/images/bristol.webp",
+//     href: "/destinations/bristol",
+//     tags: ["Historic Charm", "Countryside Escapes"],
+//   },
+//   {
+//     id: "cardiff",
+//     name: "Cardiff",
+//     country: "uk",
+//     image: "/images/cardiff.webp",
+//     href: "/destinations/cardiff",
+//     tags: ["City Culture", "Historic Heritage"],
+//   },
+//   {
+//     id: "liverpool",
+//     name: "Liverpool",
+//     country: "uk",
+//     image: "/images/liverpool.webp",
+//     href: "/destinations/liverpool",
+//     tags: ["Music City", "Nightlife"],
+//   },
+//   {
+//     id: "manchester",
+//     name: "Manchester",
+//     country: "uk",
+//     image: "/images/manchester.webp",
+//     href: "/destinations/manchester",
+//     tags: ["Modern City", "Vibrant Nightlife"],
+//   },
+
+  // =====================================
+  // USA
+  // =====================================
+
+//   {
+//     id: "new-york",
+//     name: "New York",
+//     country: "usa",
+//     image: "/images/new-york.webp",
+//     href: "/destinations/new-york",
+//     tags: ["Iconic Sights", "Vibrant Nightlife"],
+//   },
+//   {
+//     id: "los-angeles",
+//     name: "Los Angeles",
+//     country: "usa",
+//     image: "/images/los-angeles.webp",
+//     href: "/destinations/los-angeles",
+//     tags: ["Hollywood Glam", "Beach Lifestyle"],
+//   },
+//   {
+//     id: "las-vegas",
+//     name: "Las Vegas",
+//     country: "usa",
+//     image: "/images/las-vegas.webp",
+//     href: "/destinations/las-vegas",
+//     tags: ["Vibrant Nightlife", "Luxury Getaway"],
+//   },
+//   {
+//     id: "miami",
+//     name: "Miami",
+//     country: "usa",
+//     image: "/images/miami.webp",
+//     href: "/destinations/miami",
+//     tags: ["Beach Paradise", "Shopping"],
+//   },
+
+  // =====================================
+  // THAILAND
+  // =====================================
+
+//   {
+//     id: "bangkok",
+//     name: "Bangkok",
+//     country: "thailand",
+//     image: "/images/bangkok.webp",
+//     href: "/destinations/bangkok",
+//     tags: ["Vibrant Nightlife", "Shopping Hub"],
+//   },
+//   {
+//     id: "chiang-mai",
+//     name: "Chiang Mai",
+//     country: "thailand",
+//     image: "/images/chiang-mai.webp",
+//     href: "/destinations/chiang-mai",
+//     tags: ["Cultural Escape", "Mountain Retreat"],
+//   },
+//   {
+//     id: "kanchanaburi",
+//     name: "Kanchanaburi",
+//     country: "thailand",
+//     image: "/images/kanchanaburi.webp",
+//     href: "/destinations/kanchanaburi",
+//     tags: ["Nature Escape", "Scenic Views"],
+//   },
+//   {
+//     id: "phuket",
+//     name: "Phuket",
+//     country: "thailand",
+//     image: "/images/phuket.webp",
+//     href: "/destinations/phuket",
+//     tags: ["Beach Paradise", "Island Escape"],
+//   },
+//   {
+//     id: "rayong",
+//     name: "Rayong",
+//     country: "thailand",
+//     image: "/images/rayong.webp",
+//     href: "/destinations/rayong",
+//     tags: ["Beach Escape", "Relaxation"],
+//   },
+
+  // =====================================
+  // GERMANY
+  // =====================================
+
+  {
+    id: "berlin",
+    name: "Berlin",
+    country: "germany",
+    image: "/images/berlin.webp",
+    href: "/destinations/berlin",
+    tags: ["Rich History", "Modern Culture"],
+  },
+  {
+    id: "grossbettlingen",
+    name: "Großbettlingen",
+    country: "germany",
+    image: "/images/grossbettlingen.webp",
+    href: "/destinations/grossbettlingen",
+    tags: ["Countryside Charm", "Nature"],
+  },
+  {
+    id: "rheinsberg",
+    name: "Rheinsberg",
+    country: "germany",
+    image: "/images/rheinsberg.webp",
+    href: "/destinations/rheinsberg",
+    tags: ["Historic Heritage", "Nature"],
+  },
+  {
+    id: "schleswig-holstein",
+    name: "Schleswig-Holstein",
+    country: "germany",
+    image: "/images/schleswig-holstein.webp",
+    href: "/destinations/schleswig-holstein",
+    tags: ["Coastal Escape", "Historic Charm"],
+  },
+  {
+    id: "stuttgart",
+    name: "Stuttgart",
+    country: "germany",
+    image: "/images/stuttgart.webp",
+    href: "/destinations/stuttgart",
+    tags: ["Luxury Cars", "Wine Country"],
+  },
+
+  // =====================================
+  // MALAYSIA
+  // =====================================
+
+  {
+    id: "george-town",
+    name: "George Town",
+    country: "malaysia",
+    image: "/images/george-town.webp",
+    href: "/destinations/george-town",
+    tags: ["Rich Heritage", "Food Haven"],
+  },
+  {
+    id: "ipoh",
+    name: "Ipoh",
+    country: "malaysia",
+    image: "/images/ipoh.webp",
+    href: "/destinations/ipoh",
+    tags: ["Food Haven", "Historic Charm"],
+  },
+  {
+    id: "johor-bahru",
+    name: "Johor Bahru",
+    country: "malaysia",
+    image: "/images/johor-bahru.webp",
+    href: "/destinations/johor-bahru",
+    tags: ["Shopping Hub", "Urban Escape"],
+  },
+  {
+    id: "kota-bharu",
+    name: "Kota Bharu",
+    country: "malaysia",
+    image: "/images/kota-bharu.webp",
+    href: "/destinations/kota-bharu",
+    tags: ["Cultural Heritage", "Local Culture"],
+  },
+  {
+    id: "kuala-lumpur",
+    name: "Kuala Lumpur",
+    country: "malaysia",
+    image: "/images/kuala-lumpur.webp",
+    href: "/destinations/kuala-lumpur",
+    tags: ["Modern City", "Shopping Hub"],
+  },
+  {
+    id: "kuantan",
+    name: "Kuantan",
+    country: "malaysia",
+    image: "/images/kuantan.webp",
+    href: "/destinations/kuantan",
+    tags: ["Beach Escape", "Nature"],
+  },
+  {
+    id: "petaling-jaya",
+    name: "Petaling Jaya",
+    country: "malaysia",
+    image: "/images/petaling-jaya.webp",
+    href: "/destinations/petaling-jaya",
+    tags: ["Modern City", "Shopping"],
+  },
+  {
+    id: "seremban",
+    name: "Seremban",
+    country: "malaysia",
+    image: "/images/seremban.webp",
+    href: "/destinations/seremban",
+    tags: ["Local Culture", "Historic Heritage"],
+  },
+
+  // =====================================
+  // PHILIPPINES
+  // =====================================
+
+  {
+    id: "bohol",
+    name: "Bohol",
+    country: "philippines",
+    image: "/images/bohol.webp",
+    href: "/destinations/bohol",
+    tags: ["Nature Paradise", "Island Escape"],
+  },
+  {
+    id: "cebu",
+    name: "Cebu",
+    country: "philippines",
+    image: "/images/cebu.webp",
+    href: "/destinations/cebu",
+    tags: ["Island Escape", "Beach Paradise"],
+  },
+  {
+    id: "makati-city",
+    name: "Makati City",
+    country: "philippines",
+    image: "/images/makati-city.webp",
+    href: "/destinations/makati-city",
+    tags: ["Modern City", "Luxury Shopping"],
+  },
+  {
+    id: "manila",
+    name: "Manila",
+    country: "philippines",
+    image: "/images/manila.webp",
+    href: "/destinations/manila",
+    tags: ["Urban Buzz", "Rich History"],
+  },
+  {
+    id: "quezon-city",
+    name: "Quezon City",
+    country: "philippines",
+    image: "/images/quezon-city.webp",
+    href: "/destinations/quezon-city",
+    tags: ["Modern City", "Food Haven"],
+  },
+  {
+    id: "tagaytay",
+    name: "Tagaytay",
+    country: "philippines",
+    image: "/images/tagaytay.webp",
+    href: "/destinations/tagaytay",
+    tags: ["Mountain Views", "Nature Retreat"],
+  },
+
+  // =====================================
+  // SAUDI ARABIA
+  // =====================================
+
+  {
+    id: "riyadh",
+    name: "Riyadh",
+    country: "saudi-arabia",
+    image: "/images/riyadh.webp",
+    href: "/destinations/riyadh",
+    tags: ["Modern City", "Cultural Heritage"],
+  },
+  {
+    id: "jeddah",
+    name: "Jeddah",
+    country: "saudi-arabia",
+    image: "/images/jeddah.webp",
+    href: "/destinations/jeddah",
+    tags: ["Beach Paradise", "Coastal Escape"],
+  },
+
+  // =====================================
+  // VIETNAM
+  // =====================================
+
+//   {
+//     id: "ho-chi-minh",
+//     name: "Ho Chi Minh",
+//     country: "vietnam",
+//     image: "/images/ho-chi-minh.webp",
+//     href: "/destinations/ho-chi-minh",
+//     tags: ["Urban Buzz", "Food Haven"],
+//   },
+//   {
+//     id: "hanoi",
+//     name: "Hanoi",
+//     country: "vietnam",
+//     image: "/images/hanoi.webp",
+//     href: "/destinations/hanoi",
+//     tags: ["Rich History", "Local Cuisine"],
+//   },
+//   {
+//     id: "da-nang",
+//     name: "Da Nang",
+//     country: "vietnam",
+//     image: "/images/da-nang.webp",
+//     href: "/destinations/da-nang",
+//     tags: ["Beach Paradise", "Modern City"],
+//   },
+];

@@ -1,0 +1,67 @@
+import { DiscoverCategory } from "./DiscoverWorld";
+
+export const defaultCategories: DiscoverCategory[] = [
+  {
+    id: "cities",
+    label: "Popular cities",
+    icon: "/images/popular_cities.png",
+    destinations: [
+      { id: "hyderabad", name: "Hyderabad", image: "/images/hyderabad.png", href: "/" },
+      { id: "kolkata", name: "Kolkata", image: "/images/kolkata.png", href: "/" },
+      { id: "noida", name: "Noida", image: "/images/noida.png", href: "/" },
+      { id: "chennai", name: "Chennai", image: "/images/chennai.png", href: "/" },
+      { id: "bangalore", name: "Bangalore", image: "/images/bangalore.png", href: "/" },
+      { id: "ahmedabad", name: "Ahmedabad", image: "/images/ahmedabad.png", href: "/" },
+      { id: "gurgaon", name: "Gurgaon", image: "/images/gurgaon.png", href: "/" },
+      { id: "new-delhi", name: "New Delhi", image: "/images/new_delhi.png", href: "/" },
+      { id: "pune", name: "Pune", image: "/images/pune.png", href: "/" },
+      { id: "mumbai", name: "Mumbai", image: "/images/mumbai.png", href: "/" },
+    ],
+  },
+  {
+    id: "mountains",
+    label: "Mountains",
+    icon: "/images/mountains.png",
+    destinations: [
+      { id: "ooty", name: "Ooty", image: "/images/ooty.png", href: "/" },
+      { id: "shillong", name: "Shillong", image: "/images/shillong.png", href: "/" },
+      { id: "katra", name: "Katra", image: "/images/katra.png", href: "/" },
+      { id: "mussoorie", name: "Mussoorie", image: "/images/mussoorie.png", href: "/" },
+      { id: "darjeeling", name: "Darjeeling", image: "/images/darjeeling.png", href: "/" },
+      { id: "munnar", name: "Munnar", image: "/images/munnar.png", href: "/" },
+      { id: "chikmagalur", name: "Chikmagalur", image: "/images/chikmagalur.png", href: "/" },
+      { id: "shimla", name: "Shimla", image: "/images/shimla.png", href: "/" },
+      { id: "coorg", name: "Coorg", image: "/images/coorg.png", href: "/" },
+      { id: "srinagar", name: "Srinagar", image: "/images/srinagar.png", href: "/" },
+    ],
+  },
+  {
+    id: "pilgrims",
+    label: "Pilgrims",
+    icon: "/images/pilgrims.png",
+    destinations: [
+      { id: "shirdi", name: "Shirdi", image: "/images/shirdi.png", href: "/" },
+      { id: "amritsar", name: "Amritsar", image: "/images/amritsar.png", href: "/" },
+      { id: "puri", name: "Puri", image: "/images/puri.png", href: "/" },
+      { id: "tirupati", name: "Tirupati", image: "/images/tirupati.png", href: "/" },
+      { id: "madurai", name: "Madurai", image: "/images/madurai.png", href: "/" },
+      { id: "haridwar", name: "Haridwar", image: "/images/haridwar.png", href: "/" },
+      { id: "varanasi", name: "Varanasi", image: "/images/varanasi.png", href: "/" },
+      { id: "vrindavan", name: "Vrindavan", image: "/images/vrindavan.png", href: "/" },
+      { id: "somnath", name: "Somnath", image: "/images/somnath.png", href: "/" },
+      { id: "ujjain", name: "Ujjain", image: "/images/ujjain.png", href: "/" },
+    ],
+  },
+  {
+    id: "beaches",
+    label: "Beaches",
+    icon: "/images/beaches.png",
+    destinations: [
+      { id: "goa", name: "Goa", image: "/images/goa.png", href: "/" },
+      { id: "kochi", name: "Kochi", image: "/images/kochi.png", href: "/" },
+      { id: "vizag", name: "Vizag", image: "/images/vizag.png", href: "/" },
+      { id: "port-blair", name: "Port Blair", image: "/images/port_blair.png", href: "/" },
+      { id: "pondicherry", name: "Pondicherry", image: "/images/pondicherry.png", href: "/" },
+    ],
+  },
+];

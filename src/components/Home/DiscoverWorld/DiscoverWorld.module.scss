@@ -1,0 +1,732 @@
+@use "@/styles/variables" as *;
+/* ==========================================
+   DISCOVER WORLD
+========================================== */
+
+.discoverWorld {
+  width: 100%;
+  padding: 35px 0;
+  background: #fff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 0px;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 38px;
+}
+
+.title {
+  margin: 0;
+  color: #282828;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  span {
+    color: #e31837;
+  }
+
+  .subTitle {
+    display: block;
+    margin-top: 5px;
+    color: #282828;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+}
+
+/* ==========================================
+   CATEGORY NAVIGATION
+========================================== */
+
+.categoryNavigation {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: fit-content;
+}
+
+.categoryButton {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+  min-width: 85px;
+  padding: 0 0 14px;
+
+  border: 0;
+  background: transparent;
+
+  color: #777;
+  font-size: 18px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &::after {
+    position: absolute;
+    content: "";
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: transparent;
+    transition: background 0.2s ease;
+  }
+
+  &:hover {
+    color: #222;
+  }
+
+  &.active {
+    color: #222;
+
+    &::after {
+      background: #282828;
+    }
+  }
+}
+
+.categoryIcon {
+  position: relative;
+  display: block;
+
+  width: 65px;
+  height: 65px;
+
+  flex-shrink: 0;
+}
+
+.iconImage {
+  object-fit: contain;
+}
+
+.categoryLabel {
+  white-space: nowrap;
+}
+
+/* ==========================================
+   GALLERY WRAPPER
+========================================== */
+
+.galleryWrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.galleryViewport {
+  width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==========================================
+   DEFAULT DESTINATION GRID
+   POPULAR CITIES / MOUNTAINS / PILGRIMS
+========================================== */
+
+.destinationGrid {
+  display: grid;
+
+  grid-template-columns: repeat(10, 245px);
+  grid-template-rows: repeat(2, 245px);
+
+  gap: 30px;
+
+  width: max-content;
+  min-width: 100%;
+
+  align-items: stretch;
+}
+
+/* ==========================================
+   COMMON DESTINATION CARD
+========================================== */
+
+.destinationCard {
+  position: relative;
+
+  display: block;
+
+  width: 245px;
+  height: 245px;
+  min-width: 0;
+
+  overflow: hidden;
+  border-radius: 17px;
+
+  text-decoration: none;
+  background: #f2f2f2;
+
+  isolation: isolate;
+  box-sizing: border-box;
+
+  &:hover {
+    .destinationImage {
+    //   transform: scale(1.05);
+    }
+  }
+}
+
+/* ==========================================
+   POPULAR CITIES / MOUNTAINS / PILGRIMS
+   DEFAULT 10 CARD LAYOUT
+========================================== */
+
+/* 1. LARGE LEFT */
+
+.card0 {
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+
+  width: 520px;
+  height: 520px;
+}
+
+/* 2. TOP WIDE */
+
+.card1 {
+  grid-column: 3 / span 2;
+  grid-row: 1;
+
+  width: 520px;
+}
+
+/* 3. TOP SMALL */
+
+.card2 {
+  grid-column: 5;
+  grid-row: 1;
+}
+
+/* 4. LARGE RIGHT */
+
+.card3 {
+  grid-column: 6 / span 2;
+  grid-row: 1 / span 2;
+
+  width: 520px;
+  height: 520px;
+}
+
+/* 5. TOP WIDE */
+
+.card4 {
+  grid-column: 8 / span 2;
+  grid-row: 1;
+
+  width: 520px;
+}
+
+/* 6. TOP SMALL */
+
+.card5 {
+  grid-column: 10;
+  grid-row: 1;
+}
+
+/* 7. BOTTOM SMALL */
+
+.card6 {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* 8. BOTTOM WIDE */
+
+.card7 {
+  grid-column: 4 / span 2;
+  grid-row: 2;
+
+  width: 520px;
+}
+
+/* 9. BOTTOM SMALL - PUNE */
+
+.card8 {
+  grid-column: 8;
+  grid-row: 2;
+}
+
+/* 10. BOTTOM WIDE - MUMBAI */
+
+.card9 {
+  grid-column: 9 / span 2;
+  grid-row: 2;
+
+  width: 520px;
+}
+
+/* ==========================================
+   IMAGE
+========================================== */
+
+.imageWrapper {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+.destinationImage {
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.4s ease;
+}
+
+/* ==========================================
+   IMAGE OVERLAY
+========================================== */
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.68) 0%,
+    rgba(0, 0, 0, 0.12) 35%,
+    transparent 65%
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.cardContent {
+  position: absolute;
+  z-index: 2;
+
+  left: 22px;
+  right: 15px;
+  bottom: 20px;
+
+  color: #fff;
+
+  h3 {
+    margin: 0;
+
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+
+    color: #fff;
+  }
+
+  p {
+    margin: 7px 0 0;
+
+    font-size: 14px;
+    line-height: 1.4;
+
+    color: #fff;
+  }
+}
+
+/* ==========================================
+   PREVIOUS / NEXT BUTTONS
+========================================== */
+
+.arrowButton {
+  position: absolute;
+  z-index: 5;
+
+  top: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: $light-accent;
+  color: $white;
+
+  cursor: pointer;
+
+  transform: translateY(-50%);
+
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.13);
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background: $dark-accent;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+}
+
+.previous {
+  left: 12px;
+}
+
+.next {
+  right: 12px;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 200px;
+
+  color: #777;
+  font-size: 16px;
+}
+
+/* ==========================================
+   BEACHES CATEGORY
+   SPECIAL 5 CARD MASONRY LAYOUT
+========================================== */
+
+.beachDestinationGrid {
+  display: grid;
+
+  grid-template-columns: repeat(5, 245px);
+  grid-template-rows: repeat(2, 245px);
+
+  gap: 30px;
+
+  width: max-content;
+  min-width: 100%;
+
+  align-items: stretch;
+}
+
+/* 1. GOA - LARGE LEFT */
+
+.beachCard0 {
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+
+  width: 520px;
+  height: 520px;
+}
+
+/* 2. KOCHI - TOP WIDE */
+
+.beachCard1 {
+  grid-column: 3 / span 2;
+  grid-row: 1;
+
+  width: 520px;
+  height: 245px;
+}
+
+/* 3. VIZAG - TOP RIGHT */
+
+.beachCard2 {
+  grid-column: 5;
+  grid-row: 1;
+
+  width: 245px;
+  height: 245px;
+}
+
+/* 4. PORT BLAIR - BOTTOM SMALL */
+
+.beachCard3 {
+  grid-column: 3;
+  grid-row: 2;
+
+  width: 245px;
+  height: 245px;
+}
+
+/* 5. PONDICHERRY - BOTTOM WIDE */
+
+.beachCard4 {
+  grid-column: 4 / span 2;
+  grid-row: 2;
+
+  width: 520px;
+  height: 245px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1024px) {
+
+  .container {
+    padding: 0 25px;
+  }
+
+  .header {
+    margin-bottom: 28px;
+  }
+
+  /* DEFAULT CATEGORY GRID */
+
+  .destinationGrid {
+    grid-template-columns: repeat(10, 200px);
+    grid-template-rows: repeat(2, 200px);
+
+    gap: 20px;
+  }
+
+  .destinationCard {
+    width: 200px;
+    height: 200px;
+  }
+
+  .card0,
+  .card3 {
+    width: 420px;
+    height: 420px;
+  }
+
+  .card1,
+  .card4,
+  .card7,
+  .card9 {
+    width: 420px;
+  }
+
+  /* BEACH GRID */
+
+  .beachDestinationGrid {
+    grid-template-columns: repeat(5, 200px);
+    grid-template-rows: repeat(2, 200px);
+
+    gap: 20px;
+  }
+
+  .beachCard0 {
+    width: 420px;
+    height: 420px;
+  }
+
+  .beachCard1,
+  .beachCard4 {
+    width: 420px;
+    height: 200px;
+  }
+
+  .beachCard2,
+  .beachCard3 {
+    width: 200px;
+    height: 200px;
+  }
+
+  /* CARD TEXT */
+
+  .cardContent {
+    left: 17px;
+    bottom: 16px;
+
+    h3 {
+      font-size: 23px;
+    }
+  }
+
+  /* NAVIGATION BUTTONS */
+
+  .arrowButton {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .discoverWorld {
+    padding: 25px 0 30px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .title {
+    font-size: 23px;
+  }
+
+  .header {
+    gap: 22px;
+    margin-bottom: 25px;
+  }
+
+  /* CATEGORY NAVIGATION */
+
+  .categoryNavigation {
+    gap: 15px;
+
+    width: 100%;
+    overflow-x: auto;
+
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .categoryButton {
+    min-width: 75px;
+    gap: 7px;
+
+    font-size: 13px;
+    padding-bottom: 10px;
+  }
+
+  .categoryIcon {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* DEFAULT CATEGORY GRID */
+
+  .destinationGrid {
+    grid-template-columns: repeat(10, 155px);
+    grid-template-rows: repeat(2, 155px);
+
+    gap: 12px;
+  }
+
+  .destinationCard {
+    width: 155px;
+    height: 155px;
+
+    border-radius: 12px;
+  }
+
+  .card0,
+  .card3 {
+    width: 322px;
+    height: 322px;
+  }
+
+  .card1,
+  .card4,
+  .card7,
+  .card9 {
+    width: 322px;
+  }
+
+  /* BEACH GRID */
+
+  .beachDestinationGrid {
+    grid-template-columns: repeat(5, 155px);
+    grid-template-rows: repeat(2, 155px);
+
+    gap: 12px;
+  }
+
+  .beachCard0 {
+    width: 322px;
+    height: 322px;
+  }
+
+  .beachCard1,
+  .beachCard4 {
+    width: 322px;
+    height: 155px;
+  }
+
+  .beachCard2,
+  .beachCard3 {
+    width: 155px;
+    height: 155px;
+  }
+
+  /* CARD TEXT */
+
+  .cardContent {
+    left: 12px;
+    bottom: 12px;
+
+    h3 {
+      font-size: 19px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+  }
+
+  /* NAVIGATION BUTTONS */
+
+  .arrowButton {
+    width: 42px;
+    height: 42px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .previous {
+    left: 5px;
+  }
+
+  .next {
+    right: 5px;
+  }
+}
