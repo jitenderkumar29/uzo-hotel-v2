@@ -26,6 +26,9 @@ export const defaultTravelCountries: TravelCountry[] = [
   { id: "uk", name: "UK", image: "/images/ukCountry.webp" },
   { id: "usa", name: "USA", image: "/images/usaCountry.webp" },
   { id: "vietnam", name: "Vietnam", image: "/images/vietnamCountry.webp" },
+  { id: "france", name: "France", image: "/images/franceCountry.webp" },
+  { id: "japan", name: "Japan", image: "/images/japanCountry.webp" },
+  { id: "italy", name: "Italy", image: "/images/italyCountry.webp" },
 ];
 
 export const defaultTravelDestinations: TravelDestination[] = [
@@ -118,173 +121,173 @@ export const defaultTravelDestinations: TravelDestination[] = [
   // UAE
   // =====================================
 
-//   {
-//     id: "dubai",
-//     name: "Dubai",
-//     country: "uae",
-//     image: "/images/dubai.webp",
-//     href: "/destinations/dubai",
-//     tags: ["Luxury Getaway", "Vibrant Nightlife"],
-//   },
-//   {
-//     id: "abu-dhabi",
-//     name: "Abu Dhabi",
-//     country: "uae",
-//     image: "/images/abu-dhabi.webp",
-//     href: "/destinations/abu-dhabi",
-//     tags: ["Luxury Escape", "Cultural Charm"],
-//   },
-//   {
-//     id: "ajman",
-//     name: "Ajman",
-//     country: "uae",
-//     image: "/images/ajman.webp",
-//     href: "/destinations/ajman",
-//     tags: ["Beach Escape", "Relaxation"],
-//   },
-//   {
-//     id: "sharjah",
-//     name: "Sharjah",
-//     country: "uae",
-//     image: "/images/sharjah.webp",
-//     href: "/destinations/sharjah",
-//     tags: ["Cultural Charm", "Family Getaway"],
-//   },
+  {
+    id: "dubai",
+    name: "Dubai",
+    country: "uae",
+    image: "/images/dubai.webp",
+    href: "/destinations/dubai",
+    tags: ["Luxury Getaway", "Vibrant Nightlife"],
+  },
+  {
+    id: "abu-dhabi",
+    name: "Abu Dhabi",
+    country: "uae",
+    image: "/images/abu-dhabi.webp",
+    href: "/destinations/abu-dhabi",
+    tags: ["Luxury Escape", "Cultural Charm"],
+  },
+  {
+    id: "ajman",
+    name: "Ajman",
+    country: "uae",
+    image: "/images/ajman.webp",
+    href: "/destinations/ajman",
+    tags: ["Beach Escape", "Relaxation"],
+  },
+  {
+    id: "sharjah",
+    name: "Sharjah",
+    country: "uae",
+    image: "/images/sharjah.webp",
+    href: "/destinations/sharjah",
+    tags: ["Cultural Charm", "Family Getaway"],
+  },
 
   // =====================================
   // UNITED KINGDOM
   // =====================================
 
-//   {
-//     id: "london",
-//     name: "London",
-//     country: "uk",
-//     image: "/images/london.webp",
-//     href: "/destinations/london",
-//     tags: ["Rich History", "Vibrant Nightlife"],
-//   },
-//   {
-//     id: "aberdeen",
-//     name: "Aberdeen",
-//     country: "uk",
-//     image: "/images/aberdeen.webp",
-//     href: "/destinations/aberdeen",
-//     tags: ["Historic Buildings", "Modern Charm"],
-//   },
-//   {
-//     id: "bristol",
-//     name: "Bristol",
-//     country: "uk",
-//     image: "/images/bristol.webp",
-//     href: "/destinations/bristol",
-//     tags: ["Historic Charm", "Countryside Escapes"],
-//   },
-//   {
-//     id: "cardiff",
-//     name: "Cardiff",
-//     country: "uk",
-//     image: "/images/cardiff.webp",
-//     href: "/destinations/cardiff",
-//     tags: ["City Culture", "Historic Heritage"],
-//   },
-//   {
-//     id: "liverpool",
-//     name: "Liverpool",
-//     country: "uk",
-//     image: "/images/liverpool.webp",
-//     href: "/destinations/liverpool",
-//     tags: ["Music City", "Nightlife"],
-//   },
-//   {
-//     id: "manchester",
-//     name: "Manchester",
-//     country: "uk",
-//     image: "/images/manchester.webp",
-//     href: "/destinations/manchester",
-//     tags: ["Modern City", "Vibrant Nightlife"],
-//   },
+  {
+    id: "london",
+    name: "London",
+    country: "uk",
+    image: "/images/london.webp",
+    href: "/destinations/london",
+    tags: ["Rich History", "Vibrant Nightlife"],
+  },
+  {
+    id: "aberdeen",
+    name: "Aberdeen",
+    country: "uk",
+    image: "/images/aberdeen.webp",
+    href: "/destinations/aberdeen",
+    tags: ["Historic Buildings", "Modern Charm"],
+  },
+  {
+    id: "bristol",
+    name: "Bristol",
+    country: "uk",
+    image: "/images/bristol.webp",
+    href: "/destinations/bristol",
+    tags: ["Historic Charm", "Countryside Escapes"],
+  },
+  {
+    id: "cardiff",
+    name: "Cardiff",
+    country: "uk",
+    image: "/images/cardiff.webp",
+    href: "/destinations/cardiff",
+    tags: ["City Culture", "Historic Heritage"],
+  },
+  {
+    id: "liverpool",
+    name: "Liverpool",
+    country: "uk",
+    image: "/images/liverpool.webp",
+    href: "/destinations/liverpool",
+    tags: ["Music City", "Nightlife"],
+  },
+  {
+    id: "manchester",
+    name: "Manchester",
+    country: "uk",
+    image: "/images/manchester.webp",
+    href: "/destinations/manchester",
+    tags: ["Modern City", "Vibrant Nightlife"],
+  },
 
   // =====================================
   // USA
   // =====================================
 
-//   {
-//     id: "new-york",
-//     name: "New York",
-//     country: "usa",
-//     image: "/images/new-york.webp",
-//     href: "/destinations/new-york",
-//     tags: ["Iconic Sights", "Vibrant Nightlife"],
-//   },
-//   {
-//     id: "los-angeles",
-//     name: "Los Angeles",
-//     country: "usa",
-//     image: "/images/los-angeles.webp",
-//     href: "/destinations/los-angeles",
-//     tags: ["Hollywood Glam", "Beach Lifestyle"],
-//   },
-//   {
-//     id: "las-vegas",
-//     name: "Las Vegas",
-//     country: "usa",
-//     image: "/images/las-vegas.webp",
-//     href: "/destinations/las-vegas",
-//     tags: ["Vibrant Nightlife", "Luxury Getaway"],
-//   },
-//   {
-//     id: "miami",
-//     name: "Miami",
-//     country: "usa",
-//     image: "/images/miami.webp",
-//     href: "/destinations/miami",
-//     tags: ["Beach Paradise", "Shopping"],
-//   },
+  {
+    id: "new-york",
+    name: "New York",
+    country: "usa",
+    image: "/images/new-york.webp",
+    href: "/destinations/new-york",
+    tags: ["Iconic Sights", "Vibrant Nightlife"],
+  },
+  {
+    id: "los-angeles",
+    name: "Los Angeles",
+    country: "usa",
+    image: "/images/los-angeles.webp",
+    href: "/destinations/los-angeles",
+    tags: ["Hollywood Glam", "Beach Lifestyle"],
+  },
+  {
+    id: "las-vegas",
+    name: "Las Vegas",
+    country: "usa",
+    image: "/images/las-vegas.webp",
+    href: "/destinations/las-vegas",
+    tags: ["Vibrant Nightlife", "Luxury Getaway"],
+  },
+  {
+    id: "miami",
+    name: "Miami",
+    country: "usa",
+    image: "/images/miami.webp",
+    href: "/destinations/miami",
+    tags: ["Beach Paradise", "Shopping"],
+  },
 
   // =====================================
   // THAILAND
   // =====================================
 
-//   {
-//     id: "bangkok",
-//     name: "Bangkok",
-//     country: "thailand",
-//     image: "/images/bangkok.webp",
-//     href: "/destinations/bangkok",
-//     tags: ["Vibrant Nightlife", "Shopping Hub"],
-//   },
-//   {
-//     id: "chiang-mai",
-//     name: "Chiang Mai",
-//     country: "thailand",
-//     image: "/images/chiang-mai.webp",
-//     href: "/destinations/chiang-mai",
-//     tags: ["Cultural Escape", "Mountain Retreat"],
-//   },
-//   {
-//     id: "kanchanaburi",
-//     name: "Kanchanaburi",
-//     country: "thailand",
-//     image: "/images/kanchanaburi.webp",
-//     href: "/destinations/kanchanaburi",
-//     tags: ["Nature Escape", "Scenic Views"],
-//   },
-//   {
-//     id: "phuket",
-//     name: "Phuket",
-//     country: "thailand",
-//     image: "/images/phuket.webp",
-//     href: "/destinations/phuket",
-//     tags: ["Beach Paradise", "Island Escape"],
-//   },
-//   {
-//     id: "rayong",
-//     name: "Rayong",
-//     country: "thailand",
-//     image: "/images/rayong.webp",
-//     href: "/destinations/rayong",
-//     tags: ["Beach Escape", "Relaxation"],
-//   },
+  {
+    id: "bangkok",
+    name: "Bangkok",
+    country: "thailand",
+    image: "/images/bangkok.webp",
+    href: "/destinations/bangkok",
+    tags: ["Vibrant Nightlife", "Shopping Hub"],
+  },
+  {
+    id: "chiang-mai",
+    name: "Chiang Mai",
+    country: "thailand",
+    image: "/images/chiang-mai.webp",
+    href: "/destinations/chiang-mai",
+    tags: ["Cultural Escape", "Mountain Retreat"],
+  },
+  {
+    id: "kanchanaburi",
+    name: "Kanchanaburi",
+    country: "thailand",
+    image: "/images/kanchanaburi.webp",
+    href: "/destinations/kanchanaburi",
+    tags: ["Nature Escape", "Scenic Views"],
+  },
+  {
+    id: "phuket",
+    name: "Phuket",
+    country: "thailand",
+    image: "/images/phuket.webp",
+    href: "/destinations/phuket",
+    tags: ["Beach Paradise", "Island Escape"],
+  },
+  {
+    id: "rayong",
+    name: "Rayong",
+    country: "thailand",
+    image: "/images/rayong.webp",
+    href: "/destinations/rayong",
+    tags: ["Beach Escape", "Relaxation"],
+  },
 
   // =====================================
   // GERMANY
@@ -478,28 +481,164 @@ export const defaultTravelDestinations: TravelDestination[] = [
   // VIETNAM
   // =====================================
 
-//   {
-//     id: "ho-chi-minh",
-//     name: "Ho Chi Minh",
-//     country: "vietnam",
-//     image: "/images/ho-chi-minh.webp",
-//     href: "/destinations/ho-chi-minh",
-//     tags: ["Urban Buzz", "Food Haven"],
-//   },
-//   {
-//     id: "hanoi",
-//     name: "Hanoi",
-//     country: "vietnam",
-//     image: "/images/hanoi.webp",
-//     href: "/destinations/hanoi",
-//     tags: ["Rich History", "Local Cuisine"],
-//   },
-//   {
-//     id: "da-nang",
-//     name: "Da Nang",
-//     country: "vietnam",
-//     image: "/images/da-nang.webp",
-//     href: "/destinations/da-nang",
-//     tags: ["Beach Paradise", "Modern City"],
-//   },
+  {
+    id: "ho-chi-minh",
+    name: "Ho Chi Minh",
+    country: "vietnam",
+    image: "/images/ho-chi-minh.webp",
+    href: "/destinations/ho-chi-minh",
+    tags: ["Urban Buzz", "Food Haven"],
+  },
+  {
+    id: "hanoi",
+    name: "Hanoi",
+    country: "vietnam",
+    image: "/images/hanoi.webp",
+    href: "/destinations/hanoi",
+    tags: ["Rich History", "Local Cuisine"],
+  },
+  {
+    id: "da-nang",
+    name: "Da Nang",
+    country: "vietnam",
+    image: "/images/da-nang.webp",
+    href: "/destinations/da-nang",
+    tags: ["Beach Paradise", "Modern City"],
+  },
+
+
+  // =====================================
+  // FRANCE
+  // =====================================
+
+  {
+    id: "paris",
+    name: "Paris",
+    country: "france",
+    image: "/images/paris.webp",
+    href: "/destinations/paris",
+    tags: ["Iconic Landmarks", "Romantic Getaway"],
+  },
+  {
+    id: "nice",
+    name: "Nice",
+    country: "france",
+    image: "/images/nice.webp",
+    href: "/destinations/nice",
+    tags: ["French Riviera", "Beach Escape"],
+  },
+  {
+    id: "lyon",
+    name: "Lyon",
+    country: "france",
+    image: "/images/lyon.webp",
+    href: "/destinations/lyon",
+    tags: ["Food Capital", "Historic Charm"],
+  },
+  {
+    id: "marseille",
+    name: "Marseille",
+    country: "france",
+    image: "/images/marseille.webp",
+    href: "/destinations/marseille",
+    tags: ["Mediterranean Coast", "Old Port"],
+  },
+  {
+    id: "bordeaux",
+    name: "Bordeaux",
+    country: "france",
+    image: "/images/bordeaux.webp",
+    href: "/destinations/bordeaux",
+    tags: ["Wine Country", "Elegant Architecture"],
+  },
+
+  // =====================================
+  // JAPAN
+  // =====================================
+
+  {
+    id: "tokyo",
+    name: "Tokyo",
+    country: "japan",
+    image: "/images/tokyo.webp",
+    href: "/destinations/tokyo",
+    tags: ["Modern Metropolis", "Pop Culture"],
+  },
+  {
+    id: "kyoto",
+    name: "Kyoto",
+    country: "japan",
+    image: "/images/kyoto.webp",
+    href: "/destinations/kyoto",
+    tags: ["Traditional Japan", "Temples & Gardens"],
+  },
+  {
+    id: "osaka",
+    name: "Osaka",
+    country: "japan",
+    image: "/images/osaka.webp",
+    href: "/destinations/osaka",
+    tags: ["Street Food", "Vibrant Nightlife"],
+  },
+  {
+    id: "hiroshima",
+    name: "Hiroshima",
+    country: "japan",
+    image: "/images/hiroshima.webp",
+    href: "/destinations/hiroshima",
+    tags: ["History & Culture", "Peace Memorial"],
+  },
+  {
+    id: "sapporo",
+    name: "Sapporo",
+    country: "japan",
+    image: "/images/sapporo.webp",
+    href: "/destinations/sapporo",
+    tags: ["Snow Festivals", "Mountain Escape"],
+  },
+
+  // =====================================
+  // ITALY
+  // =====================================
+
+  {
+    id: "rome",
+    name: "Rome",
+    country: "italy",
+    image: "/images/rome.webp",
+    href: "/destinations/rome",
+    tags: ["Ancient History", "Iconic Landmarks"],
+  },
+  {
+    id: "venice",
+    name: "Venice",
+    country: "italy",
+    image: "/images/venice.webp",
+    href: "/destinations/venice",
+    tags: ["Canal City", "Romantic Escape"],
+  },
+  {
+    id: "florence",
+    name: "Florence",
+    country: "italy",
+    image: "/images/florence.webp",
+    href: "/destinations/florence",
+    tags: ["Renaissance Art", "Historic Beauty"],
+  },
+  {
+    id: "milan",
+    name: "Milan",
+    country: "italy",
+    image: "/images/milan.webp",
+    href: "/destinations/milan",
+    tags: ["Fashion Capital", "Design & Shopping"],
+  },
+  {
+    id: "naples",
+    name: "Naples",
+    country: "italy",
+    image: "/images/naples.webp",
+    href: "/destinations/naples",
+    tags: ["Authentic Cuisine", "Coastal Charm"],
+  },
 ];

@@ -64,4 +64,21 @@ export const defaultCategories: DiscoverCategory[] = [
       { id: "pondicherry", name: "Pondicherry", image: "/images/pondicherry.png", href: "/" },
     ],
   },
+  {
+  id: "waterfalls",
+  label: "Waterfalls",
+  icon: "/images/waterfalls1.png",
+  destinations: [
+    { id: "jog-falls", name: "Jog Falls", image: "/images/jog_falls.png", href: "/" },
+    { id: "dudhsagar", name: "Dudhsagar Falls", image: "/images/dudhsagar.png", href: "/" },
+    { id: "athirappilly", name: "Athirappilly Falls", image: "/images/athirappilly.png", href: "/" },
+    { id: "hogenakkal", name: "Hogenakkal Falls", image: "/images/hogenakkal.png", href: "/" },
+    { id: "nohkalikai", name: "Nohkalikai Falls", image: "/images/nohkalikai.png", href: "/" },
+    { id: "chitrakote", name: "Chitrakote Falls", image: "/images/chitrakote.png", href: "/" },
+    { id: "dhuandhar", name: "Dhuandhar Falls", image: "/images/dhuandhar.png", href: "/" },
+    { id: "shivanasamudra", name: "Shivanasamudra Falls", image: "/images/shivanasamudra.png", href: "/" },
+    { id: "kempty", name: "Kempty Falls", image: "/images/kempty.png", href: "/" },
+    { id: "bhagsu", name: "Bhagsu Waterfall", image: "/images/bhagsu.png", href: "/" },
+  ],
+},
 ];
