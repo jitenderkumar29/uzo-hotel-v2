@@ -153,6 +153,14 @@ export const defaultTravelDestinations: TravelDestination[] = [
     href: "/destinations/sharjah",
     tags: ["Cultural Charm", "Family Getaway"],
   },
+  {
+    id: "ras-al-khaimah",
+    name: "Ras Al Khaimah",
+    country: "uae",
+    image: "/images/ras-al-khaimah.webp",
+    href: "/destinations/ras-al-khaimah",
+    tags: ["Mountain Adventure", "Desert Escape"],
+  },
 
   // =====================================
   // UNITED KINGDOM
@@ -242,6 +250,14 @@ export const defaultTravelDestinations: TravelDestination[] = [
     image: "/images/miami.webp",
     href: "/destinations/miami",
     tags: ["Beach Paradise", "Shopping"],
+  },
+  {
+    id: "san-francisco",
+    name: "San Francisco",
+    country: "usa",
+    image: "/images/san-francisco.webp",
+    href: "/destinations/san-francisco",
+    tags: ["Iconic Landmarks", "Coastal Charm"],
   },
 
   // =====================================
@@ -476,6 +492,30 @@ export const defaultTravelDestinations: TravelDestination[] = [
     href: "/destinations/jeddah",
     tags: ["Beach Paradise", "Coastal Escape"],
   },
+  {
+    id: "alula",
+    name: "AlUla",
+    country: "saudi-arabia",
+    image: "/images/alula.webp",
+    href: "/destinations/alula",
+    tags: ["Desert Heritage", "Historical Wonders"],
+  },
+  {
+    id: "mecca",
+    name: "Mecca",
+    country: "saudi-arabia",
+    image: "/images/mecca.webp",
+    href: "/destinations/mecca",
+    tags: ["Spiritual Journey", "Religious Heritage"],
+  },
+  {
+    id: "medina",
+    name: "Medina",
+    country: "saudi-arabia",
+    image: "/images/medina.webp",
+    href: "/destinations/medina",
+    tags: ["Sacred City", "Cultural Heritage"],
+  },
 
   // =====================================
   // VIETNAM
@@ -504,6 +544,22 @@ export const defaultTravelDestinations: TravelDestination[] = [
     image: "/images/da-nang.webp",
     href: "/destinations/da-nang",
     tags: ["Beach Paradise", "Modern City"],
+  },
+  {
+    id: "hoi-an",
+    name: "Hoi An",
+    country: "vietnam",
+    image: "/images/hoi-an.webp",
+    href: "/destinations/hoi-an",
+    tags: ["Ancient Town", "Cultural Heritage"],
+  },
+  {
+    id: "nha-trang",
+    name: "Nha Trang",
+    country: "vietnam",
+    image: "/images/nha-trang.webp",
+    href: "/destinations/nha-trang",
+    tags: ["Beach Paradise", "Island Escape"],
   },
 
 
