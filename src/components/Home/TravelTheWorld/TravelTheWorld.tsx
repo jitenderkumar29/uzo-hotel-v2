@@ -75,6 +75,10 @@ const TravelTheWorld: React.FC<TravelTheWorldProps> = ({
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
+  const [canScrollCountriesLeft, setCanScrollCountriesLeft] = useState(false);
+  const [canScrollCountriesRight, setCanScrollCountriesRight] = useState(false);
+
+  const countryListRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   /* ==========================================
@@ -112,6 +116,76 @@ const TravelTheWorld: React.FC<TravelTheWorldProps> = ({
       element.scrollLeft < maxScroll - 3
     );
   }, []);
+
+  /* ==========================================
+     UPDATE COUNTRY NAVIGATION ARROWS
+  ========================================== */
+
+  const updateCountryScrollButtons = useCallback(() => {
+    const element = countryListRef.current;
+
+    if (!element) return;
+
+    const maxScroll = element.scrollWidth - element.clientWidth;
+
+    setCanScrollCountriesLeft(element.scrollLeft > 3);
+    setCanScrollCountriesRight(
+      maxScroll > 3 && element.scrollLeft < maxScroll - 3
+    );
+  }, []);
+
+  /* ==========================================
+     COUNTRY LIST NAVIGATION
+  ========================================== */
+
+  const handleCountryScroll = (direction: "left" | "right") => {
+    const element = countryListRef.current;
+
+    if (!element) return;
+
+    const firstCountry = element.querySelector(
+      `.${styles.countryButton}`
+    );
+
+    const countryWidth =
+      firstCountry?.getBoundingClientRect().width ?? 80;
+
+    const listStyles = window.getComputedStyle(element);
+    const gap = parseFloat(listStyles.columnGap) || 28;
+    const amount = (countryWidth + gap) * 3;
+
+    element.scrollBy({
+      left: direction === "right" ? amount : -amount,
+      behavior: "smooth",
+    });
+  };
+
+  /* ==========================================
+     OBSERVE COUNTRY LIST SIZE
+  ========================================== */
+
+  useEffect(() => {
+    const element = countryListRef.current;
+
+    if (!element) return;
+
+    const frame = requestAnimationFrame(updateCountryScrollButtons);
+    const observer = new ResizeObserver(updateCountryScrollButtons);
+
+    observer.observe(element);
+
+    if (element.firstElementChild) {
+      observer.observe(element.firstElementChild);
+    }
+
+    window.addEventListener("resize", updateCountryScrollButtons);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", updateCountryScrollButtons);
+    };
+  }, [countries, updateCountryScrollButtons]);
 
   /* ==========================================
      RESET CAROUSEL ON COUNTRY CHANGE
@@ -238,11 +312,25 @@ const TravelTheWorld: React.FC<TravelTheWorldProps> = ({
         ===================================== */}
 
         <div className={styles.countryNavigation}>
-          <div
-            className={styles.countryList}
-            role="tablist"
-            aria-label="Select destination country"
-          >
+          <div className={styles.countryNavigationInner}>
+            {canScrollCountriesLeft && (
+              <button
+                type="button"
+                className={`${styles.countryArrow} ${styles.countryPrevious}`}
+                onClick={() => handleCountryScroll("left")}
+                aria-label="Previous countries"
+              >
+                <ChevronLeft size={20} />
+              </button>
+            )}
+
+            <div
+              ref={countryListRef}
+              className={styles.countryList}
+              role="tablist"
+              aria-label="Select destination country"
+              onScroll={updateCountryScrollButtons}
+            >
             {countries.map((country) => {
               const isActive =
                 activeCountry === country.id;
@@ -280,6 +368,18 @@ const TravelTheWorld: React.FC<TravelTheWorldProps> = ({
                 </button>
               );
             })}
+            </div>
+
+            {canScrollCountriesRight && (
+              <button
+                type="button"
+                className={`${styles.countryArrow} ${styles.countryNext}`}
+                onClick={() => handleCountryScroll("right")}
+                aria-label="Next countries"
+              >
+                <ChevronRight size={20} />
+              </button>
+            )}
           </div>
         </div>
       </div>

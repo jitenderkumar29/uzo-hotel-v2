@@ -1,7 +1,7 @@
 @use "@/styles/variables" as *;
 .travelWorld {
   width: 100%;
-  padding: 25px 0;
+  padding: 0 0 25px 0 ;
   background: #fff;
   font-family: "Segoe UI", Arial, sans-serif;
   overflow: hidden;
@@ -52,6 +52,12 @@
   margin-bottom: 30px;
 }
 
+.countryNavigationInner {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
 .countryList {
   display: flex;
   align-items: flex-start;
@@ -60,11 +66,57 @@
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
 
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+.countryArrow {
+  position: absolute;
+  z-index: 4;
+  top: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid $light-accent;
+  border-radius: 50%;
+  background: $light-accent;
+  color: $white;
+  cursor: pointer;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.14);
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background: $dark-accent;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #ce173b;
+    outline-offset: 3px;
+  }
+}
+
+.countryPrevious {
+  left: 4px;
+}
+
+.countryNext {
+  right: 4px;
 }
 
 .countryButton {
@@ -200,7 +252,7 @@
 
   &:hover {
     .destinationImage {
-      transform: scale(1.06);
+      // transform: scale(1.06);
     }
 
     .imageOverlay {
@@ -454,6 +506,12 @@
     gap: 20px;
   }
 
+  .countryArrow {
+    top: 23px;
+    width: 32px;
+    height: 32px;
+  }
+
   .countryButton {
     min-width: 60px;
     padding-bottom: 12px;
@@ -539,6 +597,12 @@
 
   .countryList {
     gap: 15px;
+  }
+
+  .countryArrow {
+    top: 18px;
+    width: 29px;
+    height: 29px;
   }
 
   .countryButton {
