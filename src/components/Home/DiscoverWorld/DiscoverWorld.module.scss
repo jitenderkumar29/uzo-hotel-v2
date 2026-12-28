@@ -199,7 +199,7 @@
 
   &:hover {
     .destinationImage {
-    //   transform: scale(1.05);
+      //   transform: scale(1.05);
     }
   }
 }
@@ -321,12 +321,10 @@
   inset: 0;
   z-index: 1;
 
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.68) 0%,
-    rgba(0, 0, 0, 0.12) 35%,
-    transparent 65%
-  );
+  background: linear-gradient(to top,
+      rgba(0, 0, 0, 0.68) 0%,
+      rgba(0, 0, 0, 0.12) 35%,
+      transparent 65%);
 
   pointer-events: none;
 }
@@ -728,5 +726,169 @@
 
   .next {
     right: 5px;
+  }
+}
+
+/* =========================================
+   HEADER TITLE + REGION TOGGLE
+========================================= */
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
+.headingContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.regionToggleWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.regionToggleLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-color-black);
+  white-space: nowrap;
+}
+
+/* Dynamic Domestic / International Toggle */
+
+.regionToggle {
+  position: relative;
+  width: fit-content;
+  height: 52px;
+  padding: 0 16px 0 52px;
+
+  border: 1px solid $red-button-hover;
+  border-radius: 30px;
+  background: $red-button-hover;
+
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  transition:
+    background 0.3s ease,
+    padding 0.3s ease;
+
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* International */
+
+.regionToggleOn {
+  background: $dark-accent;
+  border: 1px solid $dark-accent;
+  padding: 0 52px 0 16px;
+}
+
+.toggleText {
+  position: relative;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.toggleKnob {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #d2d2d2;
+
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: left 0.3s ease;
+}
+
+.regionToggleOn .toggleKnob {
+  left: calc(100% - 47px);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .regionToggle {
+    height: 46px;
+    padding: 0 12px 0 44px;
+  }
+
+  .regionToggleOn {
+    padding: 0 44px 0 12px;
+  }
+
+  .toggleText {
+    font-size: 12px;
+  }
+
+  .toggleKnob {
+    width: 38px;
+    height: 38px;
+  }
+
+  .regionToggleOn .toggleKnob {
+    left: calc(100% - 41px);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .regionToggle {
+    height: 46px;
+    padding: 0 45px;
+  }
+
+  .toggleText {
+    font-size: 12px;
+  }
+
+  .toggleKnob {
+    width: 38px;
+    height: 38px;
+  }
+
+  .regionToggleOn .toggleKnob {
+    left: calc(100% - 41px);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .headerTop {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .headingContent {
+    flex-basis: 100%;
+  }
+
+  .regionToggleWrapper {
+    margin-left: auto;
+  }
+
+  .regionToggleLabel {
+    font-size: 11px;
   }
 }

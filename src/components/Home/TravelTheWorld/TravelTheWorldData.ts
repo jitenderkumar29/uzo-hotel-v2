@@ -16,18 +16,18 @@ export interface TravelCountry {
 
 export const defaultTravelCountries: TravelCountry[] = [
   { id: "all", name: "All", image: "/images/allCountries.webp" },
+  { id: "usa", name: "USA", image: "/images/usaCountry.webp" },
+  { id: "uk", name: "UK", image: "/images/ukCountry.webp" },
+  { id: "saudi-arabia", name: "Saudi Arabia", image: "/images/saudi-arabiaCountry.webp" },
+  { id: "uae", name: "UAE", image: "/images/uaeCountry.webp" },
+  { id: "japan", name: "Japan", image: "/images/japanCountry.webp" },
   { id: "germany", name: "Germany", image: "/images/germanyCountry.webp" },
   { id: "indonesia", name: "Indonesia", image: "/images/indonesiaCountry.webp" },
   { id: "malaysia", name: "Malaysia", image: "/images/malaysiaCountry.webp" },
   { id: "philippines", name: "Philippines", image: "/images/philippinesCountry.webp" },
-  { id: "saudi-arabia", name: "Saudi Arabia", image: "/images/saudi-arabiaCountry.webp" },
   { id: "thailand", name: "Thailand", image: "/images/thailandCountry.webp" },
-  { id: "uae", name: "UAE", image: "/images/uaeCountry.webp" },
-  { id: "uk", name: "UK", image: "/images/ukCountry.webp" },
-  { id: "usa", name: "USA", image: "/images/usaCountry.webp" },
   { id: "vietnam", name: "Vietnam", image: "/images/vietnamCountry.webp" },
   { id: "france", name: "France", image: "/images/franceCountry.webp" },
-  { id: "japan", name: "Japan", image: "/images/japanCountry.webp" },
   { id: "italy", name: "Italy", image: "/images/italyCountry.webp" },
 ];
 

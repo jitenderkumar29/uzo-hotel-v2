@@ -21,7 +21,7 @@ const AddOns2 = () => {
       <div className={styles.content}>
         <h1 className={styles.heading}>
           <span>Book hotels on</span>
-          <span>uzohotels.com</span>
+          <span>zymbola.com</span>
         </h1>
 
         <div className={styles.offer}>
@@ -30,7 +30,7 @@ const AddOns2 = () => {
 
         <div className={styles.codeBox}>
           <span className={styles.codeTitle}>Use code</span>
-          <span className={styles.code}>UZOSTAY</span>
+          <span className={styles.code}>ZYMSTAY</span>
         </div>
 
         <div className={styles.features}>

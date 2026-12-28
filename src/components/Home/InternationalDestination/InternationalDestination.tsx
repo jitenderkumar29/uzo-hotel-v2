@@ -89,7 +89,7 @@ const InternationalDestination: React.FC = () => {
   return (
     <section className={styles.destinationsContainer}>
       <div className={styles.headContainer}>
-        <h2 className={styles.sectionTitle}>Explore The International Destinations</h2>
+        <h2 className={styles.sectionTitle}>Explore The Honeymoon Destinations</h2>
 
         <div className={styles.buttonContainer}>
           <button

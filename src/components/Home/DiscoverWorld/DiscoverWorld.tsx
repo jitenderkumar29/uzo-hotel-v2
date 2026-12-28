@@ -7,14 +7,24 @@ import React, {
   useRef,
   useState,
 } from "react";
+
 import Image from "next/image";
+
 import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
 
 import styles from "./DiscoverWorld.module.scss";
-import { defaultCategories } from "./DiscoverWorldData";
+
+import {
+  defaultCategories,
+  internationalCategories,
+} from "./DiscoverWorldData";
+
+// =========================================
+// TYPES
+// =========================================
 
 export interface DiscoverDestination {
   id: string;
@@ -37,43 +47,69 @@ interface DiscoverWorldProps {
   highlightText?: string;
   categories?: DiscoverCategory[];
   className?: string;
+
   onDestinationClick?: (
     destination: DiscoverDestination
   ) => void;
 }
 
+// =========================================
+// COMPONENT
+// =========================================
+
 const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
   title = "Discover World with",
-  subTitle = "We have selected some best locations around the world for you.",
+  subTitle =
+    "We have selected some best locations around the world for you.",
   highlightText = "ZYMBOLA",
   categories = defaultCategories,
   className = "",
   onDestinationClick,
 }) => {
-  const [activeCategory, setActiveCategory] = useState(
-    categories[0]?.id ?? ""
-  );
+  // =========================================
+  // STATES
+  // =========================================
 
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [isInternational, setIsInternational] =
+    useState(false);
+
+  const [activeCategory, setActiveCategory] =
+    useState(categories[0]?.id ?? "");
+
+  const [canScrollLeft, setCanScrollLeft] =
+    useState(false);
+
+  const [canScrollRight, setCanScrollRight] =
+    useState(false);
 
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // SELECTED CATEGORY
+  // =========================================
+  // CURRENT CATEGORY DATA
+  // =========================================
+
+  const currentCategories = isInternational
+    ? internationalCategories
+    : categories;
 
   const selectedCategory =
-    categories.find(
+    currentCategories.find(
       (category) => category.id === activeCategory
-    ) ?? categories[0];
+    ) ?? currentCategories[0];
 
-  const destinations = selectedCategory?.destinations ?? [];
+  const destinations =
+    selectedCategory?.destinations ?? [];
 
+  // =========================================
   // SPECIAL BEACH LAYOUT
+  // =========================================
 
   const isBeachCategory =
     selectedCategory?.id === "beaches";
 
-  // UPDATE PREVIOUS / NEXT BUTTON VISIBILITY
+  // =========================================
+  // UPDATE SCROLL BUTTON VISIBILITY
+  // =========================================
 
   const updateScrollButtons = useCallback(() => {
     const element = scrollRef.current;
@@ -87,11 +123,13 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
 
     setCanScrollRight(
       maxScroll > 5 &&
-      element.scrollLeft < maxScroll - 5
+        element.scrollLeft < maxScroll - 5
     );
   }, []);
 
+  // =========================================
   // RESET SCROLL WHEN CATEGORY CHANGES
+  // =========================================
 
   useEffect(() => {
     const element = scrollRef.current;
@@ -126,17 +164,23 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
   }, [
     activeCategory,
     destinations.length,
+    isInternational,
     updateScrollButtons,
   ]);
 
+  // =========================================
   // HORIZONTAL NAVIGATION
+  // =========================================
 
-  const handleScroll = (direction: "left" | "right") => {
+  const handleScroll = (
+    direction: "left" | "right"
+  ) => {
     const element = scrollRef.current;
 
     if (!element) return;
 
-    const scrollAmount = element.clientWidth * 0.85;
+    const scrollAmount =
+      element.clientWidth * 0.85;
 
     element.scrollBy({
       left:
@@ -147,9 +191,13 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
     });
   };
 
+  // =========================================
   // CATEGORY CHANGE
+  // =========================================
 
-  const handleCategoryChange = (categoryId: string) => {
+  const handleCategoryChange = (
+    categoryId: string
+  ) => {
     if (categoryId === activeCategory) return;
 
     setActiveCategory(categoryId);
@@ -158,7 +206,32 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
     setCanScrollRight(false);
   };
 
+  // =========================================
+  // DOMESTIC / INTERNATIONAL TOGGLE
+  // =========================================
+
+  const handleRegionChange = () => {
+    const nextIsInternational = !isInternational;
+
+    const nextCategories = nextIsInternational
+      ? internationalCategories
+      : categories;
+
+    setIsInternational(nextIsInternational);
+
+    // Select first category of selected region
+    setActiveCategory(
+      nextCategories[0]?.id ?? ""
+    );
+
+    // Reset navigation
+    setCanScrollLeft(false);
+    setCanScrollRight(false);
+  };
+
+  // =========================================
   // DESTINATION CLICK
+  // =========================================
 
   const handleDestinationClick = (
     destination: DiscoverDestination
@@ -166,29 +239,115 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
     onDestinationClick?.(destination);
   };
 
-  if (!categories.length) return null;
+  // =========================================
+  // EMPTY DATA CHECK
+  // =========================================
+
+  if (
+    !categories.length &&
+    !internationalCategories.length
+  ) {
+    return null;
+  }
+
+  // =========================================
+  // RENDER
+  // =========================================
 
   return (
     <section
       className={`${styles.discoverWorld} ${className}`}
     >
       <div className={styles.container}>
-        {/* HEADER */}
+
+        {/* =====================================
+            HEADER
+        ===================================== */}
 
         <div className={styles.header}>
-          <h2 className={styles.title}>
-            {title} <span>{highlightText}</span>
-            <span className={styles.subTitle}>{subTitle}</span>
-          </h2>
 
-          {/* CATEGORY NAVIGATION */}
+          {/* TITLE + REGION TOGGLE */}
+
+          <div className={styles.headerTop}>
+
+            <div className={styles.headingContent}>
+              <h2 className={styles.title}>
+                {title}{" "}
+                <span>{highlightText}</span>
+
+                <span className={styles.subTitle}>
+                  {subTitle}
+                </span>
+              </h2>
+            </div>
+
+            {/* DOMESTIC / INTERNATIONAL TOGGLE */}
+
+            <div className={styles.regionToggleWrapper}>
+
+              {/* <span
+                className={`
+                  ${styles.regionToggleLabel}
+                  ${
+                    !isInternational
+                      ? styles.regionLabelActive
+                      : ""
+                  }
+                `}
+              >
+                Domestic
+              </span> */}
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isInternational}
+                aria-label="Switch between Domestic and International destinations"
+                className={`
+                  ${styles.regionToggle}
+                  ${
+                    isInternational
+                      ? styles.regionToggleOn
+                      : ""
+                  }
+                `}
+                onClick={handleRegionChange}
+              >
+                <span className={styles.toggleText}>
+                  {isInternational ? "International" : "Domestic"}
+                </span>
+
+                <span
+                  className={styles.toggleKnob}
+                />
+              </button>
+
+              {/* <span
+                className={`
+                  ${styles.regionToggleLabel}
+                  ${
+                    isInternational
+                      ? styles.regionLabelActive
+                      : ""
+                  }
+                `}
+              >
+                International
+              </span> */}
+
+            </div>
+          </div>
+
+          {/* =====================================
+              CATEGORY NAVIGATION
+          ===================================== */}
 
           <div
             className={styles.categoryNavigation}
             role="tablist"
             aria-label="Destination categories"
           >
-            {categories.map((category) => {
+            {currentCategories.map((category) => {
               const isActive =
                 activeCategory === category.id;
 
@@ -200,13 +359,19 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                   aria-selected={isActive}
                   className={`
                     ${styles.categoryButton}
-                    ${isActive ? styles.active : ""}
+                    ${
+                      isActive
+                        ? styles.active
+                        : ""
+                    }
                   `}
                   onClick={() =>
                     handleCategoryChange(category.id)
                   }
                 >
-                  <span className={styles.categoryIcon}>
+                  <span
+                    className={styles.categoryIcon}
+                  >
                     <Image
                       src={category.icon}
                       alt=""
@@ -216,7 +381,9 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                     />
                   </span>
 
-                  <span className={styles.categoryLabel}>
+                  <span
+                    className={styles.categoryLabel}
+                  >
                     {category.label}
                   </span>
                 </button>
@@ -225,51 +392,76 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
           </div>
         </div>
 
-        {/* DESTINATION GALLERY */}
+        {/* =====================================
+            DESTINATION GALLERY
+        ===================================== */}
 
         <div className={styles.galleryWrapper}>
+
           {destinations.length > 0 ? (
             <>
+
+              {/* GALLERY VIEWPORT */}
+
               <div
                 ref={scrollRef}
                 className={styles.galleryViewport}
                 onScroll={updateScrollButtons}
                 role="region"
-                aria-label={`${selectedCategory.label} destinations`}
+                aria-label={`${
+                  selectedCategory?.label
+                } destinations`}
               >
-                {/* CATEGORY-SPECIFIC GRID */}
+
+                {/* EXISTING GRID LAYOUT */}
 
                 <div
                   className={`
                     ${styles.destinationGrid}
-                    ${isBeachCategory
-                      ? styles.beachDestinationGrid
-                      : ""
+                    ${
+                      isBeachCategory
+                        ? styles.beachDestinationGrid
+                        : ""
                     }
                   `}
                 >
                   {destinations.map(
                     (destination, index) => {
-                      const cardClass = isBeachCategory
-                        ? styles[`beachCard${index}`]
-                        : styles[`card${index % 10}`];
+
+                      const cardClass =
+                        isBeachCategory
+                          ? styles[
+                              `beachCard${index}`
+                            ]
+                          : styles[
+                              `card${index % 10}`
+                            ];
 
                       return (
                         <a
                           key={destination.id}
-                          href={destination.href || "/"}
+                          href={
+                            destination.href || "/"
+                          }
                           className={`
                             ${styles.destinationCard}
                             ${cardClass ?? ""}
                           `}
                           onClick={() =>
-                            handleDestinationClick(destination)
+                            handleDestinationClick(
+                              destination
+                            )
                           }
                           aria-label={`Explore ${destination.name}`}
                         >
+
                           {/* IMAGE */}
 
-                          <div className={styles.imageWrapper}>
+                          <div
+                            className={
+                              styles.imageWrapper
+                            }
+                          >
                             <Image
                               src={destination.image}
                               alt={destination.name}
@@ -280,23 +472,38 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                                 (max-width: 1024px) 420px,
                                 520px
                               "
-                              className={styles.destinationImage}
+                              className={
+                                styles.destinationImage
+                              }
                             />
                           </div>
 
                           {/* OVERLAY */}
 
-                          <div className={styles.cardOverlay} />
+                          <div
+                            className={
+                              styles.cardOverlay
+                            }
+                          />
 
                           {/* CONTENT */}
 
-                          <div className={styles.cardContent}>
-                            <h3>{destination.name}</h3>
+                          <div
+                            className={
+                              styles.cardContent
+                            }
+                          >
+                            <h3>
+                              {destination.name}
+                            </h3>
 
                             {destination.description && (
-                              <p>{destination.description}</p>
+                              <p>
+                                {destination.description}
+                              </p>
                             )}
                           </div>
+
                         </a>
                       );
                     }
@@ -304,7 +511,9 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                 </div>
               </div>
 
-              {/* PREVIOUS BUTTON */}
+              {/* =================================
+                  PREVIOUS BUTTON
+              ================================= */}
 
               {canScrollLeft && (
                 <button
@@ -313,14 +522,18 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                     ${styles.arrowButton}
                     ${styles.previous}
                   `}
-                  onClick={() => handleScroll("left")}
+                  onClick={() =>
+                    handleScroll("left")
+                  }
                   aria-label="Previous destinations"
                 >
                   <ChevronLeft size={25} />
                 </button>
               )}
 
-              {/* NEXT BUTTON */}
+              {/* =================================
+                  NEXT BUTTON
+              ================================= */}
 
               {canScrollRight && (
                 <button
@@ -329,19 +542,31 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                     ${styles.arrowButton}
                     ${styles.next}
                   `}
-                  onClick={() => handleScroll("right")}
+                  onClick={() =>
+                    handleScroll("right")
+                  }
                   aria-label="Next destinations"
                 >
                   <ChevronRight size={25} />
                 </button>
               )}
+
             </>
           ) : (
+
+            /* EMPTY STATE */
+
             <div className={styles.emptyState}>
-              Destinations for {selectedCategory?.label} will
-              be available soon.
+              Destinations for{" "}
+              {selectedCategory?.label ??
+                (isInternational
+                  ? "International"
+                  : "Domestic")}{" "}
+              will be available soon.
             </div>
+
           )}
+
         </div>
       </div>
     </section>

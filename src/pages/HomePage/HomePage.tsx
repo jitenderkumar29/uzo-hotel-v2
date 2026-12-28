@@ -1,15 +1,13 @@
 "use client";
 
-import AddOns from "@/components/AddOns/AddOns";
-import AddOns2 from "@/components/AddOns2/AddOns2";
-import AddOnsImageSlide from "@/components/AddOnsImageSlide/AddOnsImageSlide";
+import AddOns from "@/components/Home/AddOnsDesigns/AddOns/AddOns";
+import AddOns2 from "@/components/Home/AddOnsDesigns/AddOns2/AddOns2";
+import AddOnsImageSlide from "@/components/Home/AddOnsDesigns/AddOnsImageSlide/AddOnsImageSlide";
 import FooterStates from "@/components/FooterUzo/FooterStates/FooterStates";
 import FooterUzo from "@/components/FooterUzo/FooterUzo";
 import HeroGallery from "@/components/HeroGallery/HeroGallery";
-import ImageLayouts from "@/components/ImageLayouts/ImageLayouts";
-import InternationalDestination from "@/components/InternationalDestination/InternationalDestination";
-import PopularDestination from "@/components/PopularDestination/PopularDestination";
-import SpritualDestination from "@/components/SpritualDestination/SpritualDestination";
+import InternationalDestination from "@/components/Home/InternationalDestination/InternationalDestination";
+import PopularDestination from "@/components/Home/PopularDestination/PopularDestination";
 import VideoCard from "@/components/VideoCard/VideoCard";
 import DetailsHotels from "@/components/DetailsHotels/DetailsHotels";
 import { HotelSearchProvider } from "@/app/Context/HotelSearchContext";
@@ -33,8 +31,6 @@ const HomePage = () => {
 
         <HeroVideo videoSrc="/videos/ZYMBOLA.mp4" />
 
-
-
         <AddOnsImageSlide />
         <HeroGallery />
         <ImagePagination />
@@ -57,7 +53,7 @@ const HomePage = () => {
         <ImagePaginationTwo />
         <PopularDestination />
         <InternationalDestination />
-        <SpritualDestination />
+        {/* <SpritualDestination /> */}
         {/* <ImageLayouts /> */}
         <DiscoverWorld />
         <TravelTheWorld

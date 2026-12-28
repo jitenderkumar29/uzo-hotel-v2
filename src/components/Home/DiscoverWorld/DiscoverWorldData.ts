@@ -1,5 +1,6 @@
 import { DiscoverCategory } from "./DiscoverWorld";
 
+
 export const defaultCategories: DiscoverCategory[] = [
   {
     id: "cities",
@@ -23,7 +24,7 @@ export const defaultCategories: DiscoverCategory[] = [
     label: "Mountains",
     icon: "/images/mountains.png",
     destinations: [
-      { id: "ooty", name: "Ooty", image: "/images/ooty.png", href: "/" },
+      { id: "ooty", name: "Ooty", image: "/images/ootyMountains.png", href: "/" },
       { id: "shillong", name: "Shillong", image: "/images/shillong.png", href: "/" },
       { id: "katra", name: "Katra", image: "/images/katra.png", href: "/" },
       { id: "mussoorie", name: "Mussoorie", image: "/images/mussoorie.png", href: "/" },
@@ -81,4 +82,43 @@ export const defaultCategories: DiscoverCategory[] = [
     { id: "bhagsu", name: "Bhagsu Waterfall", image: "/images/bhagsu.png", href: "/" },
   ],
 },
+{
+  id: "heritage",
+  label: "Heritage",
+  icon: "/images/heritage1.png",
+  destinations: [
+    { id: "taj-mahal", name: "Taj Mahal", image: "/images/taj_mahal.png", href: "/" },
+    { id: "red-fort", name: "Red Fort", image: "/images/red_fort.png", href: "/" },
+    { id: "qutub-minar", name: "Qutub Minar", image: "/images/qutub_minar.png", href: "/" },
+    { id: "hampi", name: "Hampi", image: "/images/hampi.png", href: "/" },
+    { id: "khajuraho", name: "Khajuraho Temples", image: "/images/khajuraho.png", href: "/" },
+    { id: "ajanta-caves", name: "Ajanta Caves", image: "/images/ajanta_caves.png", href: "/" },
+    { id: "konark-sun-temple", name: "Konark Sun Temple", image: "/images/konark_sun_temple.png", href: "/" },
+    { id: "amer-fort", name: "Amer Fort", image: "/images/amer_fort.png", href: "/" },
+    { id: "sanchi-stupa", name: "Sanchi Stupa", image: "/images/sanchi_stupa.png", href: "/" },
+    { id: "fatehpur-sikri", name: "Fatehpur Sikri", image: "/images/fatehpur_sikri.png", href: "/" },
+  ],
+},
 ];
+
+
+export const internationalCategories: DiscoverCategory[] = [
+  {
+    id: "international-cities",
+    label: "Popular Cities",
+    icon: "/images/popular_cities.png",
+    destinations: [
+      { id: "paris", name: "Paris", image: "/images/paris.png", href: "/" },
+      { id: "london", name: "London", image: "/images/london.png", href: "/" },
+      { id: "dubai", name: "Dubai", image: "/images/dubai.png", href: "/" },
+      { id: "singapore", name: "Singapore", image: "/images/singapore.png", href: "/" },
+      { id: "new-york", name: "New York", image: "/images/new_york.png", href: "/" },
+      { id: "tokyo", name: "Tokyo", image: "/images/tokyo.png", href: "/" },
+      { id: "rome", name: "Rome", image: "/images/rome.png", href: "/" },
+      { id: "barcelona", name: "Barcelona", image: "/images/barcelona.png", href: "/" },
+      { id: "istanbul", name: "Istanbul", image: "/images/istanbul.png", href: "/" },
+      { id: "amsterdam", name: "Amsterdam", image: "/images/amsterdam.png", href: "/" },
+    ],
+  },
+];
+

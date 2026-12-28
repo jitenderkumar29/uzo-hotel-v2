@@ -1,57 +1,258 @@
+
 "use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { FaChevronDown, FaChevronRight } from "react-icons/fa";
 import styles from "./HeaderTrans.module.scss";
-import { hotelsList } from "@/app/data";
-import { HotelInterface } from "@/interfaces";
 
-interface City {
-  cityId: string;
+interface Country {
+  countryId: string;
   name: string;
+  states: string[];
 }
+
+const countriesList: Country[] = [
+  {
+    countryId: "1",
+    name: "India",
+    states: [
+      "Uttar Pradesh",
+      "Maharashtra",
+      "Rajasthan",
+      "Goa",
+      "Kerala",
+      "Himachal Pradesh",
+      "Uttarakhand",
+      "Gujarat",
+      "Karnataka",
+      "Tamil Nadu",
+      "Delhi",
+      "West Bengal",
+    ],
+  },
+  {
+    countryId: "2",
+    name: "USA",
+    states: [
+      "California",
+      "Florida",
+      "New York",
+      "Texas",
+      "Nevada",
+      "Hawaii",
+      "Colorado",
+      "Arizona",
+      "Illinois",
+      "Washington",
+    ],
+  },
+  {
+    countryId: "3",
+    name: "UK",
+    states: [
+      "England",
+      "Scotland",
+      "Wales",
+      "Northern Ireland",
+    ],
+  },
+  {
+    countryId: "4",
+    name: "UAE",
+    states: [
+      "Dubai",
+      "Abu Dhabi",
+      "Sharjah",
+      "Ajman",
+      "Fujairah",
+      "Ras Al Khaimah",
+      "Umm Al Quwain",
+    ],
+  },
+  {
+    countryId: "5",
+    name: "Australia",
+    states: [
+      "New South Wales",
+      "Victoria",
+      "Queensland",
+      "Western Australia",
+      "South Australia",
+      "Tasmania",
+      "Northern Territory",
+      "Australian Capital Territory",
+    ],
+  },
+  {
+    countryId: "6",
+    name: "Canada",
+    states: [
+      "Ontario",
+      "British Columbia",
+      "Quebec",
+      "Alberta",
+      "Manitoba",
+      "Nova Scotia",
+      "Saskatchewan",
+      "New Brunswick",
+      "Newfoundland and Labrador",
+      "Prince Edward Island",
+    ],
+  },
+  {
+    countryId: "7",
+    name: "Saudi Arabia",
+    states: [
+      "Riyadh",
+      "Makkah",
+      "Madinah",
+      "Eastern Province",
+      "Asir",
+      "Tabuk",
+      "Jazan",
+      "Hail",
+      "Al Qassim",
+      "Najran",
+    ],
+  },
+  {
+    countryId: "8",
+    name: "Thailand",
+    states: [
+      "Bangkok",
+      "Phuket",
+      "Krabi",
+      "Chiang Mai",
+      "Pattaya",
+      "Surat Thani",
+      "Chon Buri",
+      "Phang Nga",
+      "Ayutthaya",
+      "Chiang Rai",
+    ],
+  },
+  {
+    countryId: "9",
+    name: "Indonesia",
+    states: [
+      "Bali",
+      "Jakarta",
+      "West Java",
+      "Central Java",
+      "East Java",
+      "Yogyakarta",
+      "North Sumatra",
+      "South Sulawesi",
+      "West Nusa Tenggara",
+      "East Nusa Tenggara",
+    ],
+  },
+  {
+    countryId: "10",
+    name: "Singapore",
+    states: [
+      "Central Region",
+      "East Region",
+      "North Region",
+      "North-East Region",
+      "West Region",
+    ],
+  },
+  {
+    countryId: "11",
+    name: "Malaysia",
+    states: [
+      "Selangor",
+      "Kuala Lumpur",
+      "Penang",
+      "Johor",
+      "Sabah",
+      "Sarawak",
+      "Perak",
+      "Malacca",
+      "Pahang",
+      "Kedah",
+    ],
+  },
+  {
+    countryId: "12",
+    name: "France",
+    states: [
+      "Île-de-France",
+      "Provence-Alpes-Côte d'Azur",
+      "Normandy",
+      "Brittany",
+      "Occitanie",
+      "Nouvelle-Aquitaine",
+      "Grand Est",
+      "Auvergne-Rhône-Alpes",
+      "Hauts-de-France",
+      "Pays de la Loire",
+    ],
+  },
+  {
+    countryId: "13",
+    name: "Germany",
+    states: [
+      "Bavaria",
+      "Berlin",
+      "Hamburg",
+      "Hesse",
+      "Saxony",
+      "Brandenburg",
+      "Baden-Württemberg",
+      "North Rhine-Westphalia",
+      "Lower Saxony",
+      "Rhineland-Palatinate",
+    ],
+  },
+];
 
 const HeaderTrans: React.FC = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [currentHotels, setCurrentHotels] = useState<HotelInterface[]>([]);
+  const [currentStates, setCurrentStates] = useState<string[]>([]);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const cityList: Record<string, City> = {
-    agra: { cityId: "1", name: "Agra" },
-    bareliy: { cityId: "2", name: "Bareliy" },
-    chemark: { cityId: "3", name: "Chennai" },
-    hyderabad: { cityId: "4", name: "Hyderabad" },
-    mumbai: { cityId: "5", name: "Mumbai" },
-    bangalore: { cityId: "6", name: "Bangalore" },
-    delhi: { cityId: "7", name: "Delhi" },
-    gurgaon: { cityId: "8", name: "Gurgaon" },
-    goa: { cityId: "9", name: "Goa" },
-    kolkata: { cityId: "10", name: "Kolkata" },
-    noida: { cityId: "11", name: "Noida" },
-    pune: { cityId: "12", name: "Pune" },
-    ghaziabad: { cityId: "13", name: "Ghaziabad" },
-  };
-
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
     handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
-  const openCityDropdown = (cityId: string) => {
-    const foundCity = hotelsList.find((city) => city.cityId === cityId);
-    if (!foundCity) return;
-    setCurrentHotels(foundCity.hotels);
-    setActiveDropdown(cityId);
+  const openCountryDropdown = (countryId: string) => {
+    const foundCountry = countriesList.find(
+      (country) => country.countryId === countryId
+    );
+
+    if (!foundCountry) return;
+
+    setCurrentStates(foundCountry.states);
+    setActiveDropdown(countryId);
   };
 
-  const toggleDropdown = (cityId: string) => {
-    const foundCity = hotelsList.find((city) => city.cityId === cityId);
-    if (!foundCity) return;
-    setCurrentHotels(foundCity.hotels);
-    setActiveDropdown((previous) => previous === cityId ? null : cityId);
+  const toggleDropdown = (countryId: string) => {
+    const foundCountry = countriesList.find(
+      (country) => country.countryId === countryId
+    );
+
+    if (!foundCountry) return;
+
+    setCurrentStates(foundCountry.states);
+
+    setActiveDropdown((previous) =>
+      previous === countryId ? null : countryId
+    );
   };
 
   return (
@@ -63,49 +264,65 @@ const HeaderTrans: React.FC = () => {
       <section className={styles.find}>
         <div className={styles.container}>
           <ul>
-            {Object.entries(cityList).map(([key, city]) => (
-              <li key={key} className={styles.cityItem}>
+            {countriesList.map((country) => (
+              <li
+                key={country.countryId}
+                className={styles.cityItem}
+              >
                 <div
                   className={styles.cityWrapper}
-                  onMouseEnter={() => openCityDropdown(city.cityId)}
+                  onMouseEnter={() =>
+                    openCountryDropdown(country.countryId)
+                  }
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
                   <Link
                     href="/hotelBooking"
                     className={styles.cityLink}
-                    aria-expanded={activeDropdown === city.cityId}
+                    aria-expanded={
+                      activeDropdown === country.countryId
+                    }
                     onClick={(event) => {
-                      if (typeof window !== "undefined" && window.matchMedia("(hover: none)").matches) {
+                      if (
+                        typeof window !== "undefined" &&
+                        window.matchMedia("(hover: none)").matches
+                      ) {
                         event.preventDefault();
-                        toggleDropdown(city.cityId);
+                        toggleDropdown(country.countryId);
                       }
                     }}
                   >
-                    {city.name}
+                    {country.name}
                     <FaChevronDown className={styles.chevron} />
                   </Link>
 
-                  {activeDropdown === city.cityId && (
+                  {activeDropdown === country.countryId && (
                     <div className={styles.popupCity}>
-                      <h3 className={styles.headingCity}>Popular Cities</h3>
-                      {currentHotels.slice(0, 10).map((hotel, index) => (
+                      <h3 className={styles.headingCity}>
+                        Popular States
+                      </h3>
+
+                      {currentStates.slice(0, 10).map((state, index) => (
                         <Link
-                          key={`${hotel.name}-${index}`}
+                          key={`${state}-${index}`}
                           href="/hotelBooking"
                           className={styles.localityItemCity}
                           onClick={() => setActiveDropdown(null)}
                         >
-                          {hotel.name}
+                          {state}
                         </Link>
                       ))}
+
                       <div className={styles.allBangaloreCity}>
                         <Link
                           href="/hotelBooking"
                           className={styles.allLinkCity}
                           onClick={() => setActiveDropdown(null)}
                         >
-                          All of {city.name}
-                          <FaChevronRight className={styles.chevronRight} />
+                          All of {country.name}
+                          <FaChevronRight
+                            className={styles.chevronRight}
+                          />
                         </Link>
                       </div>
                     </div>
@@ -113,9 +330,13 @@ const HeaderTrans: React.FC = () => {
                 </div>
               </li>
             ))}
+
             <li className={styles.cityItem}>
-              <Link href="/allCityList" className={styles.cityLink}>
-                All Cities
+              <Link
+                href="/allCityList"
+                className={styles.cityLink}
+              >
+                All Countries
               </Link>
             </li>
           </ul>
