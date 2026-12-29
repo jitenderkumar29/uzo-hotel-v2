@@ -33,7 +33,7 @@ const countriesList: Country[] = [
   },
   {
     countryId: "2",
-    name: "USA",
+    name: "United States",
     states: [
       "California",
       "Florida",
@@ -47,16 +47,16 @@ const countriesList: Country[] = [
       "Washington",
     ],
   },
-  {
-    countryId: "3",
-    name: "UK",
-    states: [
-      "England",
-      "Scotland",
-      "Wales",
-      "Northern Ireland",
-    ],
-  },
+  // {
+  //   countryId: "3",
+  //   name: "UK",
+  //   states: [
+  //     "England",
+  //     "Scotland",
+  //     "Wales",
+  //     "Northern Ireland",
+  //   ],
+  // },
   {
     countryId: "4",
     name: "UAE",

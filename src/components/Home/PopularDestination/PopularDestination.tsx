@@ -49,7 +49,7 @@ const PopularDestination: React.FC = () => {
     <section className={styles.container} aria-labelledby="popular-destinations-heading">
       <div className={styles.headContainer}>
         <h2 id="popular-destinations-heading" className={styles.title}>
-          Popular Indian Destinations
+          Popular Wedding Destinations
         </h2>
         <div className={styles.buttonContainer}>
           <button className={`${styles.navButtonLeft}`} onClick={() => scroll("left")} aria-label="Scroll Left">

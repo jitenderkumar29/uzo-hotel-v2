@@ -261,8 +261,8 @@ const TravelTheWorld: React.FC<TravelTheWorldProps> = ({
 
     const gap = list
       ? parseFloat(
-          window.getComputedStyle(list).columnGap
-        ) || 20
+        window.getComputedStyle(list).columnGap
+      ) || 20
       : 20;
 
     const amount = (cardWidth + gap) * 2;
@@ -298,32 +298,39 @@ const TravelTheWorld: React.FC<TravelTheWorldProps> = ({
       ===================================== */}
 
       <div className={styles.container}>
+        {/* HEADING WITH COUNTRY NAVIGATION BUTTONS */}
         <div className={styles.heading}>
           <h2 className={styles.title}>
-            <span className={styles.highlight}>
-              {title}
-            </span>{" "}
+            <span className={styles.highlight}>{title}</span>{" "}
             {highlightText}
           </h2>
+
+          <div className={styles.countryArrows}>
+            <button
+              type="button"
+              className={styles.countryArrow}
+              onClick={() => handleCountryScroll("left")}
+              aria-label="Previous countries"
+              disabled={!canScrollCountriesLeft}
+            >
+              <ChevronLeft size={28} />
+            </button>
+
+            <button
+              type="button"
+              className={styles.countryArrow}
+              onClick={() => handleCountryScroll("right")}
+              aria-label="Next countries"
+              disabled={!canScrollCountriesRight}
+            >
+              <ChevronRight size={28} />
+            </button>
+          </div>
         </div>
 
-        {/* =====================================
-            COUNTRY NAVIGATION
-        ===================================== */}
-
+        {/* COUNTRY LIST */}
         <div className={styles.countryNavigation}>
           <div className={styles.countryNavigationInner}>
-            {canScrollCountriesLeft && (
-              <button
-                type="button"
-                className={`${styles.countryArrow} ${styles.countryPrevious}`}
-                onClick={() => handleCountryScroll("left")}
-                aria-label="Previous countries"
-              >
-                <ChevronLeft size={20} />
-              </button>
-            )}
-
             <div
               ref={countryListRef}
               className={styles.countryList}
@@ -331,55 +338,39 @@ const TravelTheWorld: React.FC<TravelTheWorldProps> = ({
               aria-label="Select destination country"
               onScroll={updateCountryScrollButtons}
             >
-            {countries.map((country) => {
-              const isActive =
-                activeCountry === country.id;
+              {countries.map((country) => {
+                const isActive = activeCountry === country.id;
 
-              return (
-                <button
-                  key={country.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`
-                    ${styles.countryButton}
-                    ${isActive ? styles.active : ""}
-                  `}
-                  onClick={() =>
-                    handleCountryChange(country.id)
-                  }
-                  aria-label={`Explore ${country.name}`}
-                >
-                  {/* COUNTRY FLAG IMAGE */}
+                return (
+                  <button
+                    key={country.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`
+                ${styles.countryButton}
+                ${isActive ? styles.active : ""}
+              `}
+                    onClick={() => handleCountryChange(country.id)}
+                    aria-label={`Explore ${country.name}`}
+                  >
+                    <span className={styles.flagWrapper}>
+                      <Image
+                        src={country.image}
+                        alt={`${country.name} flag`}
+                        fill
+                        sizes="64px"
+                        className={styles.flagImage}
+                      />
+                    </span>
 
-                  <span className={styles.flagWrapper}>
-                    <Image
-                      src={country.image}
-                      alt={`${country.name} flag`}
-                      fill
-                      sizes="64px"
-                      className={styles.flagImage}
-                    />
-                  </span>
-
-                  <span className={styles.countryName}>
-                    {country.name}
-                  </span>
-                </button>
-              );
-            })}
+                    <span className={styles.countryName}>
+                      {country.name}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-
-            {canScrollCountriesRight && (
-              <button
-                type="button"
-                className={`${styles.countryArrow} ${styles.countryNext}`}
-                onClick={() => handleCountryScroll("right")}
-                aria-label="Next countries"
-              >
-                <ChevronRight size={20} />
-              </button>
-            )}
           </div>
         </div>
       </div>

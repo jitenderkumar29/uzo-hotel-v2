@@ -73,6 +73,9 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
   const [isInternational, setIsInternational] =
     useState(false);
 
+  const [isRegionLoaded, setIsRegionLoaded] =
+    useState(false);
+
   const [activeCategory, setActiveCategory] =
     useState(categories[0]?.id ?? "");
 
@@ -83,6 +86,22 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
     useState(false);
 
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  // =========================================
+  // RESTORE SAVED REGION
+  // =========================================
+
+  useEffect(() => {
+    const savedRegion = localStorage.getItem(
+      "discoverWorldRegion"
+    );
+
+    setIsInternational(
+      savedRegion === "international"
+    );
+
+    setIsRegionLoaded(true);
+  }, []);
 
   // =========================================
   // CURRENT CATEGORY DATA
@@ -99,6 +118,24 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
 
   const destinations =
     selectedCategory?.destinations ?? [];
+
+  // =========================================
+  // RESET ACTIVE CATEGORY WHEN REGION CHANGES
+  // =========================================
+
+  useEffect(() => {
+    if (!isRegionLoaded) return;
+
+    setActiveCategory((current) => {
+      const exists = currentCategories.some(
+        (category) => category.id === current
+      );
+
+      return exists
+        ? current
+        : currentCategories[0]?.id ?? "";
+    });
+  }, [currentCategories, isRegionLoaded]);
 
   // =========================================
   // SPECIAL BEACH LAYOUT
@@ -132,6 +169,8 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
   // =========================================
 
   useEffect(() => {
+    if (!isRegionLoaded) return;
+
     const element = scrollRef.current;
 
     if (!element) return;
@@ -165,6 +204,7 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
     activeCategory,
     destinations.length,
     isInternational,
+    isRegionLoaded,
     updateScrollButtons,
   ]);
 
@@ -213,13 +253,23 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
   const handleRegionChange = () => {
     const nextIsInternational = !isInternational;
 
+    // Update region
+    setIsInternational(nextIsInternational);
+
+    // Save selected region
+    localStorage.setItem(
+      "discoverWorldRegion",
+      nextIsInternational
+        ? "international"
+        : "domestic"
+    );
+
+    // Get categories for selected region
     const nextCategories = nextIsInternational
       ? internationalCategories
       : categories;
 
-    setIsInternational(nextIsInternational);
-
-    // Select first category of selected region
+    // Select first category
     setActiveCategory(
       nextCategories[0]?.id ?? ""
     );
@@ -238,6 +288,14 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
   ) => {
     onDestinationClick?.(destination);
   };
+
+  // =========================================
+  // INITIAL LOADING CHECK
+  // =========================================
+
+  if (!isRegionLoaded) {
+    return null;
+  }
 
   // =========================================
   // EMPTY DATA CHECK
@@ -259,17 +317,14 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
       className={`${styles.discoverWorld} ${className}`}
     >
       <div className={styles.container}>
-
         {/* =====================================
             HEADER
         ===================================== */}
 
         <div className={styles.header}>
-
           {/* TITLE + REGION TOGGLE */}
 
           <div className={styles.headerTop}>
-
             <div className={styles.headingContent}>
               <h2 className={styles.title}>
                 {title}{" "}
@@ -284,20 +339,6 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
             {/* DOMESTIC / INTERNATIONAL TOGGLE */}
 
             <div className={styles.regionToggleWrapper}>
-
-              {/* <span
-                className={`
-                  ${styles.regionToggleLabel}
-                  ${
-                    !isInternational
-                      ? styles.regionLabelActive
-                      : ""
-                  }
-                `}
-              >
-                Domestic
-              </span> */}
-
               <button
                 type="button"
                 role="switch"
@@ -314,27 +355,15 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                 onClick={handleRegionChange}
               >
                 <span className={styles.toggleText}>
-                  {isInternational ? "International" : "Domestic"}
+                  {isInternational
+                    ? "International"
+                    : "Domestic"}
                 </span>
 
                 <span
                   className={styles.toggleKnob}
                 />
               </button>
-
-              {/* <span
-                className={`
-                  ${styles.regionToggleLabel}
-                  ${
-                    isInternational
-                      ? styles.regionLabelActive
-                      : ""
-                  }
-                `}
-              >
-                International
-              </span> */}
-
             </div>
           </div>
 
@@ -397,10 +426,8 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
         ===================================== */}
 
         <div className={styles.galleryWrapper}>
-
           {destinations.length > 0 ? (
             <>
-
               {/* GALLERY VIEWPORT */}
 
               <div
@@ -412,7 +439,6 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                   selectedCategory?.label
                 } destinations`}
               >
-
                 {/* EXISTING GRID LAYOUT */}
 
                 <div
@@ -427,7 +453,6 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                 >
                   {destinations.map(
                     (destination, index) => {
-
                       const cardClass =
                         isBeachCategory
                           ? styles[
@@ -454,7 +479,6 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                           }
                           aria-label={`Explore ${destination.name}`}
                         >
-
                           {/* IMAGE */}
 
                           <div
@@ -503,7 +527,6 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                               </p>
                             )}
                           </div>
-
                         </a>
                       );
                     }
@@ -550,10 +573,8 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                   <ChevronRight size={25} />
                 </button>
               )}
-
             </>
           ) : (
-
             /* EMPTY STATE */
 
             <div className={styles.emptyState}>
@@ -564,9 +585,7 @@ const DiscoverWorld: React.FC<DiscoverWorldProps> = ({
                   : "Domestic")}{" "}
               will be available soon.
             </div>
-
           )}
-
         </div>
       </div>
     </section>
