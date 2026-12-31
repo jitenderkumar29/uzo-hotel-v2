@@ -68,9 +68,33 @@ const TravelTheWorld: React.FC<TravelTheWorldProps> = ({
   onDestinationClick,
   onCountryChange,
 }) => {
+  const STORAGE_KEY = "travel-world-active-country";
+  const pageScrollPosition = useRef<number | null>(null);
   const [activeCountry, setActiveCountry] = useState(
     countries[0]?.id ?? "all"
   );
+
+  // Restore selected country
+  useEffect(() => {
+    const savedCountry = localStorage.getItem(STORAGE_KEY);
+
+    if (
+      savedCountry &&
+      countries.some((country) => country.id === savedCountry)
+    ) {
+      setActiveCountry(savedCountry);
+    }
+  }, [countries]);
+
+  // Save selected country
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, activeCountry);
+  }, [activeCountry]);
+
+  // Save selected country whenever it changes
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, activeCountry);
+  }, [activeCountry]);
 
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -233,6 +257,10 @@ const TravelTheWorld: React.FC<TravelTheWorldProps> = ({
     if (activeCountry === countryId) return;
 
     setActiveCountry(countryId);
+
+    // Save selected country
+    localStorage.setItem(STORAGE_KEY, countryId);
+
     setCanScrollLeft(false);
     setCanScrollRight(false);
 

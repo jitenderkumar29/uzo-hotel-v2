@@ -82,3 +82,7 @@ body {
     Arial, Helvetica, sans-serif, "lato";
   /* font-family: "Cinzel", "Palatino Linotype", "sans-serif"; */
 }
+
+html {
+  scroll-behavior: auto;
+}

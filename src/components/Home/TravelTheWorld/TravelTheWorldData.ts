@@ -29,6 +29,11 @@ export const defaultTravelCountries: TravelCountry[] = [
   { id: "vietnam", name: "Vietnam", image: "/images/vietnamCountry.webp" },
   { id: "france", name: "France", image: "/images/franceCountry.webp" },
   { id: "italy", name: "Italy", image: "/images/italyCountry.webp" },
+  { id: "switzerland", name: "Switzerland", image: "/images/switzerlandCountry.webp" },
+  { id: "australia", name: "Australia", image: "/images/australiaCountry.webp" },
+  { id: "singapore", name: "Singapore", image: "/images/singaporeCountry.webp" },
+  { id: "canada", name: "Canada", image: "/images/canadaCountry.webp" },
+  { id: "spain", name: "Spain", image: "/images/spainCountry.webp" },
 ];
 
 export const defaultTravelDestinations: TravelDestination[] = [
@@ -696,5 +701,230 @@ export const defaultTravelDestinations: TravelDestination[] = [
     image: "/images/naples.webp",
     href: "/destinations/naples",
     tags: ["Authentic Cuisine", "Coastal Charm"],
+  },
+
+  // =====================================
+  // SWITZERLAND
+  // =====================================
+
+  {
+    id: "zurich",
+    name: "Zurich",
+    country: "switzerland",
+    image: "/images/zurich.webp",
+    href: "/destinations/zurich",
+    tags: ["Luxury Shopping", "Lake Views"],
+  },
+  {
+    id: "geneva",
+    name: "Geneva",
+    country: "switzerland",
+    image: "/images/geneva.webp",
+    href: "/destinations/geneva",
+    tags: ["Lake Escape", "Luxury Lifestyle"],
+  },
+  {
+    id: "interlaken",
+    name: "Interlaken",
+    country: "switzerland",
+    image: "/images/interlaken.webp",
+    href: "/destinations/interlaken",
+    tags: ["Mountain Adventure", "Scenic Views"],
+  },
+  {
+    id: "lucerne",
+    name: "Lucerne",
+    country: "switzerland",
+    image: "/images/lucerne.webp",
+    href: "/destinations/lucerne",
+    tags: ["Alpine Beauty", "Historic Charm"],
+  },
+  {
+    id: "zermatt",
+    name: "Zermatt",
+    country: "switzerland",
+    image: "/images/zermatt.webp",
+    href: "/destinations/zermatt",
+    tags: ["Mountain Escape", "Ski Adventure"],
+  },
+
+  // =====================================
+  // AUSTRALIA
+  // =====================================
+
+  {
+    id: "sydney",
+    name: "Sydney",
+    country: "australia",
+    image: "/images/sydney.webp",
+    href: "/destinations/sydney",
+    tags: ["Iconic Landmarks", "Beach Lifestyle"],
+  },
+  {
+    id: "melbourne",
+    name: "Melbourne",
+    country: "australia",
+    image: "/images/melbourne.webp",
+    href: "/destinations/melbourne",
+    tags: ["Art & Culture", "Food Haven"],
+  },
+  {
+    id: "brisbane",
+    name: "Brisbane",
+    country: "australia",
+    image: "/images/brisbane.webp",
+    href: "/destinations/brisbane",
+    tags: ["River Views", "Outdoor Lifestyle"],
+  },
+  {
+    id: "gold-coast",
+    name: "Gold Coast",
+    country: "australia",
+    image: "/images/gold-coast.webp",
+    href: "/destinations/gold-coast",
+    tags: ["Beach Paradise", "Surfing Adventure"],
+  },
+  {
+    id: "perth",
+    name: "Perth",
+    country: "australia",
+    image: "/images/perth.webp",
+    href: "/destinations/perth",
+    tags: ["Coastal Escape", "Nature Retreat"],
+  },
+
+  // =====================================
+  // SINGAPORE
+  // =====================================
+
+  {
+    id: "marina-bay",
+    name: "Marina Bay",
+    country: "singapore",
+    image: "/images/marina-bay.webp",
+    href: "/destinations/marina-bay",
+    tags: ["Luxury Lifestyle", "Iconic Skyline"],
+  },
+  {
+    id: "sentosa",
+    name: "Sentosa",
+    country: "singapore",
+    image: "/images/sentosa.webp",
+    href: "/destinations/sentosa",
+    tags: ["Island Escape", "Beach Paradise"],
+  },
+  {
+    id: "orchard-road",
+    name: "Orchard Road",
+    country: "singapore",
+    image: "/images/orchard-road.webp",
+    href: "/destinations/orchard-road",
+    tags: ["Luxury Shopping", "Urban Lifestyle"],
+  },
+  {
+    id: "chinatown",
+    name: "Chinatown",
+    country: "singapore",
+    image: "/images/chinatown.webp",
+    href: "/destinations/chinatown",
+    tags: ["Cultural Heritage", "Street Food"],
+  },
+  {
+    id: "gardens-by-the-bay",
+    name: "Gardens by the Bay",
+    country: "singapore",
+    image: "/images/gardens-by-the-bay.webp",
+    href: "/destinations/gardens-by-the-bay",
+    tags: ["Nature Wonders", "Iconic Attractions"],
+  },
+
+  // =====================================
+  // CANADA
+  // =====================================
+
+  {
+    id: "toronto",
+    name: "Toronto",
+    country: "canada",
+    image: "/images/toronto.webp",
+    href: "/destinations/toronto",
+    tags: ["Modern City", "Iconic Landmarks"],
+  },
+  {
+    id: "vancouver",
+    name: "Vancouver",
+    country: "canada",
+    image: "/images/vancouver.webp",
+    href: "/destinations/vancouver",
+    tags: ["Mountain Views", "Coastal Charm"],
+  },
+  {
+    id: "montreal",
+    name: "Montreal",
+    country: "canada",
+    image: "/images/montreal.webp",
+    href: "/destinations/montreal",
+    tags: ["French Culture", "Historic Charm"],
+  },
+  {
+    id: "banff",
+    name: "Banff",
+    country: "canada",
+    image: "/images/banff.webp",
+    href: "/destinations/banff",
+    tags: ["Alpine Adventure", "Nature Paradise"],
+  },
+  {
+    id: "niagara-falls",
+    name: "Niagara Falls",
+    country: "canada",
+    image: "/images/niagara-falls.webp",
+    href: "/destinations/niagara-falls",
+    tags: ["Natural Wonders", "Scenic Views"],
+  },
+
+  // =====================================
+  // SPAIN
+  // =====================================
+
+  {
+    id: "barcelona",
+    name: "Barcelona",
+    country: "spain",
+    image: "/images/barcelona.webp",
+    href: "/destinations/barcelona",
+    tags: ["Architecture", "Beach Lifestyle"],
+  },
+  {
+    id: "madrid",
+    name: "Madrid",
+    country: "spain",
+    image: "/images/madrid.webp",
+    href: "/destinations/madrid",
+    tags: ["Art & Culture", "Vibrant Nightlife"],
+  },
+  {
+    id: "seville",
+    name: "Seville",
+    country: "spain",
+    image: "/images/seville.webp",
+    href: "/destinations/seville",
+    tags: ["Historic Heritage", "Spanish Culture"],
+  },
+  {
+    id: "valencia",
+    name: "Valencia",
+    country: "spain",
+    image: "/images/valencia.webp",
+    href: "/destinations/valencia",
+    tags: ["Beach Escape", "Food Haven"],
+  },
+  {
+    id: "granada",
+    name: "Granada",
+    country: "spain",
+    image: "/images/granada.webp",
+    href: "/destinations/granada",
+    tags: ["Moorish Heritage", "Historic Beauty"],
   },
 ];

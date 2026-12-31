@@ -331,6 +331,12 @@ const HeaderTopTrans = () => {
               </li>
 
               <li>
+                <Link href="/uzoCards" onClick={closeMobileMenu}>
+                  Company
+                </Link>
+              </li>
+
+              <li>
                 <Link
                   href="/"
                   onClick={(e) => {
@@ -339,7 +345,7 @@ const HeaderTopTrans = () => {
                   }}
                   className={styles.languageButton}
                 >
-                  Select Language
+                  Language
                 </Link>
               </li>
             </ul>
@@ -372,7 +378,7 @@ const HeaderTopTrans = () => {
                 onMouseEnter={() => setShowLogInDropDown(true)}
                 onMouseLeave={() => setShowLogInDropDown(false)}
               >
-                Log In/SignUp
+                Log In
               </button>
             )}
 

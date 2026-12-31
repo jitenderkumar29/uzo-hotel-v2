@@ -55,8 +55,8 @@
 
 .selectorCard {
   width: 100%;
-  min-width: 31.75rem;
-  max-width: 31.25rem;
+  min-width: 25.75rem;
+  max-width: 25.25rem;
   background: white;
   border-radius: 0.75rem;
   padding: 1.5rem;

@@ -1,0 +1,266 @@
+
+.carouselContainerBody {
+  padding: 20px;
+  margin: 0 auto;
+}
+
+.carouselContainerBodyPad {
+  padding: 1.5rem;
+  margin: 0 auto;
+  background-color: white;
+  border-radius: 12px;
+}
+
+.carouselContainer {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.carouselWrapper {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 600px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.carouselSlide {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.slideImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.slideContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  background: linear-gradient(
+    to top,
+    rgba(6, 6, 6, 0.592) 0%,
+    rgba(50, 50, 50, 0) 100%
+  );
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding-left: 1rem;
+}
+
+.slideTitle {
+  font-size: 40px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  width: 800px;
+  text-align: center;
+}
+
+.title2 {
+  color: var(--golden-color);
+  font-weight: bold;
+}
+
+.title4 {
+  color: var(--golden-color);
+  font-weight: bold;
+}
+
+.slideTitle2 {
+  font-size: 40px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  width: 800px;
+  text-align: center;
+}
+
+.slideDescription {
+  font-size: 29px;
+  margin-bottom: 0;
+  color: white;
+  width: 800px;
+  margin-top: 10px;
+  line-height: 1.4;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+/* Controls */
+
+.carouselControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+  gap: 24px;
+}
+
+.playPauseButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.playPauseButton:hover {
+  border-color: var(--golden-color);
+  background-color: rgba(255, 215, 0, 0.1);
+}
+
+.pauseIcon {
+  display: flex;
+  gap: 4px;
+}
+
+.pauseIcon span {
+  width: 4px;
+  height: 14px;
+  background-color: #333;
+}
+
+.playIcon {
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid #333;
+  margin-left: 2px;
+}
+
+.carouselDots {
+  display: flex;
+  gap: 12px;
+}
+
+.carouselDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--border-color);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.carouselDot:hover {
+  transform: scale(1.2);
+}
+
+.carouselDot.active {
+  background-color: var(--golden-color);
+  transform: scale(1.2);
+}
+
+/* Responsive styles */
+
+@media (max-width: 1024px) {
+  .slideContent {
+    padding-left: 4rem;
+  }
+
+  .slideTitle,
+  .slideTitle2 {
+    font-size: 32px;
+  }
+
+  .slideDescription {
+    font-size: 24px;
+    width: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .carouselWrapper {
+    height: 450px;
+  }
+
+  .slideContent {
+    padding-left: 2rem;
+  }
+
+  .slideTitle,
+  .slideTitle2 {
+    font-size: 28px;
+    width: 100%;
+  }
+
+  .slideDescription {
+    font-size: 18px;
+    width: 80%;
+  }
+
+  .carouselControls {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .carouselContainerBody {
+    padding: 10px;
+  }
+
+  .carouselContainerBodyPad {
+    padding: 1rem;
+  }
+
+  .carouselWrapper {
+    height: 350px;
+  }
+
+  .slideContent {
+    padding: 1rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .slideTitle,
+  .slideTitle2 {
+    font-size: 22px;
+    margin-bottom: 4px;
+    width: 100%;
+  }
+
+  .slideDescription {
+    font-size: 16px;
+    width: 100%;
+  }
+
+  .carouselControls {
+    margin-top: 16px;
+    gap: 16px;
+  }
+
+  .carouselDots {
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .carouselDot {
+    width: 8px;
+    height: 8px;
+  }
+}
