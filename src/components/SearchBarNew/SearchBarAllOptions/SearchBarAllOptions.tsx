@@ -18,6 +18,10 @@ import {
   Train,
   Car,
   Palmtree,
+  Compass,
+  ShieldCheck,
+  WalletCards,
+  Umbrella,
 } from "lucide-react";
 import styles from "./SearchBarAllOptions.module.scss";
 
@@ -31,6 +35,10 @@ export type SearchOption =
   | "holidays"
   | "train"
   | "cabs"
+  | "tours-attractions"
+  | "visa"
+  | "forex"
+  | "travel-insurance"
   // | "Food"
 // | "Services";
 
@@ -64,6 +72,10 @@ const TAB_CONFIG: Record<
   holidays: { label: "Holidays", icon: <Palmtree size={22} /> },
   train: { label: "Train", icon: <Train size={22} /> },
   cabs: { label: "Cabs", icon: <Car size={22} /> },
+  "tours-attractions": { label: "Attractions", icon: <Compass size={22} /> },
+  visa: { label: "Visa", icon: <ShieldCheck size={22} /> },
+  forex: { label: "Currency", icon: <WalletCards size={22} /> },
+  "travel-insurance": { label: "Insurance", icon: <Umbrella size={22} /> },
   // Food: { label: "Food & Beverage", icon: <Utensils size={22} /> },
   // Services: { label: "Services", icon: <Wrench size={22} /> },
 };
@@ -78,6 +90,10 @@ const ALL_OPTIONS: SearchOption[] = [
   "holidays",
   "train",
   "cabs",
+  "tours-attractions",
+  "visa",
+  "forex",
+  "travel-insurance",
   // "Food",
   // "Services"
 ];
@@ -94,6 +110,10 @@ function normalizeSearchMode(mode?: string): SearchOption | undefined {
   if (value.includes("holiday") || value.includes("package")) return "holidays";
   if (value.includes("train")) return "train";
   if (value.includes("cab") || value.includes("taxi")) return "cabs";
+  if (value.includes("tour") || value.includes("attraction")) return "tours-attractions";
+  if (value.includes("visa")) return "visa";
+  if (value.includes("forex") || value.includes("currency")) return "forex";
+  if (value.includes("insurance")) return "travel-insurance";
   // if (value.includes("food") || value.includes("beverage") || value.includes("restaurant")) return "Food";
   return undefined;
 }
@@ -285,6 +305,18 @@ const initialValues: SearchValues = {
   cabPickupTime: "09:00",
   foodAirport: "Delhi",
   foodRestaurant: "",
+  tourRegion: "International",
+  tourDestination: "Dubai",
+  activityDate: getDateISO(7),
+  visaService: "On-Time Visa with Secure Processing",
+  forexDeliverAt: "Home Delivery",
+  forexCurrency: "USD",
+  forexBuy: "Forex Card",
+  forexAmount: "100",
+  insuranceDestination: "United Arab Emirates",
+  insuranceStartDate: getDateISO(7),
+  insuranceEndDate: getDateISO(14),
+  insuranceTravellers: "1 Traveller",
 };
 
 type DropdownName =
@@ -321,6 +353,13 @@ type DropdownName =
   | "cabFrom"
   | "cabTo"
   | "foodAirport"
+  | "tourRegion"
+  | "tourDestination"
+  | "forexDeliverAt"
+  | "forexCurrency"
+  | "forexBuy"
+  | "insuranceDestination"
+  | "insuranceTravellers"
   | null;
 
 const AIRLINES = [
@@ -352,6 +391,20 @@ const TRAIN_CLASSES = [
 
 
 
+
+const TOUR_DESTINATIONS: Record<string, string[]> = {
+  International: ["Dubai", "Singapore", "Bali", "Bangkok", "London", "Paris", "Maldives", "Switzerland", "Tokyo", "Istanbul"],
+  India: ["Goa", "Jaipur", "Agra", "Manali", "Shimla", "Kerala", "Udaipur", "Rishikesh", "Varanasi", "Andaman"],
+};
+
+const FOREX_RATES_INR: Record<string, number> = {
+  USD: 86, EUR: 94, GBP: 110, AED: 23.5, SGD: 64, CAD: 63, AUD: 56,
+};
+
+const INSURANCE_DESTINATIONS = [
+  "United Arab Emirates", "United Kingdom", "United States", "Singapore",
+  "Thailand", "France", "Switzerland", "Australia", "Canada", "Worldwide",
+];
 
 const SearchBarAllOptions: React.FC<SearchBarAllOptionsProps> = ({
   searchMode,
@@ -627,6 +680,9 @@ const SearchBarAllOptions: React.FC<SearchBarAllOptionsProps> = ({
                 }`}
               onClick={() => {
                 setValue(keyName, item);
+                if (keyName === "tourRegion") {
+                  setValue("tourDestination", (TOUR_DESTINATIONS[item] ?? TOUR_DESTINATIONS.International)[0]);
+                }
                 setOpenDropdown(null);
               }}
             >
@@ -1701,9 +1757,17 @@ const renderPranaamAirport = (
                   ? styles.trainForm
                   : activeTab === "cabs"
                     ? styles.cabForm
-                    : activeTab === "Food"
-                      ? styles.foodForm
-                      : styles.dutyFreeForm;
+                    : activeTab === "tours-attractions"
+                      ? styles.toursForm
+                      : activeTab === "visa"
+                        ? styles.visaForm
+                        : activeTab === "forex"
+                          ? styles.forexForm
+                          : activeTab === "travel-insurance"
+                            ? styles.insuranceForm
+                            : activeTab === "Food"
+                              ? styles.foodForm
+                              : styles.dutyFreeForm;
 
 
   return (
@@ -2111,6 +2175,86 @@ const renderPranaamAirport = (
                   </label>
                 </>
               )} */}
+
+              {activeTab === "tours-attractions" && (
+                <>
+                  <div className={styles.field}>
+                    <span className={styles.fieldLabel}>Trending Destinations</span>
+                    {renderDropdown("tourRegion", ["International", "India"], "tourRegion")}
+                  </div>
+                  <div className={styles.field}>
+                    <span className={styles.fieldLabel}>Search Destination</span>
+                    {renderDropdown(
+                      "tourDestination",
+                      TOUR_DESTINATIONS[String(values.tourRegion)] ?? TOUR_DESTINATIONS.International,
+                      "tourDestination"
+                    )}
+                  </div>
+                  {renderDate("activityDate", "Date of Activity")}
+                </>
+              )}
+
+              {activeTab === "visa" && (
+                <div className={`${styles.field} ${styles.visaMessageField}`}>
+                  {/* <span className={styles.visaEyebrow}>TRAVEL WITH CONFIDENCE</span> */}
+                  <strong>On-Time Visa with Secure Processing</strong>
+                  <span>Expert assistance for a smooth visa application journey.</span>
+                </div>
+              )}
+
+              {activeTab === "forex" && (
+                <>
+                  {/* <div className={styles.field}>
+                    <span className={styles.fieldLabel}>Deliver At</span>
+                    {renderDropdown("forexDeliverAt", ["Home Delivery", "Airport Pickup", "Branch Pickup"], "forexDeliverAt")}
+                  </div>
+                  <div className={styles.field}>
+                    <span className={styles.fieldLabel}>Currency</span>
+                    {renderDropdown("forexCurrency", ["USD", "EUR", "GBP", "AED", "SGD", "CAD", "AUD"], "forexCurrency")}
+                  </div>
+                  <div className={styles.field}>
+                    <span className={styles.fieldLabel}>Buy</span>
+                    {renderDropdown("forexBuy", ["Forex Card", "Currency Notes", "Both"], "forexBuy")}
+                  </div>
+                  <label className={styles.field}>
+                    <span className={styles.fieldLabel}>Forex Amount ({String(values.forexCurrency)})</span>
+                    <input
+                      className={styles.textInput}
+                      type="number"
+                      min="1"
+                      inputMode="decimal"
+                      placeholder="Enter amount in USD"
+                      value={String(values.forexAmount ?? "")}
+                      onChange={(event) => setValue("forexAmount", event.target.value)}
+                    />
+                  </label>
+                  <div className={`${styles.field} ${styles.conversionField}`}>
+                    <span className={styles.fieldLabel}>INR Amount (approx.)</span>
+                    <strong>
+                      ₹{(
+                        Math.max(0, Number(values.forexAmount) || 0) *
+                        (FOREX_RATES_INR[String(values.forexCurrency)] ?? 86)
+                      ).toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                    </strong>
+                    <small>Indicative rate: ₹{FOREX_RATES_INR[String(values.forexCurrency)] ?? 86} per {String(values.forexCurrency)}</small>
+                  </div> */}
+                </>
+              )}
+
+              {activeTab === "travel-insurance" && (
+                <>
+                  {/* <div className={styles.field}>
+                    <span className={styles.fieldLabel}>Travelling To</span>
+                    {renderDropdown("insuranceDestination", INSURANCE_DESTINATIONS, "insuranceDestination")}
+                  </div>
+                  {renderDate("insuranceStartDate", "Start Date")}
+                  {renderDate("insuranceEndDate", "End Date", String(values.insuranceStartDate))}
+                  <div className={styles.field}>
+                    <span className={styles.fieldLabel}>No. of Travellers</span>
+                    {renderDropdown("insuranceTravellers", ["1 Traveller", "2 Travellers", "3 Travellers", "4 Travellers", "5 Travellers", "6 Travellers"], "insuranceTravellers")}
+                  </div> */}
+                </>
+              )}
 
               <button type="submit" className={styles.searchButton}>
                 {/* <Search size={18} /> */}

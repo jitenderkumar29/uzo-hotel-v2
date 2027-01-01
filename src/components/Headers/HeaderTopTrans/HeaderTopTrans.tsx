@@ -83,9 +83,8 @@ const HeaderTopTrans = () => {
 
   return (
     <div
-      className={`${styles.headerWrapper} ${
-        isScrolled ? styles.scrolled : styles.transparent
-      }`}
+      className={`${styles.headerWrapper} ${isScrolled ? styles.scrolled : styles.transparent
+        }`}
     >
       <div className={styles.headerContainer}>
         <header className={styles.header}>
@@ -105,9 +104,8 @@ const HeaderTopTrans = () => {
 
           {/* Mobile Menu Toggle */}
           <div
-            className={`${styles.menuToggle} ${
-              isMobileMenuOpen ? styles.open : ""
-            }`}
+            className={`${styles.menuToggle} ${isMobileMenuOpen ? styles.open : ""
+              }`}
             onClick={() =>
               setIsMobileMenuOpen(!isMobileMenuOpen)
             }
@@ -329,9 +327,11 @@ const HeaderTopTrans = () => {
                   UZO Cards
                 </Link>
               </li>
-
               <li>
-                <Link href="/uzoCards" onClick={closeMobileMenu}>
+                <Link
+                  href="/aboutUzoHotels"
+                  onClick={closeMobileMenu}
+                >
                   Company
                 </Link>
               </li>
@@ -408,9 +408,8 @@ const HeaderTopTrans = () => {
 
         {/* Mobile Menu */}
         <div
-          className={`${styles.mobileMenu} ${
-            isMobileMenuOpen ? styles.active : ""
-          }`}
+          className={`${styles.mobileMenu} ${isMobileMenuOpen ? styles.active : ""
+            }`}
         >
           <div className={styles.mobileMenuHeader}>
             <Link
@@ -488,9 +487,8 @@ const HeaderTopTrans = () => {
 
         {/* Mobile Overlay */}
         <div
-          className={`${styles.overlay} ${
-            isMobileMenuOpen ? styles.active : ""
-          }`}
+          className={`${styles.overlay} ${isMobileMenuOpen ? styles.active : ""
+            }`}
           onClick={closeMobileMenu}
         />
       </div>

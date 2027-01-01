@@ -111,15 +111,17 @@ const AboutUzoHotels = () => {
         <div className={styles.mastheadWrapper}>
           <div className={styles.mastheadVideo}>
             <div className={styles.videoWrapper} tabIndex={-1}>
-              {activeTab === "HOTELS" && (<video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className={isVideoPlaying ? styles.playing : styles.paused}>
-                <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/mohg-spring-global-home-video-desktop" type="video/mp4" />
-                This video format is not supported by your browser
-              </video>)}
+              {activeTab === "HOTELS" && (
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className={isVideoPlaying ? styles.playing : styles.paused}>
+                  <source src="/videos/aboutUzoHotels.mp4" type="video/mp4" />
+                  {/* <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/mohg-spring-global-home-video-desktop" type="video/mp4" /> */}
+                  This video format is not supported by your browser
+                </video>)}
               {/* {activeTab === "RESORTS" && (
                 <div className={styles.videoWrapper}>
                   <video
@@ -140,7 +142,8 @@ const AboutUzoHotels = () => {
                 loop
                 playsInline
                 className={isVideoPlaying ? styles.playing : styles.paused}>
-                <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/residences-lifestyle-video-without-title-credits" type="video/mp4" />
+                <source src="/videos/aboutUzoResorts.mp4" type="video/mp4" />
+                {/* <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/residences-lifestyle-video-without-title-credits" type="video/mp4" /> */}
                 {/* <source src="/videos/resorts.mp4" type="video/mp4" /> */}
                 This video format is not supported by your browser
               </video>)}
@@ -150,8 +153,8 @@ const AboutUzoHotels = () => {
                 loop
                 playsInline
                 className={isVideoPlaying ? styles.playing : styles.paused}>
-
-                <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/exclusive-homes-desktop-video" />
+                <source src="/videos/aboutUzoAparthotels.mp4" type="video/mp4" />
+                {/* <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/exclusive-homes-desktop-video" /> */}
                 This video format is not supported by your browser
               </video>)}
               {activeTab === "Villa & Homes" && (<video
@@ -160,8 +163,8 @@ const AboutUzoHotels = () => {
                 loop
                 playsInline
                 className={isVideoPlaying ? styles.playing : styles.paused}>
-
-                <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/mohg-global-meet-video-desktop" />
+                <source src="/videos/aboutUzoHotels.mp4" type="video/mp4" />
+                {/* <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/mohg-global-meet-video-desktop" /> */}
                 This video format is not supported by your browser
               </video>)}
               {activeTab === "DINE" && (<video
@@ -170,8 +173,8 @@ const AboutUzoHotels = () => {
                 loop
                 playsInline
                 className={isVideoPlaying ? styles.playing : styles.paused}>
-
-                <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/mohg-global-fb-video-desktop" />
+                <source src="/videos/aboutUzoHotels.mp4" type="video/mp4" />
+                {/* <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/mohg-global-fb-video-desktop" /> */}
                 This video format is not supported by your browser
               </video>)}
               {activeTab === "WELLNESS" && (<video
@@ -180,8 +183,8 @@ const AboutUzoHotels = () => {
                 loop
                 playsInline
                 className={isVideoPlaying ? styles.playing : styles.paused}>
-
-                <source src="https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnRfaWQiOiJzaXRlY29yZSJ9LCJwYXRoIjoibWFuZGFyaW4tb3JpZW50YWwtaG90ZWwtZ3JvdXBcL2ZpbGVcL3VKOU1hVUt2UTF2Mm14RkdVMkdDLm1wNCJ9:mandarin-oriental-hotel-group:CpljMIp8WPWOSSkzhJ2WJbUDB6Q3tABNMY-q6qf8mRE?format=mp4" />
+                <source src="/videos/aboutUzoHotels.mp4" type="video/mp4" />
+                {/* <source src="https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnRfaWQiOiJzaXRlY29yZSJ9LCJwYXRoIjoibWFuZGFyaW4tb3JpZW50YWwtaG90ZWwtZ3JvdXBcL2ZpbGVcL3VKOU1hVUt2UTF2Mm14RkdVMkdDLm1wNCJ9:mandarin-oriental-hotel-group:CpljMIp8WPWOSSkzhJ2WJbUDB6Q3tABNMY-q6qf8mRE?format=mp4" /> */}
                 This video format is not supported by your browser
               </video>)}
               {activeTab === "EXPLORE" && (<video
@@ -190,8 +193,8 @@ const AboutUzoHotels = () => {
                 loop
                 playsInline
                 className={isVideoPlaying ? styles.playing : styles.paused}>
-
-                <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/mohg-global-explore-video-desktop" />
+                <source src="/videos/aboutUzoHotels.mp4" type="video/mp4" />
+                {/* <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/mohg-global-explore-video-desktop" /> */}
                 This video format is not supported by your browser
               </video>)}
               {activeTab === "CELEBRATE" && (<video
@@ -200,8 +203,8 @@ const AboutUzoHotels = () => {
                 loop
                 playsInline
                 className={isVideoPlaying ? styles.playing : styles.paused}>
-
-                <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/mohg-global-celebrate-video-desktop" />
+                <source src="/videos/aboutUzoHotels.mp4" type="video/mp4" />
+                {/* <source src="https://photos.mandarinoriental.com/is/content/MandarinOriental/mohg-global-celebrate-video-desktop" /> */}
                 This video format is not supported by your browser
               </video>)}
             </div>
